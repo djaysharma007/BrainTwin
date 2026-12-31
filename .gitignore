@@ -1,0 +1,25 @@
+# Raw data and generated artifacts (never commit)
+data/
+artifacts/
+
+# Environment and secrets
+.env
+.env.*
+
+# Python virtual environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+dist/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db

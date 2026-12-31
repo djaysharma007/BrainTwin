@@ -1,0 +1,2 @@
+nilearn==0.14.1
+neuroHarmonize==2.5.2
