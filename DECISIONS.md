@@ -33,3 +33,10 @@ Implementation choices made where PRD.md left details open.
 - **Validation-only tuning:** Sweep `beta_max` in `(5e-5, 1e-4, 1.5e-4, 5e-4)` with Adam (`lr=1e-3`, batch size 32, dropout 0.3, seed 42), selecting the winner strictly by lowest validation reconstruction MSE. The test set is not used until final evaluation.
 - **Display conversion for Pearson r:** As specified, model inference and the shift `x_sim = x + decode(z') - decode(z)` operate in Fisher-z space; displayed original, simulated, and difference matrices use `tanh(x)`, `tanh(x_sim)`, and `tanh(x_sim) - tanh(x)`.
 - **Simulation direction & control checks:** Evaluated on all 125 test subjects across `α ∈ {0.0, 0.25, 0.5, 0.75, 1.0}`, reporting exact `α = 0` error (`max_abs_diff`), mean latent Euclidean distance `||z'(α) - c||_2`, reference window/count summary, and side-by-side change magnitudes for autistic vs typical test subjects at `α = 0.5` and `α = 1.0`.
+
+## Phase 4: Simulation and API
+- **Strict test-split access:** `GET /subjects`, `GET /subjects/{id}/connectivity`, and `POST /subjects/{id}/simulate` expose test subjects only. Requesting an unknown ID or a train/validation ID returns HTTP 404.
+- **Matrix payloads:** Values are rounded to 6 decimals after `tanh` conversion (`pearson_r`) for compact JSON payloads while preserving exact equality between `original_matrix` and `simulated_matrix` and exact `0.0` across `difference_matrix` when `α = 0`.
+- **Simulate response:** Returns `original_matrix`, `simulated_matrix`, `difference_matrix`, the 20 largest absolute changes (`top_changes`), `reference_group` (`sex`, `age_window_years`, `count`, `min_required`), latent distances before/after, and the fixed disclaimer string.
+- **CORS:** Explicitly allows `http://localhost:5173` and `http://127.0.0.1:5173` for `GET` and `POST`.
+- **Missing artifacts fail loudly:** Startup (`lifespan`) raises `FileNotFoundError` listing missing files if Phases 1–3 outputs are absent.
