@@ -246,6 +246,231 @@ def evaluate_baselines(artifacts_dir: Path = ARTIFACTS_DIR) -> dict[str, object]
     return baselines
 
 
+def evaluate_cvae(artifacts_dir: Path = ARTIFACTS_DIR, baselines: dict[str, object] | None = None) -> dict[str, object]:
+    """Evaluate trained CVAE checkpoint on all checks in PRD.md."""
+    import torch
+
+    from ml.cvae import (
+        ConnectivityCVAE,
+        encode_means,
+        make_condition_matrix,
+        reconstruct_deterministic,
+        simulate_subject,
+    )
+
+    if baselines is None:
+        baselines = json.loads((artifacts_dir / "baseline_metrics.json").read_text(encoding="utf-8"))
+
+    ckpt = torch.load(artifacts_dir / "cvae_model.pt", map_location="cpu", weights_only=True)
+    cfg = ckpt["config"]
+    cond_stats = ckpt["conditioning"]
+    age_mean = float(cond_stats["age_mean"])
+    age_std = float(cond_stats["age_std"])
+
+    model = ConnectivityCVAE(
+        input_dim=int(cfg["input_dim"]),
+        cond_dim=int(cfg["cond_dim"]),
+        hidden_dims=(int(cfg["hidden_dims"][0]), int(cfg["hidden_dims"][1])),
+        latent_dim=int(cfg["latent_dim"]),
+        dropout=float(cfg["dropout"]),
+    )
+    model.load_state_dict(ckpt["state_dict"])
+    model.eval()
+
+    subjects_df = pd.read_csv(artifacts_dir / "subjects.csv", dtype={"subject_id": str})
+    meta_by_id = subjects_df.set_index("subject_id")
+    post = np.load(artifacts_dir / "connectivity_post_combat.npz", allow_pickle=False)
+    ref_npz = np.load(artifacts_dir / "train_typical_latents.npz", allow_pickle=False)
+    training_history = json.loads((artifacts_dir / "training_history.json").read_text(encoding="utf-8"))
+
+    val_ids = post["val_ids"].astype(str)
+    test_ids = post["test_ids"].astype(str)
+    half_ids = post["half_test_ids"].astype(str)
+
+    val_meta = meta_by_id.loc[val_ids].reset_index()
+    test_meta = meta_by_id.loc[test_ids].reset_index()
+    half_meta = meta_by_id.loc[half_ids].reset_index()
+
+    val_X = post["val_X"]
+    test_X = post["test_X"]
+    half1_X = post["half1_X"]
+    half2_X = post["half2_X"]
+
+    val_cond = make_condition_matrix(
+        val_meta["age"].to_numpy(dtype=np.float64),
+        val_meta["sex_code"].to_numpy(dtype=np.float64),
+        age_mean,
+        age_std,
+    )
+    test_cond = make_condition_matrix(
+        test_meta["age"].to_numpy(dtype=np.float64),
+        test_meta["sex_code"].to_numpy(dtype=np.float64),
+        age_mean,
+        age_std,
+    )
+    half_cond = make_condition_matrix(
+        half_meta["age"].to_numpy(dtype=np.float64),
+        half_meta["sex_code"].to_numpy(dtype=np.float64),
+        age_mean,
+        age_std,
+    )
+
+    # 1. Reconstruction (deterministic via mu)
+    val_hat = reconstruct_deterministic(model, val_X, val_cond)
+    test_hat = reconstruct_deterministic(model, test_X, test_cond)
+    rec_val = reconstruction_metrics(val_X, val_hat, val_meta)
+    rec_test = reconstruction_metrics(test_X, test_hat, test_meta)
+
+    ta_test = baselines["reconstruction"]["train_average"]["test"]
+    pca_test = baselines["reconstruction"]["pca_32"]["test"]
+    beats_avg = (rec_test["mse"] < ta_test["mse"]) and (
+        rec_test["mean_subject_pearson_r"] > ta_test["mean_subject_pearson_r"]
+    )
+    beats_pca = (rec_test["mse"] < pca_test["mse"]) and (
+        rec_test["mean_subject_pearson_r"] > pca_test["mean_subject_pearson_r"]
+    )
+
+    # 2. Fingerprinting (half1 -> half2) using latent means
+    z_h1 = encode_means(model, half1_X, half_cond)
+    z_h2 = encode_means(model, half2_X, half_cond)
+    fp_cvae = fingerprinting_metrics(z_h1, z_h2)
+
+    # 3. Simulation checks across all test subjects
+    ref_ages = ref_npz["age"].astype(np.float64)
+    ref_sex_codes = ref_npz["sex_code"].astype(np.int64)
+    ref_latents = ref_npz["z"].astype(np.float64)
+
+    alphas = (0.0, 0.25, 0.5, 0.75, 1.0)
+    dist_by_alpha: dict[float, list[float]] = {a: [] for a in alphas}
+    dist_by_alpha_dx: dict[str, dict[float, list[float]]] = {
+        "autistic": {a: [] for a in alphas},
+        "typical": {a: [] for a in alphas},
+    }
+    max_abs_diff_z = 0.0
+    max_abs_diff_r = 0.0
+    windows_used: list[int] = []
+    ref_counts_used: list[int] = []
+
+    control_stats: dict[str, dict[str, list[float]]] = {
+        "alpha_0_5": {"autistic_abs_r": [], "autistic_l2_z": [], "typical_abs_r": [], "typical_l2_z": []},
+        "alpha_1_0": {"autistic_abs_r": [], "autistic_l2_z": [], "typical_abs_r": [], "typical_l2_z": []},
+    }
+
+    for i, row in test_meta.iterrows():
+        x_vec = test_X[i]
+        age = float(row["age"])
+        sex_code = int(row["sex_code"])
+        dx = str(row["diagnosis"])
+
+        for a in alphas:
+            sim = simulate_subject(
+                model=model,
+                x_fisher_z=x_vec,
+                age=age,
+                sex_code=sex_code,
+                alpha=a,
+                age_mean=age_mean,
+                age_std=age_std,
+                ref_ages=ref_ages,
+                ref_sex_codes=ref_sex_codes,
+                ref_latents=ref_latents,
+            )
+            dist_by_alpha[a].append(float(sim["latent_distance_after"]))
+            dist_by_alpha_dx[dx][a].append(float(sim["latent_distance_after"]))
+
+            if a == 0.0:
+                dz = float(np.max(np.abs(sim["x_sim_fisher_z"] - x_vec)))
+                dr = float(np.max(np.abs(sim["r_diff"])))
+                if dz > max_abs_diff_z:
+                    max_abs_diff_z = dz
+                if dr > max_abs_diff_r:
+                    max_abs_diff_r = dr
+                windows_used.append(int(sim["age_window_years"]))
+                ref_counts_used.append(int(sim["reference_count"]))
+            elif a == 0.5:
+                control_stats["alpha_0_5"][f"{dx}_abs_r"].append(float(np.mean(np.abs(sim["r_diff"]))))
+                control_stats["alpha_0_5"][f"{dx}_l2_z"].append(float(np.linalg.norm(sim["x_sim_fisher_z"] - x_vec)))
+            elif a == 1.0:
+                control_stats["alpha_1_0"][f"{dx}_abs_r"].append(float(np.mean(np.abs(sim["r_diff"]))))
+                control_stats["alpha_1_0"][f"{dx}_l2_z"].append(float(np.linalg.norm(sim["x_sim_fisher_z"] - x_vec)))
+
+    curve = [
+        {
+            "alpha": float(a),
+            "mean_latent_distance_to_c": float(np.mean(dist_by_alpha[a])),
+            "autistic_mean_latent_distance_to_c": float(np.mean(dist_by_alpha_dx["autistic"][a])),
+            "typical_mean_latent_distance_to_c": float(np.mean(dist_by_alpha_dx["typical"][a])),
+        }
+        for a in alphas
+    ]
+    dists = [pt["mean_latent_distance_to_c"] for pt in curve]
+    monotonically_decreasing = all(dists[i + 1] <= dists[i] for i in range(len(dists) - 1)) and dists[-1] < dists[0]
+
+    def _summarize_ctrl(key: str) -> dict[str, dict[str, float | int]]:
+        out_c: dict[str, dict[str, float | int]] = {}
+        for dx in ("autistic", "typical"):
+            ar = np.asarray(control_stats[key][f"{dx}_abs_r"], dtype=np.float64)
+            lz = np.asarray(control_stats[key][f"{dx}_l2_z"], dtype=np.float64)
+            out_c[dx] = {
+                "n_subjects": int(len(ar)),
+                "mean_abs_delta_r": float(np.mean(ar)),
+                "median_abs_delta_r": float(np.median(ar)),
+                "std_abs_delta_r": float(np.std(ar)),
+                "mean_l2_delta_fisher_z": float(np.mean(lz)),
+                "std_l2_delta_fisher_z": float(np.std(lz)),
+            }
+        return out_c
+
+    return {
+        "config": cfg,
+        "conditioning": cond_stats,
+        "validation_sweep": training_history["validation_sweep"],
+        "training_curves": training_history["curves"],
+        "reconstruction": {"validation": rec_val, "test": rec_test},
+        "checks": {
+            "beats_train_average": bool(beats_avg),
+            "beats_pca_32": bool(beats_pca),
+        },
+        "fingerprinting_half1_to_half2": fp_cvae,
+        "simulation_at_zero": {
+            "n_subjects": int(len(test_meta)),
+            "max_abs_diff_fisher_z": float(max_abs_diff_z),
+            "max_abs_diff_r": float(max_abs_diff_r),
+            "passed": bool(max_abs_diff_z == 0.0 and max_abs_diff_r == 0.0),
+        },
+        "simulation_direction": {
+            "curve": curve,
+            "monotonically_decreasing": bool(monotonically_decreasing),
+        },
+        "reference_group_summary": {
+            "min_age_window_years": int(min(windows_used)),
+            "max_age_window_years": int(max(windows_used)),
+            "mean_age_window_years": float(np.mean(windows_used)),
+            "min_reference_count": int(min(ref_counts_used)),
+            "max_reference_count": int(max(ref_counts_used)),
+            "mean_reference_count": float(np.mean(ref_counts_used)),
+            "total_typical_train_subjects": int(len(ref_ages)),
+        },
+        "control_comparison": {
+            "alpha_0_5": _summarize_ctrl("alpha_0_5"),
+            "alpha_1_0": _summarize_ctrl("alpha_1_0"),
+        },
+    }
+
+
+def evaluate_all(artifacts_dir: Path = ARTIFACTS_DIR) -> dict[str, object]:
+    """Run baseline evaluation (if needed) and CVAE evaluation, writing artifacts/metrics.json."""
+    baselines_path = artifacts_dir / "baseline_metrics.json"
+    if baselines_path.exists():
+        baselines = json.loads(baselines_path.read_text(encoding="utf-8"))
+    else:
+        baselines = evaluate_baselines(artifacts_dir=artifacts_dir)
+    cvae = evaluate_cvae(artifacts_dir=artifacts_dir, baselines=baselines)
+    combined = {"baselines": baselines, "cvae": cvae}
+    (artifacts_dir / "metrics.json").write_text(json.dumps(combined, indent=2), encoding="utf-8")
+    return combined
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate BrainTwin-ASD baselines.")
     parser.add_argument("--artifacts-dir", type=Path, default=ARTIFACTS_DIR)

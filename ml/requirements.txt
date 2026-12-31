@@ -1,2 +1,4 @@
 nilearn==0.14.1
 neuroHarmonize==2.5.2
+# Installed from https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
