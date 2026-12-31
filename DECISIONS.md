@@ -40,3 +40,10 @@ Implementation choices made where PRD.md left details open.
 - **Simulate response:** Returns `original_matrix`, `simulated_matrix`, `difference_matrix`, the 20 largest absolute changes (`top_changes`), `reference_group` (`sex`, `age_window_years`, `count`, `min_required`), latent distances before/after, and the fixed disclaimer string.
 - **CORS:** Explicitly allows `http://localhost:5173` and `http://127.0.0.1:5173` for `GET` and `POST`.
 - **Missing artifacts fail loudly:** Startup (`lifespan`) raises `FileNotFoundError` listing missing files if Phases 1–3 outputs are absent.
+
+## Phase 5: Frontend
+- **Dependencies:** Minimal set only — `react`, `react-dom`, `typescript`, `vite`, `@vitejs/plugin-react`, `tailwindcss`, `@tailwindcss/vite`, and `@fontsource/ibm-plex-sans` (weights 400 and 600 bundled locally, zero external CDN requests). No icon library, no chart library, no UI component kit.
+- **Matrix rendering & colour scales:** Rendered with HTML5 `<canvas>` (`imageRendering: pixelated`) using exact token RGB stops (`#403D39` → `#FFFCF2` → `#EB5E28`). Original and Simulated matrices use fixed symmetric `[-1.00, +1.00]` Pearson `r`; Difference matrix uses fixed symmetric `[-0.25, +0.25]` Pearson `Δr` (clamped at ends in colour only; hover tooltip always shows exact un-clamped value). Scale `±0.25` was chosen from real `α = 1.0` test-set `|Δr|` distribution (median max `0.185`, p95 max `0.3695`, max `0.4503`).
+- **Charts:** Flat inline SVG plots for training/validation MSE curves and simulation direction distance curve, using only design tokens and no gradients.
+- **API base URL:** Defaults to `http://127.0.0.1:8000` and can be overridden with `VITE_API_BASE`.
+- **Browser verification limit:** Automated Chrome visual inspection via `chrome_devtools` could not connect because Chrome remote debugging was not active (`DevToolsActivePort` missing). Live HTTP + CORS checks, TypeScript/Vite build, programmatic WCAG contrast calculation, and static anti-slop/terminology audits all passed.
