@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { runSimulation } from "../api";
 import type { SimulateResponse, Subject } from "../types";
+import { BrainView } from "./BrainView";
 import { MatrixCanvas } from "./MatrixCanvas";
 
 interface SimulateScreenProps {
@@ -26,6 +27,8 @@ export function SimulateScreen({ subjects, selectedSubjectId, onSelectSubject }:
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<"matrix" | "brain">("matrix");
+  const [selectedRegion, setSelectedRegion] = useState<number>(0);
 
   async function executeSimulation(subjectId: string, alpha: number) {
     if (!subjectId) return;
@@ -276,34 +279,69 @@ export function SimulateScreen({ subjects, selectedSubjectId, onSelectSubject }:
             </div>
           </div>
 
-          {/* Three matrices */}
-          <div className="flex flex-wrap gap-6 items-start">
-            <MatrixCanvas
-              title="Original"
-              matrix={result.original_matrix}
-              regionNames={result.region_names}
-              scaleMax={1.0}
-              legendLabel="Pearson r"
-              displaySize={348}
-            />
-            <MatrixCanvas
-              title={`Simulated (α = ${result.alpha.toFixed(2)})`}
-              matrix={result.simulated_matrix}
-              regionNames={result.region_names}
-              scaleMax={1.0}
-              legendLabel="Pearson r"
-              displaySize={348}
-            />
-            <MatrixCanvas
-              title="Difference (simulated − original)"
-              matrix={result.difference_matrix}
-              regionNames={result.region_names}
-              scaleMax={0.25}
-              clampedEnds
-              legendLabel="Pearson Δr"
-              displaySize={348}
-            />
+          {/* View toggle: Matrix view | Brain view */}
+          <div className="flex items-center gap-2" role="group" aria-label="Simulate view mode">
+            <button
+              type="button"
+              aria-pressed={viewMode === "matrix"}
+              onClick={() => setViewMode("matrix")}
+              className={`rounded-[4px] border px-3 py-1 text-sm font-semibold cursor-pointer ${
+                viewMode === "matrix" ? "border-ink bg-ink text-paper" : "border-stone bg-paper text-ink"
+              }`}
+            >
+              Matrix view
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === "brain"}
+              onClick={() => setViewMode("brain")}
+              className={`rounded-[4px] border px-3 py-1 text-sm font-semibold cursor-pointer ${
+                viewMode === "brain" ? "border-ink bg-ink text-paper" : "border-stone bg-paper text-ink"
+              }`}
+            >
+              Brain view
+            </button>
           </div>
+
+          {viewMode === "brain" ? (
+            <BrainView
+              mode="simulate"
+              matrix={result.original_matrix}
+              simulatedMatrix={result.simulated_matrix}
+              differenceMatrix={result.difference_matrix}
+              regionNames={result.region_names}
+              selectedRegion={selectedRegion}
+              onSelectRegion={setSelectedRegion}
+            />
+          ) : (
+            <div className="flex flex-wrap gap-6 items-start">
+              <MatrixCanvas
+                title="Original"
+                matrix={result.original_matrix}
+                regionNames={result.region_names}
+                scaleMax={1.0}
+                legendLabel="Pearson r"
+                displaySize={348}
+              />
+              <MatrixCanvas
+                title={`Simulated (α = ${result.alpha.toFixed(2)})`}
+                matrix={result.simulated_matrix}
+                regionNames={result.region_names}
+                scaleMax={1.0}
+                legendLabel="Pearson r"
+                displaySize={348}
+              />
+              <MatrixCanvas
+                title="Difference (simulated − original)"
+                matrix={result.difference_matrix}
+                regionNames={result.region_names}
+                scaleMax={0.25}
+                clampedEnds
+                legendLabel="Pearson Δr"
+                displaySize={348}
+              />
+            </div>
+          )}
 
           {/* Top 20 largest changes */}
           <div className="flex flex-col gap-2">

@@ -1,4 +1,5 @@
 nilearn==0.14.1
 neuroHarmonize==2.5.2
+scikit-image==0.26.0
 # Installed from https://download.pytorch.org/whl/cpu
 torch==2.16.0+cpu

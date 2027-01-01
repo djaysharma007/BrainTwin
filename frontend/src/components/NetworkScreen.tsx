@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { fetchConnectivity } from "../api";
 import type { ConnectivityResponse, Subject } from "../types";
+import { BrainView } from "./BrainView";
 import { MatrixCanvas } from "./MatrixCanvas";
 
 interface NetworkScreenProps {
@@ -20,6 +21,7 @@ export function NetworkScreen({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedRegion, setSelectedRegion] = useState<number>(0);
+  const [viewMode, setViewMode] = useState<"matrix" | "brain">("matrix");
 
   useEffect(() => {
     if (!selectedSubjectId) return;
@@ -131,79 +133,114 @@ export function NetworkScreen({
       )}
 
       {!loading && !error && data && (
-        <div className="flex flex-wrap items-start gap-8">
-          <MatrixCanvas
-            title="Original connectivity"
-            matrix={data.matrix}
-            regionNames={data.region_names}
-            scaleMax={1.0}
-            legendLabel="Pearson r"
-            displaySize={464}
-            selectedRegion={selectedRegion}
-            onSelectRegion={setSelectedRegion}
-          />
-
-          <div className="flex-1 min-w-[300px] flex flex-col gap-3">
-            <div className="flex flex-col gap-1">
-              <label htmlFor="region-select" className="text-xs font-semibold text-ink">
-                Selected region
-              </label>
-              <select
-                id="region-select"
-                value={selectedRegion}
-                onChange={(e) => setSelectedRegion(Number(e.target.value))}
-                className="rounded-[4px] border border-stone bg-paper px-2 py-1.5 text-ink max-w-md"
-              >
-                {data.region_names.map((name, idx) => (
-                  <option key={data.region_indices[idx]} value={idx}>
-                    {idx + 1}. {name} ({data.region_indices[idx]})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="border border-stone rounded-[4px] p-3">
-              <div className="text-xs text-graphite">Active region</div>
-              <div className="font-semibold text-ink break-words">
-                {data.region_names[selectedRegion]} (AAL {data.region_indices[selectedRegion]})
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-sm font-semibold text-ink mb-2">
-                15 strongest connections
-              </h2>
-              <div className="overflow-x-auto border border-stone rounded-[4px]">
-                <table className="w-full border-collapse text-left">
-                  <thead>
-                    <tr className="border-b border-stone">
-                      <th className="px-3 py-2 font-semibold text-ink">Region</th>
-                      <th className="px-3 py-2 font-semibold text-ink text-right">Pearson r</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {strongest.map((item) => (
-                      <tr key={item.idx} className="border-b border-stone last:border-b-0">
-                        <td className="px-3 py-1.5 break-words">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedRegion(item.idx)}
-                            className="text-left underline decoration-stone hover:decoration-ink text-ink cursor-pointer break-words"
-                          >
-                            {item.name}
-                          </button>
-                        </td>
-                        <td className="px-3 py-1.5 text-right tabular-nums text-ink">
-                          {item.r >= 0 ? "+" : ""}
-                          {item.r.toFixed(4)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center gap-2" role="group" aria-label="Network view mode">
+            <button
+              type="button"
+              aria-pressed={viewMode === "matrix"}
+              onClick={() => setViewMode("matrix")}
+              className={`rounded-[4px] border px-3 py-1 text-sm font-semibold cursor-pointer ${
+                viewMode === "matrix" ? "border-ink bg-ink text-paper" : "border-stone bg-paper text-ink"
+              }`}
+            >
+              Matrix view
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === "brain"}
+              onClick={() => setViewMode("brain")}
+              className={`rounded-[4px] border px-3 py-1 text-sm font-semibold cursor-pointer ${
+                viewMode === "brain" ? "border-ink bg-ink text-paper" : "border-stone bg-paper text-ink"
+              }`}
+            >
+              Brain view
+            </button>
           </div>
+
+          {viewMode === "brain" ? (
+            <BrainView
+              mode="network"
+              matrix={data.matrix}
+              regionNames={data.region_names}
+              selectedRegion={selectedRegion}
+              onSelectRegion={setSelectedRegion}
+            />
+          ) : (
+            <div className="flex flex-wrap items-start gap-8">
+              <MatrixCanvas
+                title="Original connectivity"
+                matrix={data.matrix}
+                regionNames={data.region_names}
+                scaleMax={1.0}
+                legendLabel="Pearson r"
+                displaySize={464}
+                selectedRegion={selectedRegion}
+                onSelectRegion={setSelectedRegion}
+              />
+
+              <div className="flex-1 min-w-[300px] flex flex-col gap-3">
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="region-select" className="text-xs font-semibold text-ink">
+                    Selected region
+                  </label>
+                  <select
+                    id="region-select"
+                    value={selectedRegion}
+                    onChange={(e) => setSelectedRegion(Number(e.target.value))}
+                    className="rounded-[4px] border border-stone bg-paper px-2 py-1.5 text-ink max-w-md"
+                  >
+                    {data.region_names.map((name, idx) => (
+                      <option key={data.region_indices[idx]} value={idx}>
+                        {idx + 1}. {name} ({data.region_indices[idx]})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="border border-stone rounded-[4px] p-3">
+                  <div className="text-xs text-graphite">Active region</div>
+                  <div className="font-semibold text-ink break-words">
+                    {data.region_names[selectedRegion]} (AAL {data.region_indices[selectedRegion]})
+                  </div>
+                </div>
+
+                <div>
+                  <h2 className="text-sm font-semibold text-ink mb-2">
+                    15 strongest connections
+                  </h2>
+                  <div className="overflow-x-auto border border-stone rounded-[4px]">
+                    <table className="w-full border-collapse text-left">
+                      <thead>
+                        <tr className="border-b border-stone">
+                          <th className="px-3 py-2 font-semibold text-ink">Region</th>
+                          <th className="px-3 py-2 font-semibold text-ink text-right">Pearson r</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {strongest.map((item) => (
+                          <tr key={item.idx} className="border-b border-stone last:border-b-0">
+                            <td className="px-3 py-1.5 break-words">
+                              <button
+                                type="button"
+                                onClick={() => setSelectedRegion(item.idx)}
+                                className="text-left underline decoration-stone hover:decoration-ink text-ink cursor-pointer break-words"
+                              >
+                                {item.name}
+                              </button>
+                            </td>
+                            <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                              {item.r >= 0 ? "+" : ""}
+                              {item.r.toFixed(4)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

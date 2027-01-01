@@ -1,0 +1,2826 @@
+{
+  "atlas": "AAL (SPM12)",
+  "coordinate_system": "Three.js Y-up right-handed: x=MNI_x (Right+), y=MNI_z (Superior+), z=-MNI_y (Anterior-)",
+  "mni_axcodes": [
+    "L",
+    "A",
+    "S"
+  ],
+  "mni_affine_det": -8.0,
+  "rotation_det": 1.0,
+  "binary_file": "aal_meshes.bin",
+  "binary_bytes": 5957400,
+  "n_regions": 116,
+  "total_vertices": 165342,
+  "total_triangles": 331108,
+  "bounds_min_three": [
+    -73.0,
+    -63.0,
+    -73.0
+  ],
+  "bounds_max_three": [
+    73.0,
+    83.0,
+    107.0
+  ],
+  "center_three": [
+    0.0,
+    10.0,
+    17.0
+  ],
+  "verification": {
+    "all_116_match_region_names_json": true,
+    "hemisphere_lr_checked": 116,
+    "left_all_x_negative": true,
+    "right_all_x_positive": true,
+    "midline_all_abs_x_lt_15mm": true,
+    "winding_flipped_count": 0,
+    "all_signed_volumes_positive": true
+  },
+  "regions": [
+    {
+      "column_index": 0,
+      "aal_index": "2001",
+      "name": "Precentral_L",
+      "hemisphere": "Left",
+      "voxel_count": 3526,
+      "centroid_mni": [
+        -38.93,
+        -6.961,
+        49.64
+      ],
+      "centroid_three": [
+        -38.93,
+        49.64,
+        6.961
+      ],
+      "pos_byte_offset": 0,
+      "pos_float_count": 7884,
+      "idx_uint32_count": 15780,
+      "vertex_count": 2628,
+      "triangle_count": 5260,
+      "signed_volume_mm3": 27926.33,
+      "idx_byte_offset": 1984104
+    },
+    {
+      "column_index": 1,
+      "aal_index": "2002",
+      "name": "Precentral_R",
+      "hemisphere": "Right",
+      "voxel_count": 3381,
+      "centroid_mni": [
+        41.101,
+        -9.55,
+        50.81
+      ],
+      "centroid_three": [
+        41.101,
+        50.81,
+        9.55
+      ],
+      "pos_byte_offset": 31536,
+      "pos_float_count": 8229,
+      "idx_uint32_count": 16482,
+      "vertex_count": 2743,
+      "triangle_count": 5494,
+      "signed_volume_mm3": 26759.33,
+      "idx_byte_offset": 2047224
+    },
+    {
+      "column_index": 2,
+      "aal_index": "2101",
+      "name": "Frontal_Sup_L",
+      "hemisphere": "Left",
+      "voxel_count": 3599,
+      "centroid_mni": [
+        -18.773,
+        33.49,
+        40.954
+      ],
+      "centroid_three": [
+        -18.773,
+        40.954,
+        -33.49
+      ],
+      "pos_byte_offset": 64452,
+      "pos_float_count": 10566,
+      "idx_uint32_count": 21264,
+      "vertex_count": 3522,
+      "triangle_count": 7088,
+      "signed_volume_mm3": 28350.33,
+      "idx_byte_offset": 2113152
+    },
+    {
+      "column_index": 3,
+      "aal_index": "2102",
+      "name": "Frontal_Sup_R",
+      "hemisphere": "Right",
+      "voxel_count": 4056,
+      "centroid_mni": [
+        21.603,
+        29.91,
+        42.504
+      ],
+      "centroid_three": [
+        21.603,
+        42.504,
+        -29.91
+      ],
+      "pos_byte_offset": 106716,
+      "pos_float_count": 10920,
+      "idx_uint32_count": 21888,
+      "vertex_count": 3640,
+      "triangle_count": 7296,
+      "signed_volume_mm3": 32022.0,
+      "idx_byte_offset": 2198208
+    },
+    {
+      "column_index": 4,
+      "aal_index": "2111",
+      "name": "Frontal_Sup_Orb_L",
+      "hemisphere": "Left",
+      "voxel_count": 963,
+      "centroid_mni": [
+        -16.825,
+        45.919,
+        -14.719
+      ],
+      "centroid_three": [
+        -16.825,
+        -14.719,
+        -45.919
+      ],
+      "pos_byte_offset": 150396,
+      "pos_float_count": 4080,
+      "idx_uint32_count": 8196,
+      "vertex_count": 1360,
+      "triangle_count": 2732,
+      "signed_volume_mm3": 7506.0,
+      "idx_byte_offset": 2285760
+    },
+    {
+      "column_index": 5,
+      "aal_index": "2112",
+      "name": "Frontal_Sup_Orb_R",
+      "hemisphere": "Right",
+      "voxel_count": 997,
+      "centroid_mni": [
+        18.179,
+        46.618,
+        -15.494
+      ],
+      "centroid_three": [
+        18.179,
+        -15.494,
+        -46.618
+      ],
+      "pos_byte_offset": 166716,
+      "pos_float_count": 4128,
+      "idx_uint32_count": 8316,
+      "vertex_count": 1376,
+      "triangle_count": 2772,
+      "signed_volume_mm3": 7760.0,
+      "idx_byte_offset": 2318544
+    },
+    {
+      "column_index": 6,
+      "aal_index": "2201",
+      "name": "Frontal_Mid_L",
+      "hemisphere": "Left",
+      "voxel_count": 4863,
+      "centroid_mni": [
+        -33.759,
+        31.489,
+        34.131
+      ],
+      "centroid_three": [
+        -33.759,
+        34.131,
+        -31.489
+      ],
+      "pos_byte_offset": 183228,
+      "pos_float_count": 10410,
+      "idx_uint32_count": 20856,
+      "vertex_count": 3470,
+      "triangle_count": 6952,
+      "signed_volume_mm3": 38560.33,
+      "idx_byte_offset": 2351808
+    },
+    {
+      "column_index": 7,
+      "aal_index": "2202",
+      "name": "Frontal_Mid_R",
+      "hemisphere": "Right",
+      "voxel_count": 5104,
+      "centroid_mni": [
+        37.392,
+        31.751,
+        32.814
+      ],
+      "centroid_three": [
+        37.392,
+        32.814,
+        -31.751
+      ],
+      "pos_byte_offset": 224868,
+      "pos_float_count": 11133,
+      "idx_uint32_count": 22266,
+      "vertex_count": 3711,
+      "triangle_count": 7422,
+      "signed_volume_mm3": 40479.33,
+      "idx_byte_offset": 2435232
+    },
+    {
+      "column_index": 8,
+      "aal_index": "2211",
+      "name": "Frontal_Mid_Orb_L",
+      "hemisphere": "Left",
+      "voxel_count": 888,
+      "centroid_mni": [
+        -30.885,
+        49.142,
+        -10.986
+      ],
+      "centroid_three": [
+        -30.885,
+        -10.986,
+        -49.142
+      ],
+      "pos_byte_offset": 269400,
+      "pos_float_count": 2940,
+      "idx_uint32_count": 5868,
+      "vertex_count": 980,
+      "triangle_count": 1956,
+      "signed_volume_mm3": 6950.33,
+      "idx_byte_offset": 2524296
+    },
+    {
+      "column_index": 9,
+      "aal_index": "2212",
+      "name": "Frontal_Mid_Orb_R",
+      "hemisphere": "Right",
+      "voxel_count": 1015,
+      "centroid_mni": [
+        32.895,
+        51.275,
+        -12.142
+      ],
+      "centroid_three": [
+        32.895,
+        -12.142,
+        -51.275
+      ],
+      "pos_byte_offset": 281160,
+      "pos_float_count": 3198,
+      "idx_uint32_count": 6408,
+      "vertex_count": 1066,
+      "triangle_count": 2136,
+      "signed_volume_mm3": 7952.33,
+      "idx_byte_offset": 2547768
+    },
+    {
+      "column_index": 10,
+      "aal_index": "2301",
+      "name": "Frontal_Inf_Oper_L",
+      "hemisphere": "Left",
+      "voxel_count": 1038,
+      "centroid_mni": [
+        -48.796,
+        11.491,
+        17.802
+      ],
+      "centroid_three": [
+        -48.796,
+        17.802,
+        -11.491
+      ],
+      "pos_byte_offset": 293952,
+      "pos_float_count": 3555,
+      "idx_uint32_count": 7110,
+      "vertex_count": 1185,
+      "triangle_count": 2370,
+      "signed_volume_mm3": 8096.67,
+      "idx_byte_offset": 2573400
+    },
+    {
+      "column_index": 11,
+      "aal_index": "2302",
+      "name": "Frontal_Inf_Oper_R",
+      "hemisphere": "Right",
+      "voxel_count": 1399,
+      "centroid_mni": [
+        49.927,
+        13.675,
+        20.196
+      ],
+      "centroid_three": [
+        49.927,
+        20.196,
+        -13.675
+      ],
+      "pos_byte_offset": 308172,
+      "pos_float_count": 4320,
+      "idx_uint32_count": 8652,
+      "vertex_count": 1440,
+      "triangle_count": 2884,
+      "signed_volume_mm3": 10995.67,
+      "idx_byte_offset": 2601840
+    },
+    {
+      "column_index": 12,
+      "aal_index": "2311",
+      "name": "Frontal_Inf_Tri_L",
+      "hemisphere": "Left",
+      "voxel_count": 2529,
+      "centroid_mni": [
+        -45.89,
+        28.667,
+        12.583
+      ],
+      "centroid_three": [
+        -45.89,
+        12.583,
+        -28.667
+      ],
+      "pos_byte_offset": 325452,
+      "pos_float_count": 4854,
+      "idx_uint32_count": 9696,
+      "vertex_count": 1618,
+      "triangle_count": 3232,
+      "signed_volume_mm3": 20050.67,
+      "idx_byte_offset": 2636448
+    },
+    {
+      "column_index": 13,
+      "aal_index": "2312",
+      "name": "Frontal_Inf_Tri_R",
+      "hemisphere": "Right",
+      "voxel_count": 2151,
+      "centroid_mni": [
+        50.061,
+        28.902,
+        12.817
+      ],
+      "centroid_three": [
+        50.061,
+        12.817,
+        -28.902
+      ],
+      "pos_byte_offset": 344868,
+      "pos_float_count": 4896,
+      "idx_uint32_count": 9780,
+      "vertex_count": 1632,
+      "triangle_count": 3260,
+      "signed_volume_mm3": 16995.0,
+      "idx_byte_offset": 2675232
+    },
+    {
+      "column_index": 14,
+      "aal_index": "2321",
+      "name": "Frontal_Inf_Orb_L",
+      "hemisphere": "Left",
+      "voxel_count": 1690,
+      "centroid_mni": [
+        -36.24,
+        29.492,
+        -13.459
+      ],
+      "centroid_three": [
+        -36.24,
+        -13.459,
+        -29.492
+      ],
+      "pos_byte_offset": 364452,
+      "pos_float_count": 4341,
+      "idx_uint32_count": 8682,
+      "vertex_count": 1447,
+      "triangle_count": 2894,
+      "signed_volume_mm3": 13335.0,
+      "idx_byte_offset": 2714352
+    },
+    {
+      "column_index": 15,
+      "aal_index": "2322",
+      "name": "Frontal_Inf_Orb_R",
+      "hemisphere": "Right",
+      "voxel_count": 1707,
+      "centroid_mni": [
+        40.91,
+        30.995,
+        -13.258
+      ],
+      "centroid_three": [
+        40.91,
+        -13.258,
+        -30.995
+      ],
+      "pos_byte_offset": 381816,
+      "pos_float_count": 4473,
+      "idx_uint32_count": 8970,
+      "vertex_count": 1491,
+      "triangle_count": 2990,
+      "signed_volume_mm3": 13475.33,
+      "idx_byte_offset": 2749080
+    },
+    {
+      "column_index": 16,
+      "aal_index": "2331",
+      "name": "Rolandic_Oper_L",
+      "hemisphere": "Left",
+      "voxel_count": 990,
+      "centroid_mni": [
+        -47.406,
+        -9.776,
+        12.638
+      ],
+      "centroid_three": [
+        -47.406,
+        12.638,
+        9.776
+      ],
+      "pos_byte_offset": 399708,
+      "pos_float_count": 3447,
+      "idx_uint32_count": 6882,
+      "vertex_count": 1149,
+      "triangle_count": 2294,
+      "signed_volume_mm3": 7725.67,
+      "idx_byte_offset": 2784960
+    },
+    {
+      "column_index": 17,
+      "aal_index": "2332",
+      "name": "Rolandic_Oper_R",
+      "hemisphere": "Right",
+      "voxel_count": 1331,
+      "centroid_mni": [
+        52.382,
+        -7.537,
+        13.33
+      ],
+      "centroid_three": [
+        52.382,
+        13.33,
+        7.537
+      ],
+      "pos_byte_offset": 413496,
+      "pos_float_count": 3834,
+      "idx_uint32_count": 7656,
+      "vertex_count": 1278,
+      "triangle_count": 2552,
+      "signed_volume_mm3": 10455.67,
+      "idx_byte_offset": 2812488
+    },
+    {
+      "column_index": 18,
+      "aal_index": "2401",
+      "name": "Supp_Motor_Area_L",
+      "hemisphere": "Left",
+      "voxel_count": 2147,
+      "centroid_mni": [
+        -5.691,
+        3.55,
+        60.064
+      ],
+      "centroid_three": [
+        -5.691,
+        60.064,
+        -3.55
+      ],
+      "pos_byte_offset": 428832,
+      "pos_float_count": 4512,
+      "idx_uint32_count": 9012,
+      "vertex_count": 1504,
+      "triangle_count": 3004,
+      "signed_volume_mm3": 16992.33,
+      "idx_byte_offset": 2843112
+    },
+    {
+      "column_index": 19,
+      "aal_index": "2402",
+      "name": "Supp_Motor_Area_R",
+      "hemisphere": "Right",
+      "voxel_count": 2371,
+      "centroid_mni": [
+        8.246,
+        -1.093,
+        60.513
+      ],
+      "centroid_three": [
+        8.246,
+        60.513,
+        1.093
+      ],
+      "pos_byte_offset": 446880,
+      "pos_float_count": 4566,
+      "idx_uint32_count": 9120,
+      "vertex_count": 1522,
+      "triangle_count": 3040,
+      "signed_volume_mm3": 18785.67,
+      "idx_byte_offset": 2879160
+    },
+    {
+      "column_index": 20,
+      "aal_index": "2501",
+      "name": "Olfactory_L",
+      "hemisphere": "Left",
+      "voxel_count": 280,
+      "centroid_mni": [
+        -8.264,
+        13.864,
+        -12.686
+      ],
+      "centroid_three": [
+        -8.264,
+        -12.686,
+        -13.864
+      ],
+      "pos_byte_offset": 465144,
+      "pos_float_count": 1449,
+      "idx_uint32_count": 2898,
+      "vertex_count": 483,
+      "triangle_count": 966,
+      "signed_volume_mm3": 2113.0,
+      "idx_byte_offset": 2915640
+    },
+    {
+      "column_index": 21,
+      "aal_index": "2502",
+      "name": "Olfactory_R",
+      "hemisphere": "Right",
+      "voxel_count": 289,
+      "centroid_mni": [
+        10.125,
+        14.664,
+        -12.561
+      ],
+      "centroid_three": [
+        10.125,
+        -12.561,
+        -14.664
+      ],
+      "pos_byte_offset": 470940,
+      "pos_float_count": 1485,
+      "idx_uint32_count": 2970,
+      "vertex_count": 495,
+      "triangle_count": 990,
+      "signed_volume_mm3": 2186.0,
+      "idx_byte_offset": 2927232
+    },
+    {
+      "column_index": 22,
+      "aal_index": "2601",
+      "name": "Frontal_Sup_Medial_L",
+      "hemisphere": "Left",
+      "voxel_count": 2992,
+      "centroid_mni": [
+        -5.174,
+        47.887,
+        29.636
+      ],
+      "centroid_three": [
+        -5.174,
+        29.636,
+        -47.887
+      ],
+      "pos_byte_offset": 476880,
+      "pos_float_count": 6567,
+      "idx_uint32_count": 13134,
+      "vertex_count": 2189,
+      "triangle_count": 4378,
+      "signed_volume_mm3": 23694.33,
+      "idx_byte_offset": 2939112
+    },
+    {
+      "column_index": 23,
+      "aal_index": "2602",
+      "name": "Frontal_Sup_Medial_R",
+      "hemisphere": "Right",
+      "voxel_count": 2134,
+      "centroid_mni": [
+        8.751,
+        49.529,
+        28.927
+      ],
+      "centroid_three": [
+        8.751,
+        28.927,
+        -49.529
+      ],
+      "pos_byte_offset": 503148,
+      "pos_float_count": 5523,
+      "idx_uint32_count": 11046,
+      "vertex_count": 1841,
+      "triangle_count": 3682,
+      "signed_volume_mm3": 16801.0,
+      "idx_byte_offset": 2991648
+    },
+    {
+      "column_index": 24,
+      "aal_index": "2611",
+      "name": "Frontal_Med_Orb_L",
+      "hemisphere": "Left",
+      "voxel_count": 719,
+      "centroid_mni": [
+        -5.438,
+        52.517,
+        -8.857
+      ],
+      "centroid_three": [
+        -5.438,
+        -8.857,
+        -52.517
+      ],
+      "pos_byte_offset": 525240,
+      "pos_float_count": 2154,
+      "idx_uint32_count": 4296,
+      "vertex_count": 718,
+      "triangle_count": 1432,
+      "signed_volume_mm3": 5610.0,
+      "idx_byte_offset": 3035832
+    },
+    {
+      "column_index": 25,
+      "aal_index": "2612",
+      "name": "Frontal_Med_Orb_R",
+      "hemisphere": "Right",
+      "voxel_count": 856,
+      "centroid_mni": [
+        7.834,
+        50.407,
+        -8.516
+      ],
+      "centroid_three": [
+        7.834,
+        -8.516,
+        -50.407
+      ],
+      "pos_byte_offset": 533856,
+      "pos_float_count": 2388,
+      "idx_uint32_count": 4764,
+      "vertex_count": 796,
+      "triangle_count": 1588,
+      "signed_volume_mm3": 6703.67,
+      "idx_byte_offset": 3053016
+    },
+    {
+      "column_index": 26,
+      "aal_index": "2701",
+      "name": "Rectus_L",
+      "hemisphere": "Left",
+      "voxel_count": 852,
+      "centroid_mni": [
+        -5.441,
+        35.707,
+        -19.568
+      ],
+      "centroid_three": [
+        -5.441,
+        -19.568,
+        -35.707
+      ],
+      "pos_byte_offset": 543408,
+      "pos_float_count": 2574,
+      "idx_uint32_count": 5136,
+      "vertex_count": 858,
+      "triangle_count": 1712,
+      "signed_volume_mm3": 6648.33,
+      "idx_byte_offset": 3072072
+    },
+    {
+      "column_index": 27,
+      "aal_index": "2702",
+      "name": "Rectus_R",
+      "hemisphere": "Right",
+      "voxel_count": 745,
+      "centroid_mni": [
+        8.003,
+        34.451,
+        -19.436
+      ],
+      "centroid_three": [
+        8.003,
+        -19.436,
+        -34.451
+      ],
+      "pos_byte_offset": 553704,
+      "pos_float_count": 2418,
+      "idx_uint32_count": 4824,
+      "vertex_count": 806,
+      "triangle_count": 1608,
+      "signed_volume_mm3": 5805.0,
+      "idx_byte_offset": 3092616
+    },
+    {
+      "column_index": 28,
+      "aal_index": "3001",
+      "name": "Insula_L",
+      "hemisphere": "Left",
+      "voxel_count": 1858,
+      "centroid_mni": [
+        -35.41,
+        5.44,
+        2.172
+      ],
+      "centroid_three": [
+        -35.41,
+        2.172,
+        -5.44
+      ],
+      "pos_byte_offset": 563376,
+      "pos_float_count": 6045,
+      "idx_uint32_count": 12138,
+      "vertex_count": 2015,
+      "triangle_count": 4046,
+      "signed_volume_mm3": 14659.33,
+      "idx_byte_offset": 3111912
+    },
+    {
+      "column_index": 29,
+      "aal_index": "3002",
+      "name": "Insula_R",
+      "hemisphere": "Right",
+      "voxel_count": 1770,
+      "centroid_mni": [
+        38.722,
+        5.02,
+        0.814
+      ],
+      "centroid_three": [
+        38.722,
+        0.814,
+        -5.02
+      ],
+      "pos_byte_offset": 587556,
+      "pos_float_count": 5793,
+      "idx_uint32_count": 11610,
+      "vertex_count": 1931,
+      "triangle_count": 3870,
+      "signed_volume_mm3": 13943.0,
+      "idx_byte_offset": 3160464
+    },
+    {
+      "column_index": 30,
+      "aal_index": "4001",
+      "name": "Cingulum_Ant_L",
+      "hemisphere": "Left",
+      "voxel_count": 1400,
+      "centroid_mni": [
+        -4.364,
+        34.196,
+        12.536
+      ],
+      "centroid_three": [
+        -4.364,
+        12.536,
+        -34.196
+      ],
+      "pos_byte_offset": 610728,
+      "pos_float_count": 4476,
+      "idx_uint32_count": 8952,
+      "vertex_count": 1492,
+      "triangle_count": 2984,
+      "signed_volume_mm3": 10955.33,
+      "idx_byte_offset": 3206904
+    },
+    {
+      "column_index": 31,
+      "aal_index": "4002",
+      "name": "Cingulum_Ant_R",
+      "hemisphere": "Right",
+      "voxel_count": 1313,
+      "centroid_mni": [
+        8.117,
+        35.723,
+        14.433
+      ],
+      "centroid_three": [
+        8.117,
+        14.433,
+        -35.723
+      ],
+      "pos_byte_offset": 628632,
+      "pos_float_count": 3732,
+      "idx_uint32_count": 7452,
+      "vertex_count": 1244,
+      "triangle_count": 2484,
+      "signed_volume_mm3": 10301.33,
+      "idx_byte_offset": 3242712
+    },
+    {
+      "column_index": 32,
+      "aal_index": "4011",
+      "name": "Cingulum_Mid_L",
+      "hemisphere": "Left",
+      "voxel_count": 1941,
+      "centroid_mni": [
+        -5.883,
+        -16.101,
+        40.214
+      ],
+      "centroid_three": [
+        -5.883,
+        40.214,
+        16.101
+      ],
+      "pos_byte_offset": 643560,
+      "pos_float_count": 4866,
+      "idx_uint32_count": 9720,
+      "vertex_count": 1622,
+      "triangle_count": 3240,
+      "signed_volume_mm3": 15295.0,
+      "idx_byte_offset": 3272520
+    },
+    {
+      "column_index": 33,
+      "aal_index": "4012",
+      "name": "Cingulum_Mid_R",
+      "hemisphere": "Right",
+      "voxel_count": 2203,
+      "centroid_mni": [
+        7.664,
+        -10.197,
+        38.438
+      ],
+      "centroid_three": [
+        7.664,
+        38.438,
+        10.197
+      ],
+      "pos_byte_offset": 663024,
+      "pos_float_count": 5496,
+      "idx_uint32_count": 10980,
+      "vertex_count": 1832,
+      "triangle_count": 3660,
+      "signed_volume_mm3": 17386.33,
+      "idx_byte_offset": 3311400
+    },
+    {
+      "column_index": 34,
+      "aal_index": "4021",
+      "name": "Cingulum_Post_L",
+      "hemisphere": "Left",
+      "voxel_count": 463,
+      "centroid_mni": [
+        -5.205,
+        -44.173,
+        23.279
+      ],
+      "centroid_three": [
+        -5.205,
+        23.279,
+        44.173
+      ],
+      "pos_byte_offset": 685008,
+      "pos_float_count": 1707,
+      "idx_uint32_count": 3414,
+      "vertex_count": 569,
+      "triangle_count": 1138,
+      "signed_volume_mm3": 3582.0,
+      "idx_byte_offset": 3355320
+    },
+    {
+      "column_index": 35,
+      "aal_index": "4022",
+      "name": "Cingulum_Post_R",
+      "hemisphere": "Right",
+      "voxel_count": 335,
+      "centroid_mni": [
+        7.176,
+        -43.087,
+        20.472
+      ],
+      "centroid_three": [
+        7.176,
+        20.472,
+        43.087
+      ],
+      "pos_byte_offset": 691836,
+      "pos_float_count": 1461,
+      "idx_uint32_count": 2922,
+      "vertex_count": 487,
+      "triangle_count": 974,
+      "signed_volume_mm3": 2560.67,
+      "idx_byte_offset": 3368976
+    },
+    {
+      "column_index": 36,
+      "aal_index": "4101",
+      "name": "Hippocampus_L",
+      "hemisphere": "Left",
+      "voxel_count": 932,
+      "centroid_mni": [
+        -25.255,
+        -21.964,
+        -11.384
+      ],
+      "centroid_three": [
+        -25.255,
+        -11.384,
+        21.964
+      ],
+      "pos_byte_offset": 697680,
+      "pos_float_count": 3432,
+      "idx_uint32_count": 6876,
+      "vertex_count": 1144,
+      "triangle_count": 2292,
+      "signed_volume_mm3": 7277.0,
+      "idx_byte_offset": 3380664
+    },
+    {
+      "column_index": 37,
+      "aal_index": "4102",
+      "name": "Hippocampus_R",
+      "hemisphere": "Right",
+      "voxel_count": 946,
+      "centroid_mni": [
+        28.945,
+        -20.992,
+        -11.577
+      ],
+      "centroid_three": [
+        28.945,
+        -11.577,
+        20.992
+      ],
+      "pos_byte_offset": 711408,
+      "pos_float_count": 3516,
+      "idx_uint32_count": 7068,
+      "vertex_count": 1172,
+      "triangle_count": 2356,
+      "signed_volume_mm3": 7371.0,
+      "idx_byte_offset": 3408168
+    },
+    {
+      "column_index": 38,
+      "aal_index": "4111",
+      "name": "ParaHippocampal_L",
+      "hemisphere": "Left",
+      "voxel_count": 978,
+      "centroid_mni": [
+        -21.493,
+        -17.292,
+        -21.918
+      ],
+      "centroid_three": [
+        -21.493,
+        -21.918,
+        17.292
+      ],
+      "pos_byte_offset": 725472,
+      "pos_float_count": 3702,
+      "idx_uint32_count": 7392,
+      "vertex_count": 1234,
+      "triangle_count": 2464,
+      "signed_volume_mm3": 7632.67,
+      "idx_byte_offset": 3436440
+    },
+    {
+      "column_index": 39,
+      "aal_index": "4112",
+      "name": "ParaHippocampal_R",
+      "hemisphere": "Right",
+      "voxel_count": 1132,
+      "centroid_mni": [
+        25.148,
+        -16.3,
+        -21.744
+      ],
+      "centroid_three": [
+        25.148,
+        -21.744,
+        16.3
+      ],
+      "pos_byte_offset": 740280,
+      "pos_float_count": 4209,
+      "idx_uint32_count": 8418,
+      "vertex_count": 1403,
+      "triangle_count": 2806,
+      "signed_volume_mm3": 8851.33,
+      "idx_byte_offset": 3466008
+    },
+    {
+      "column_index": 40,
+      "aal_index": "4201",
+      "name": "Amygdala_L",
+      "hemisphere": "Left",
+      "voxel_count": 220,
+      "centroid_mni": [
+        -23.509,
+        -1.945,
+        -18.455
+      ],
+      "centroid_three": [
+        -23.509,
+        -18.455,
+        1.945
+      ],
+      "pos_byte_offset": 757116,
+      "pos_float_count": 948,
+      "idx_uint32_count": 1884,
+      "vertex_count": 316,
+      "triangle_count": 628,
+      "signed_volume_mm3": 1683.67,
+      "idx_byte_offset": 3499680
+    },
+    {
+      "column_index": 41,
+      "aal_index": "4202",
+      "name": "Amygdala_R",
+      "hemisphere": "Right",
+      "voxel_count": 248,
+      "centroid_mni": [
+        27.056,
+        -0.573,
+        -18.806
+      ],
+      "centroid_three": [
+        27.056,
+        -18.806,
+        0.573
+      ],
+      "pos_byte_offset": 760908,
+      "pos_float_count": 1074,
+      "idx_uint32_count": 2136,
+      "vertex_count": 358,
+      "triangle_count": 712,
+      "signed_volume_mm3": 1902.0,
+      "idx_byte_offset": 3507216
+    },
+    {
+      "column_index": 42,
+      "aal_index": "5001",
+      "name": "Calcarine_L",
+      "hemisphere": "Left",
+      "voxel_count": 2258,
+      "centroid_mni": [
+        -7.483,
+        -79.821,
+        5.104
+      ],
+      "centroid_three": [
+        -7.483,
+        5.104,
+        79.821
+      ],
+      "pos_byte_offset": 765204,
+      "pos_float_count": 5373,
+      "idx_uint32_count": 10746,
+      "vertex_count": 1791,
+      "triangle_count": 3582,
+      "signed_volume_mm3": 17850.67,
+      "idx_byte_offset": 3515760
+    },
+    {
+      "column_index": 43,
+      "aal_index": "5002",
+      "name": "Calcarine_R",
+      "hemisphere": "Right",
+      "voxel_count": 1861,
+      "centroid_mni": [
+        15.71,
+        -74.449,
+        8.019
+      ],
+      "centroid_three": [
+        15.71,
+        8.019,
+        74.449
+      ],
+      "pos_byte_offset": 786696,
+      "pos_float_count": 4467,
+      "idx_uint32_count": 8934,
+      "vertex_count": 1489,
+      "triangle_count": 2978,
+      "signed_volume_mm3": 14695.67,
+      "idx_byte_offset": 3558744
+    },
+    {
+      "column_index": 44,
+      "aal_index": "5011",
+      "name": "Cuneus_L",
+      "hemisphere": "Left",
+      "voxel_count": 1526,
+      "centroid_mni": [
+        -6.257,
+        -81.425,
+        25.839
+      ],
+      "centroid_three": [
+        -6.257,
+        25.839,
+        81.425
+      ],
+      "pos_byte_offset": 804564,
+      "pos_float_count": 4014,
+      "idx_uint32_count": 7980,
+      "vertex_count": 1338,
+      "triangle_count": 2660,
+      "signed_volume_mm3": 12012.33,
+      "idx_byte_offset": 3594480
+    },
+    {
+      "column_index": 45,
+      "aal_index": "5012",
+      "name": "Cuneus_R",
+      "hemisphere": "Right",
+      "voxel_count": 1424,
+      "centroid_mni": [
+        13.19,
+        -80.59,
+        26.853
+      ],
+      "centroid_three": [
+        13.19,
+        26.853,
+        80.59
+      ],
+      "pos_byte_offset": 820620,
+      "pos_float_count": 4542,
+      "idx_uint32_count": 9180,
+      "vertex_count": 1514,
+      "triangle_count": 3060,
+      "signed_volume_mm3": 11150.0,
+      "idx_byte_offset": 3626400
+    },
+    {
+      "column_index": 46,
+      "aal_index": "5021",
+      "name": "Lingual_L",
+      "hemisphere": "Left",
+      "voxel_count": 2095,
+      "centroid_mni": [
+        -14.858,
+        -68.865,
+        -6.008
+      ],
+      "centroid_three": [
+        -14.858,
+        -6.008,
+        68.865
+      ],
+      "pos_byte_offset": 838788,
+      "pos_float_count": 5832,
+      "idx_uint32_count": 11676,
+      "vertex_count": 1944,
+      "triangle_count": 3892,
+      "signed_volume_mm3": 16527.33,
+      "idx_byte_offset": 3663120
+    },
+    {
+      "column_index": 47,
+      "aal_index": "5022",
+      "name": "Lingual_R",
+      "hemisphere": "Right",
+      "voxel_count": 2300,
+      "centroid_mni": [
+        16.077,
+        -68.142,
+        -5.216
+      ],
+      "centroid_three": [
+        16.077,
+        -5.216,
+        68.142
+      ],
+      "pos_byte_offset": 862116,
+      "pos_float_count": 6153,
+      "idx_uint32_count": 12366,
+      "vertex_count": 2051,
+      "triangle_count": 4122,
+      "signed_volume_mm3": 18124.0,
+      "idx_byte_offset": 3709824
+    },
+    {
+      "column_index": 48,
+      "aal_index": "5101",
+      "name": "Occipital_Sup_L",
+      "hemisphere": "Left",
+      "voxel_count": 1366,
+      "centroid_mni": [
+        -16.757,
+        -85.611,
+        26.854
+      ],
+      "centroid_three": [
+        -16.757,
+        26.854,
+        85.611
+      ],
+      "pos_byte_offset": 886728,
+      "pos_float_count": 4854,
+      "idx_uint32_count": 9696,
+      "vertex_count": 1618,
+      "triangle_count": 3232,
+      "signed_volume_mm3": 10710.67,
+      "idx_byte_offset": 3759288
+    },
+    {
+      "column_index": 49,
+      "aal_index": "5102",
+      "name": "Occipital_Sup_R",
+      "hemisphere": "Right",
+      "voxel_count": 1413,
+      "centroid_mni": [
+        23.963,
+        -82.207,
+        29.265
+      ],
+      "centroid_three": [
+        23.963,
+        29.265,
+        82.207
+      ],
+      "pos_byte_offset": 906144,
+      "pos_float_count": 4752,
+      "idx_uint32_count": 9564,
+      "vertex_count": 1584,
+      "triangle_count": 3188,
+      "signed_volume_mm3": 11082.0,
+      "idx_byte_offset": 3798072
+    },
+    {
+      "column_index": 50,
+      "aal_index": "5201",
+      "name": "Occipital_Mid_L",
+      "hemisphere": "Left",
+      "voxel_count": 3270,
+      "centroid_mni": [
+        -32.617,
+        -82.021,
+        14.768
+      ],
+      "centroid_three": [
+        -32.617,
+        14.768,
+        82.021
+      ],
+      "pos_byte_offset": 925152,
+      "pos_float_count": 8010,
+      "idx_uint32_count": 16068,
+      "vertex_count": 2670,
+      "triangle_count": 5356,
+      "signed_volume_mm3": 25865.33,
+      "idx_byte_offset": 3836328
+    },
+    {
+      "column_index": 51,
+      "aal_index": "5202",
+      "name": "Occipital_Mid_R",
+      "hemisphere": "Right",
+      "voxel_count": 2098,
+      "centroid_mni": [
+        37.128,
+        -80.993,
+        18.068
+      ],
+      "centroid_three": [
+        37.128,
+        18.068,
+        80.993
+      ],
+      "pos_byte_offset": 957192,
+      "pos_float_count": 5256,
+      "idx_uint32_count": 10524,
+      "vertex_count": 1752,
+      "triangle_count": 3508,
+      "signed_volume_mm3": 16570.33,
+      "idx_byte_offset": 3900600
+    },
+    {
+      "column_index": 52,
+      "aal_index": "5301",
+      "name": "Occipital_Inf_L",
+      "hemisphere": "Left",
+      "voxel_count": 941,
+      "centroid_mni": [
+        -36.482,
+        -79.569,
+        -9.165
+      ],
+      "centroid_three": [
+        -36.482,
+        -9.165,
+        79.569
+      ],
+      "pos_byte_offset": 978216,
+      "pos_float_count": 3063,
+      "idx_uint32_count": 6126,
+      "vertex_count": 1021,
+      "triangle_count": 2042,
+      "signed_volume_mm3": 7377.0,
+      "idx_byte_offset": 3942696
+    },
+    {
+      "column_index": 53,
+      "aal_index": "5302",
+      "name": "Occipital_Inf_R",
+      "hemisphere": "Right",
+      "voxel_count": 989,
+      "centroid_mni": [
+        37.871,
+        -83.191,
+        -8.993
+      ],
+      "centroid_three": [
+        37.871,
+        -8.993,
+        83.191
+      ],
+      "pos_byte_offset": 990468,
+      "pos_float_count": 2829,
+      "idx_uint32_count": 5658,
+      "vertex_count": 943,
+      "triangle_count": 1886,
+      "signed_volume_mm3": 7770.33,
+      "idx_byte_offset": 3967200
+    },
+    {
+      "column_index": 54,
+      "aal_index": "5401",
+      "name": "Fusiform_L",
+      "hemisphere": "Left",
+      "voxel_count": 2310,
+      "centroid_mni": [
+        -31.39,
+        -41.405,
+        -21.606
+      ],
+      "centroid_three": [
+        -31.39,
+        -21.606,
+        41.405
+      ],
+      "pos_byte_offset": 1001784,
+      "pos_float_count": 7683,
+      "idx_uint32_count": 15450,
+      "vertex_count": 2561,
+      "triangle_count": 5150,
+      "signed_volume_mm3": 18157.67,
+      "idx_byte_offset": 3989832
+    },
+    {
+      "column_index": 55,
+      "aal_index": "5402",
+      "name": "Fusiform_R",
+      "hemisphere": "Right",
+      "voxel_count": 2518,
+      "centroid_mni": [
+        33.659,
+        -40.199,
+        -21.534
+      ],
+      "centroid_three": [
+        33.659,
+        -21.534,
+        40.199
+      ],
+      "pos_byte_offset": 1032516,
+      "pos_float_count": 7851,
+      "idx_uint32_count": 15714,
+      "vertex_count": 2617,
+      "triangle_count": 5238,
+      "signed_volume_mm3": 19812.0,
+      "idx_byte_offset": 4051632
+    },
+    {
+      "column_index": 56,
+      "aal_index": "6001",
+      "name": "Postcentral_L",
+      "hemisphere": "Left",
+      "voxel_count": 3892,
+      "centroid_mni": [
+        -42.904,
+        -23.775,
+        47.457
+      ],
+      "centroid_three": [
+        -42.904,
+        47.457,
+        23.775
+      ],
+      "pos_byte_offset": 1063920,
+      "pos_float_count": 8706,
+      "idx_uint32_count": 17424,
+      "vertex_count": 2902,
+      "triangle_count": 5808,
+      "signed_volume_mm3": 30846.67,
+      "idx_byte_offset": 4114488
+    },
+    {
+      "column_index": 57,
+      "aal_index": "6002",
+      "name": "Postcentral_R",
+      "hemisphere": "Right",
+      "voxel_count": 3823,
+      "centroid_mni": [
+        41.158,
+        -26.773,
+        51.254
+      ],
+      "centroid_three": [
+        41.158,
+        51.254,
+        26.773
+      ],
+      "pos_byte_offset": 1098744,
+      "pos_float_count": 9168,
+      "idx_uint32_count": 18324,
+      "vertex_count": 3056,
+      "triangle_count": 6108,
+      "signed_volume_mm3": 30255.33,
+      "idx_byte_offset": 4184184
+    },
+    {
+      "column_index": 58,
+      "aal_index": "6101",
+      "name": "Parietal_Sup_L",
+      "hemisphere": "Left",
+      "voxel_count": 2065,
+      "centroid_mni": [
+        -23.713,
+        -60.808,
+        57.657
+      ],
+      "centroid_three": [
+        -23.713,
+        57.657,
+        60.808
+      ],
+      "pos_byte_offset": 1135416,
+      "pos_float_count": 5325,
+      "idx_uint32_count": 10650,
+      "vertex_count": 1775,
+      "triangle_count": 3550,
+      "signed_volume_mm3": 16304.67,
+      "idx_byte_offset": 4257480
+    },
+    {
+      "column_index": 59,
+      "aal_index": "6102",
+      "name": "Parietal_Sup_R",
+      "hemisphere": "Right",
+      "voxel_count": 2222,
+      "centroid_mni": [
+        25.842,
+        -60.428,
+        60.714
+      ],
+      "centroid_three": [
+        25.842,
+        60.714,
+        60.428
+      ],
+      "pos_byte_offset": 1156716,
+      "pos_float_count": 5514,
+      "idx_uint32_count": 11040,
+      "vertex_count": 1838,
+      "triangle_count": 3680,
+      "signed_volume_mm3": 17529.33,
+      "idx_byte_offset": 4300080
+    },
+    {
+      "column_index": 60,
+      "aal_index": "6201",
+      "name": "Parietal_Inf_L",
+      "hemisphere": "Left",
+      "voxel_count": 2447,
+      "centroid_mni": [
+        -43.107,
+        -47.019,
+        45.423
+      ],
+      "centroid_three": [
+        -43.107,
+        45.423,
+        47.019
+      ],
+      "pos_byte_offset": 1178772,
+      "pos_float_count": 5949,
+      "idx_uint32_count": 11946,
+      "vertex_count": 1983,
+      "triangle_count": 3982,
+      "signed_volume_mm3": 19353.33,
+      "idx_byte_offset": 4344240
+    },
+    {
+      "column_index": 61,
+      "aal_index": "6202",
+      "name": "Parietal_Inf_R",
+      "hemisphere": "Right",
+      "voxel_count": 1345,
+      "centroid_mni": [
+        46.291,
+        -47.588,
+        48.192
+      ],
+      "centroid_three": [
+        46.291,
+        48.192,
+        47.588
+      ],
+      "pos_byte_offset": 1202568,
+      "pos_float_count": 3603,
+      "idx_uint32_count": 7206,
+      "vertex_count": 1201,
+      "triangle_count": 2402,
+      "signed_volume_mm3": 10581.33,
+      "idx_byte_offset": 4392024
+    },
+    {
+      "column_index": 62,
+      "aal_index": "6211",
+      "name": "SupraMarginal_L",
+      "hemisphere": "Left",
+      "voxel_count": 1256,
+      "centroid_mni": [
+        -56.146,
+        -34.936,
+        29.119
+      ],
+      "centroid_three": [
+        -56.146,
+        29.119,
+        34.936
+      ],
+      "pos_byte_offset": 1216980,
+      "pos_float_count": 3471,
+      "idx_uint32_count": 6942,
+      "vertex_count": 1157,
+      "triangle_count": 2314,
+      "signed_volume_mm3": 9886.33,
+      "idx_byte_offset": 4420848
+    },
+    {
+      "column_index": 63,
+      "aal_index": "6212",
+      "name": "SupraMarginal_R",
+      "hemisphere": "Right",
+      "voxel_count": 1974,
+      "centroid_mni": [
+        57.262,
+        -32.818,
+        33.135
+      ],
+      "centroid_three": [
+        57.262,
+        33.135,
+        32.818
+      ],
+      "pos_byte_offset": 1230864,
+      "pos_float_count": 4968,
+      "idx_uint32_count": 9936,
+      "vertex_count": 1656,
+      "triangle_count": 3312,
+      "signed_volume_mm3": 15581.33,
+      "idx_byte_offset": 4448616
+    },
+    {
+      "column_index": 64,
+      "aal_index": "6221",
+      "name": "Angular_L",
+      "hemisphere": "Left",
+      "voxel_count": 1173,
+      "centroid_mni": [
+        -44.435,
+        -62.082,
+        34.283
+      ],
+      "centroid_three": [
+        -44.435,
+        34.283,
+        62.082
+      ],
+      "pos_byte_offset": 1250736,
+      "pos_float_count": 3315,
+      "idx_uint32_count": 6654,
+      "vertex_count": 1105,
+      "triangle_count": 2218,
+      "signed_volume_mm3": 9225.0,
+      "idx_byte_offset": 4488360
+    },
+    {
+      "column_index": 65,
+      "aal_index": "6222",
+      "name": "Angular_R",
+      "hemisphere": "Right",
+      "voxel_count": 1752,
+      "centroid_mni": [
+        45.228,
+        -61.239,
+        37.315
+      ],
+      "centroid_three": [
+        45.228,
+        37.315,
+        61.239
+      ],
+      "pos_byte_offset": 1263996,
+      "pos_float_count": 4626,
+      "idx_uint32_count": 9288,
+      "vertex_count": 1542,
+      "triangle_count": 3096,
+      "signed_volume_mm3": 13826.67,
+      "idx_byte_offset": 4514976
+    },
+    {
+      "column_index": 66,
+      "aal_index": "6301",
+      "name": "Precuneus_L",
+      "hemisphere": "Left",
+      "voxel_count": 3528,
+      "centroid_mni": [
+        -7.591,
+        -57.325,
+        46.64
+      ],
+      "centroid_three": [
+        -7.591,
+        46.64,
+        57.325
+      ],
+      "pos_byte_offset": 1282500,
+      "pos_float_count": 8172,
+      "idx_uint32_count": 16404,
+      "vertex_count": 2724,
+      "triangle_count": 5468,
+      "signed_volume_mm3": 27880.33,
+      "idx_byte_offset": 4552128
+    },
+    {
+      "column_index": 67,
+      "aal_index": "6302",
+      "name": "Precuneus_R",
+      "hemisphere": "Right",
+      "voxel_count": 3265,
+      "centroid_mni": [
+        9.689,
+        -57.314,
+        42.361
+      ],
+      "centroid_three": [
+        9.689,
+        42.361,
+        57.314
+      ],
+      "pos_byte_offset": 1315188,
+      "pos_float_count": 8043,
+      "idx_uint32_count": 16182,
+      "vertex_count": 2681,
+      "triangle_count": 5394,
+      "signed_volume_mm3": 25816.0,
+      "idx_byte_offset": 4617744
+    },
+    {
+      "column_index": 68,
+      "aal_index": "6401",
+      "name": "Paracentral_Lobule_L",
+      "hemisphere": "Left",
+      "voxel_count": 1349,
+      "centroid_mni": [
+        -7.975,
+        -26.651,
+        68.692
+      ],
+      "centroid_three": [
+        -7.975,
+        68.692,
+        26.651
+      ],
+      "pos_byte_offset": 1347360,
+      "pos_float_count": 3276,
+      "idx_uint32_count": 6540,
+      "vertex_count": 1092,
+      "triangle_count": 2180,
+      "signed_volume_mm3": 10632.0,
+      "idx_byte_offset": 4682472
+    },
+    {
+      "column_index": 69,
+      "aal_index": "6402",
+      "name": "Paracentral_Lobule_R",
+      "hemisphere": "Right",
+      "voxel_count": 836,
+      "centroid_mni": [
+        7.127,
+        -32.943,
+        66.792
+      ],
+      "centroid_three": [
+        7.127,
+        66.792,
+        32.943
+      ],
+      "pos_byte_offset": 1360464,
+      "pos_float_count": 2424,
+      "idx_uint32_count": 4836,
+      "vertex_count": 808,
+      "triangle_count": 1612,
+      "signed_volume_mm3": 6555.0,
+      "idx_byte_offset": 4708632
+    },
+    {
+      "column_index": 70,
+      "aal_index": "7001",
+      "name": "Caudate_L",
+      "hemisphere": "Left",
+      "voxel_count": 962,
+      "centroid_mni": [
+        -11.767,
+        9.723,
+        8.071
+      ],
+      "centroid_three": [
+        -11.767,
+        8.071,
+        -9.723
+      ],
+      "pos_byte_offset": 1370160,
+      "pos_float_count": 3162,
+      "idx_uint32_count": 6312,
+      "vertex_count": 1054,
+      "triangle_count": 2104,
+      "signed_volume_mm3": 7521.33,
+      "idx_byte_offset": 4727976
+    },
+    {
+      "column_index": 71,
+      "aal_index": "7002",
+      "name": "Caudate_R",
+      "hemisphere": "Right",
+      "voxel_count": 994,
+      "centroid_mni": [
+        14.495,
+        10.777,
+        8.149
+      ],
+      "centroid_three": [
+        14.495,
+        8.149,
+        -10.777
+      ],
+      "pos_byte_offset": 1382808,
+      "pos_float_count": 3174,
+      "idx_uint32_count": 6336,
+      "vertex_count": 1058,
+      "triangle_count": 2112,
+      "signed_volume_mm3": 7778.0,
+      "idx_byte_offset": 4753224
+    },
+    {
+      "column_index": 72,
+      "aal_index": "7011",
+      "name": "Putamen_L",
+      "hemisphere": "Left",
+      "voxel_count": 1009,
+      "centroid_mni": [
+        -24.208,
+        2.601,
+        1.07
+      ],
+      "centroid_three": [
+        -24.208,
+        1.07,
+        -2.601
+      ],
+      "pos_byte_offset": 1395504,
+      "pos_float_count": 3051,
+      "idx_uint32_count": 6102,
+      "vertex_count": 1017,
+      "triangle_count": 2034,
+      "signed_volume_mm3": 7930.33,
+      "idx_byte_offset": 4778568
+    },
+    {
+      "column_index": 73,
+      "aal_index": "7012",
+      "name": "Putamen_R",
+      "hemisphere": "Right",
+      "voxel_count": 1064,
+      "centroid_mni": [
+        27.485,
+        3.679,
+        1.194
+      ],
+      "centroid_three": [
+        27.485,
+        1.194,
+        -3.679
+      ],
+      "pos_byte_offset": 1407708,
+      "pos_float_count": 3024,
+      "idx_uint32_count": 6036,
+      "vertex_count": 1008,
+      "triangle_count": 2012,
+      "signed_volume_mm3": 8379.0,
+      "idx_byte_offset": 4802976
+    },
+    {
+      "column_index": 74,
+      "aal_index": "7021",
+      "name": "Pallidum_L",
+      "hemisphere": "Left",
+      "voxel_count": 293,
+      "centroid_mni": [
+        -18.061,
+        -1.358,
+        -1.044
+      ],
+      "centroid_three": [
+        -18.061,
+        -1.044,
+        1.358
+      ],
+      "pos_byte_offset": 1419804,
+      "pos_float_count": 1161,
+      "idx_uint32_count": 2322,
+      "vertex_count": 387,
+      "triangle_count": 774,
+      "signed_volume_mm3": 2269.33,
+      "idx_byte_offset": 4827120
+    },
+    {
+      "column_index": 75,
+      "aal_index": "7022",
+      "name": "Pallidum_R",
+      "hemisphere": "Right",
+      "voxel_count": 280,
+      "centroid_mni": [
+        20.921,
+        -1.057,
+        -1.086
+      ],
+      "centroid_three": [
+        20.921,
+        -1.086,
+        1.057
+      ],
+      "pos_byte_offset": 1424448,
+      "pos_float_count": 1104,
+      "idx_uint32_count": 2196,
+      "vertex_count": 368,
+      "triangle_count": 732,
+      "signed_volume_mm3": 2159.0,
+      "idx_byte_offset": 4836408
+    },
+    {
+      "column_index": 76,
+      "aal_index": "7101",
+      "name": "Thalamus_L",
+      "hemisphere": "Left",
+      "voxel_count": 1100,
+      "centroid_mni": [
+        -11.198,
+        -18.844,
+        6.607
+      ],
+      "centroid_three": [
+        -11.198,
+        6.607,
+        18.844
+      ],
+      "pos_byte_offset": 1428864,
+      "pos_float_count": 2364,
+      "idx_uint32_count": 4716,
+      "vertex_count": 788,
+      "triangle_count": 1572,
+      "signed_volume_mm3": 8691.0,
+      "idx_byte_offset": 4845192
+    },
+    {
+      "column_index": 77,
+      "aal_index": "7102",
+      "name": "Thalamus_R",
+      "hemisphere": "Right",
+      "voxel_count": 1057,
+      "centroid_mni": [
+        12.704,
+        -18.768,
+        6.728
+      ],
+      "centroid_three": [
+        12.704,
+        6.728,
+        18.768
+      ],
+      "pos_byte_offset": 1438320,
+      "pos_float_count": 2316,
+      "idx_uint32_count": 4620,
+      "vertex_count": 772,
+      "triangle_count": 1540,
+      "signed_volume_mm3": 8346.67,
+      "idx_byte_offset": 4864056
+    },
+    {
+      "column_index": 78,
+      "aal_index": "8101",
+      "name": "Heschl_L",
+      "hemisphere": "Left",
+      "voxel_count": 225,
+      "centroid_mni": [
+        -42.347,
+        -20.036,
+        8.676
+      ],
+      "centroid_three": [
+        -42.347,
+        8.676,
+        20.036
+      ],
+      "pos_byte_offset": 1447584,
+      "pos_float_count": 1224,
+      "idx_uint32_count": 2436,
+      "vertex_count": 408,
+      "triangle_count": 812,
+      "signed_volume_mm3": 1693.0,
+      "idx_byte_offset": 4882536
+    },
+    {
+      "column_index": 79,
+      "aal_index": "8102",
+      "name": "Heschl_R",
+      "hemisphere": "Right",
+      "voxel_count": 249,
+      "centroid_mni": [
+        45.88,
+        -18.145,
+        9.044
+      ],
+      "centroid_three": [
+        45.88,
+        9.044,
+        18.145
+      ],
+      "pos_byte_offset": 1452480,
+      "pos_float_count": 1338,
+      "idx_uint32_count": 2688,
+      "vertex_count": 446,
+      "triangle_count": 896,
+      "signed_volume_mm3": 1866.67,
+      "idx_byte_offset": 4892280
+    },
+    {
+      "column_index": 80,
+      "aal_index": "8111",
+      "name": "Temporal_Sup_L",
+      "hemisphere": "Left",
+      "voxel_count": 2296,
+      "centroid_mni": [
+        -53.436,
+        -22.01,
+        5.841
+      ],
+      "centroid_three": [
+        -53.436,
+        5.841,
+        22.01
+      ],
+      "pos_byte_offset": 1457832,
+      "pos_float_count": 5931,
+      "idx_uint32_count": 11886,
+      "vertex_count": 1977,
+      "triangle_count": 3962,
+      "signed_volume_mm3": 18161.67,
+      "idx_byte_offset": 4903032
+    },
+    {
+      "column_index": 81,
+      "aal_index": "8112",
+      "name": "Temporal_Sup_R",
+      "hemisphere": "Right",
+      "voxel_count": 3141,
+      "centroid_mni": [
+        57.833,
+        -23.011,
+        5.419
+      ],
+      "centroid_three": [
+        57.833,
+        5.419,
+        23.011
+      ],
+      "pos_byte_offset": 1481556,
+      "pos_float_count": 6714,
+      "idx_uint32_count": 13464,
+      "vertex_count": 2238,
+      "triangle_count": 4488,
+      "signed_volume_mm3": 24883.67,
+      "idx_byte_offset": 4950576
+    },
+    {
+      "column_index": 82,
+      "aal_index": "8121",
+      "name": "Temporal_Pole_Sup_L",
+      "hemisphere": "Left",
+      "voxel_count": 1285,
+      "centroid_mni": [
+        -40.154,
+        13.868,
+        -21.437
+      ],
+      "centroid_three": [
+        -40.154,
+        -21.437,
+        -13.868
+      ],
+      "pos_byte_offset": 1508412,
+      "pos_float_count": 3987,
+      "idx_uint32_count": 8022,
+      "vertex_count": 1329,
+      "triangle_count": 2674,
+      "signed_volume_mm3": 10075.0,
+      "idx_byte_offset": 5004432
+    },
+    {
+      "column_index": 83,
+      "aal_index": "8122",
+      "name": "Temporal_Pole_Sup_R",
+      "hemisphere": "Right",
+      "voxel_count": 1338,
+      "centroid_mni": [
+        47.937,
+        13.457,
+        -18.19
+      ],
+      "centroid_three": [
+        47.937,
+        -18.19,
+        -13.457
+      ],
+      "pos_byte_offset": 1524360,
+      "pos_float_count": 4167,
+      "idx_uint32_count": 8406,
+      "vertex_count": 1389,
+      "triangle_count": 2802,
+      "signed_volume_mm3": 10490.33,
+      "idx_byte_offset": 5036520
+    },
+    {
+      "column_index": 84,
+      "aal_index": "8201",
+      "name": "Temporal_Mid_L",
+      "hemisphere": "Left",
+      "voxel_count": 4942,
+      "centroid_mni": [
+        -55.869,
+        -34.984,
+        -3.585
+      ],
+      "centroid_three": [
+        -55.869,
+        -3.585,
+        34.984
+      ],
+      "pos_byte_offset": 1541028,
+      "pos_float_count": 9459,
+      "idx_uint32_count": 18942,
+      "vertex_count": 3153,
+      "triangle_count": 6314,
+      "signed_volume_mm3": 39204.67,
+      "idx_byte_offset": 5070144
+    },
+    {
+      "column_index": 85,
+      "aal_index": "8202",
+      "name": "Temporal_Mid_R",
+      "hemisphere": "Right",
+      "voxel_count": 4409,
+      "centroid_mni": [
+        57.16,
+        -38.566,
+        -2.775
+      ],
+      "centroid_three": [
+        57.16,
+        -2.775,
+        38.566
+      ],
+      "pos_byte_offset": 1578864,
+      "pos_float_count": 9102,
+      "idx_uint32_count": 18216,
+      "vertex_count": 3034,
+      "triangle_count": 6072,
+      "signed_volume_mm3": 34964.33,
+      "idx_byte_offset": 5145912
+    },
+    {
+      "column_index": 86,
+      "aal_index": "8211",
+      "name": "Temporal_Pole_Mid_L",
+      "hemisphere": "Left",
+      "voxel_count": 755,
+      "centroid_mni": [
+        -36.744,
+        13.301,
+        -35.367
+      ],
+      "centroid_three": [
+        -36.744,
+        -35.367,
+        -13.301
+      ],
+      "pos_byte_offset": 1615272,
+      "pos_float_count": 2754,
+      "idx_uint32_count": 5496,
+      "vertex_count": 918,
+      "triangle_count": 1832,
+      "signed_volume_mm3": 5878.67,
+      "idx_byte_offset": 5218776
+    },
+    {
+      "column_index": 87,
+      "aal_index": "8212",
+      "name": "Temporal_Pole_Mid_R",
+      "hemisphere": "Right",
+      "voxel_count": 1187,
+      "centroid_mni": [
+        44.04,
+        13.247,
+        -33.518
+      ],
+      "centroid_three": [
+        44.04,
+        -33.518,
+        -13.247
+      ],
+      "pos_byte_offset": 1626288,
+      "pos_float_count": 3555,
+      "idx_uint32_count": 7110,
+      "vertex_count": 1185,
+      "triangle_count": 2370,
+      "signed_volume_mm3": 9326.0,
+      "idx_byte_offset": 5240760
+    },
+    {
+      "column_index": 88,
+      "aal_index": "8301",
+      "name": "Temporal_Inf_L",
+      "hemisphere": "Left",
+      "voxel_count": 3200,
+      "centroid_mni": [
+        -50.036,
+        -29.292,
+        -24.519
+      ],
+      "centroid_three": [
+        -50.036,
+        -24.519,
+        29.292
+      ],
+      "pos_byte_offset": 1640508,
+      "pos_float_count": 7599,
+      "idx_uint32_count": 15198,
+      "vertex_count": 2533,
+      "triangle_count": 5066,
+      "signed_volume_mm3": 25329.0,
+      "idx_byte_offset": 5269200
+    },
+    {
+      "column_index": 89,
+      "aal_index": "8302",
+      "name": "Temporal_Inf_R",
+      "hemisphere": "Right",
+      "voxel_count": 3557,
+      "centroid_mni": [
+        53.382,
+        -32.139,
+        -23.731
+      ],
+      "centroid_three": [
+        53.382,
+        -23.731,
+        32.139
+      ],
+      "pos_byte_offset": 1670904,
+      "pos_float_count": 7773,
+      "idx_uint32_count": 15546,
+      "vertex_count": 2591,
+      "triangle_count": 5182,
+      "signed_volume_mm3": 28184.33,
+      "idx_byte_offset": 5329992
+    },
+    {
+      "column_index": 90,
+      "aal_index": "9001",
+      "name": "Cerebelum_Crus1_L",
+      "hemisphere": "Left",
+      "voxel_count": 2603,
+      "centroid_mni": [
+        -35.385,
+        -67.943,
+        -30.263
+      ],
+      "centroid_three": [
+        -35.385,
+        -30.263,
+        67.943
+      ],
+      "pos_byte_offset": 1701996,
+      "pos_float_count": 6174,
+      "idx_uint32_count": 12360,
+      "vertex_count": 2058,
+      "triangle_count": 4120,
+      "signed_volume_mm3": 20610.0,
+      "idx_byte_offset": 5392176
+    },
+    {
+      "column_index": 91,
+      "aal_index": "9002",
+      "name": "Cerebelum_Crus1_R",
+      "hemisphere": "Right",
+      "voxel_count": 2648,
+      "centroid_mni": [
+        38.215,
+        -68.372,
+        -30.85
+      ],
+      "centroid_three": [
+        38.215,
+        -30.85,
+        68.372
+      ],
+      "pos_byte_offset": 1726692,
+      "pos_float_count": 6252,
+      "idx_uint32_count": 12564,
+      "vertex_count": 2084,
+      "triangle_count": 4188,
+      "signed_volume_mm3": 20979.0,
+      "idx_byte_offset": 5441616
+    },
+    {
+      "column_index": 92,
+      "aal_index": "9011",
+      "name": "Cerebelum_Crus2_L",
+      "hemisphere": "Left",
+      "voxel_count": 1894,
+      "centroid_mni": [
+        -27.769,
+        -74.58,
+        -39.444
+      ],
+      "centroid_three": [
+        -27.769,
+        -39.444,
+        74.58
+      ],
+      "pos_byte_offset": 1751700,
+      "pos_float_count": 5076,
+      "idx_uint32_count": 10140,
+      "vertex_count": 1692,
+      "triangle_count": 3380,
+      "signed_volume_mm3": 14942.67,
+      "idx_byte_offset": 5491872
+    },
+    {
+      "column_index": 93,
+      "aal_index": "9012",
+      "name": "Cerebelum_Crus2_R",
+      "hemisphere": "Right",
+      "voxel_count": 2117,
+      "centroid_mni": [
+        32.674,
+        -70.397,
+        -41.202
+      ],
+      "centroid_three": [
+        32.674,
+        -41.202,
+        70.397
+      ],
+      "pos_byte_offset": 1772004,
+      "pos_float_count": 5586,
+      "idx_uint32_count": 11160,
+      "vertex_count": 1862,
+      "triangle_count": 3720,
+      "signed_volume_mm3": 16696.67,
+      "idx_byte_offset": 5532432
+    },
+    {
+      "column_index": 94,
+      "aal_index": "9021",
+      "name": "Cerebelum_3_L",
+      "hemisphere": "Left",
+      "voxel_count": 136,
+      "centroid_mni": [
+        -8.118,
+        -38.368,
+        -19.779
+      ],
+      "centroid_three": [
+        -8.118,
+        -19.779,
+        38.368
+      ],
+      "pos_byte_offset": 1794348,
+      "pos_float_count": 849,
+      "idx_uint32_count": 1698,
+      "vertex_count": 283,
+      "triangle_count": 566,
+      "signed_volume_mm3": 1015.33,
+      "idx_byte_offset": 5577072
+    },
+    {
+      "column_index": 95,
+      "aal_index": "9022",
+      "name": "Cerebelum_3_R",
+      "hemisphere": "Right",
+      "voxel_count": 207,
+      "centroid_mni": [
+        13.063,
+        -35.71,
+        -20.599
+      ],
+      "centroid_three": [
+        13.063,
+        -20.599,
+        35.71
+      ],
+      "pos_byte_offset": 1797744,
+      "pos_float_count": 1125,
+      "idx_uint32_count": 2250,
+      "vertex_count": 375,
+      "triangle_count": 750,
+      "signed_volume_mm3": 1568.33,
+      "idx_byte_offset": 5583864
+    },
+    {
+      "column_index": 96,
+      "aal_index": "9031",
+      "name": "Cerebelum_4_5_L",
+      "hemisphere": "Left",
+      "voxel_count": 1125,
+      "centroid_mni": [
+        -14.343,
+        -44.663,
+        -18.261
+      ],
+      "centroid_three": [
+        -14.343,
+        -18.261,
+        44.663
+      ],
+      "pos_byte_offset": 1802244,
+      "pos_float_count": 3591,
+      "idx_uint32_count": 7182,
+      "vertex_count": 1197,
+      "triangle_count": 2394,
+      "signed_volume_mm3": 8840.67,
+      "idx_byte_offset": 5592864
+    },
+    {
+      "column_index": 97,
+      "aal_index": "9032",
+      "name": "Cerebelum_4_5_R",
+      "hemisphere": "Right",
+      "voxel_count": 861,
+      "centroid_mni": [
+        17.889,
+        -44.165,
+        -19.354
+      ],
+      "centroid_three": [
+        17.889,
+        -19.354,
+        44.165
+      ],
+      "pos_byte_offset": 1816608,
+      "pos_float_count": 2967,
+      "idx_uint32_count": 5934,
+      "vertex_count": 989,
+      "triangle_count": 1978,
+      "signed_volume_mm3": 6739.0,
+      "idx_byte_offset": 5621592
+    },
+    {
+      "column_index": 98,
+      "aal_index": "9041",
+      "name": "Cerebelum_6_L",
+      "hemisphere": "Left",
+      "voxel_count": 1694,
+      "centroid_mni": [
+        -22.525,
+        -60.259,
+        -23.481
+      ],
+      "centroid_three": [
+        -22.525,
+        -23.481,
+        60.259
+      ],
+      "pos_byte_offset": 1828476,
+      "pos_float_count": 4551,
+      "idx_uint32_count": 9102,
+      "vertex_count": 1517,
+      "triangle_count": 3034,
+      "signed_volume_mm3": 13372.0,
+      "idx_byte_offset": 5645328
+    },
+    {
+      "column_index": 99,
+      "aal_index": "9042",
+      "name": "Cerebelum_6_R",
+      "hemisphere": "Right",
+      "voxel_count": 1795,
+      "centroid_mni": [
+        25.43,
+        -59.538,
+        -24.94
+      ],
+      "centroid_three": [
+        25.43,
+        -24.94,
+        59.538
+      ],
+      "pos_byte_offset": 1846680,
+      "pos_float_count": 4785,
+      "idx_uint32_count": 9594,
+      "vertex_count": 1595,
+      "triangle_count": 3198,
+      "signed_volume_mm3": 14174.33,
+      "idx_byte_offset": 5681736
+    },
+    {
+      "column_index": 100,
+      "aal_index": "9051",
+      "name": "Cerebelum_7b_L",
+      "hemisphere": "Left",
+      "voxel_count": 585,
+      "centroid_mni": [
+        -31.59,
+        -61.05,
+        -46.752
+      ],
+      "centroid_three": [
+        -31.59,
+        -46.752,
+        61.05
+      ],
+      "pos_byte_offset": 1865820,
+      "pos_float_count": 3591,
+      "idx_uint32_count": 7398,
+      "vertex_count": 1197,
+      "triangle_count": 2466,
+      "signed_volume_mm3": 4453.33,
+      "idx_byte_offset": 5720112
+    },
+    {
+      "column_index": 101,
+      "aal_index": "9052",
+      "name": "Cerebelum_7b_R",
+      "hemisphere": "Right",
+      "voxel_count": 534,
+      "centroid_mni": [
+        33.929,
+        -64.408,
+        -49.76
+      ],
+      "centroid_three": [
+        33.929,
+        -49.76,
+        64.408
+      ],
+      "pos_byte_offset": 1880184,
+      "pos_float_count": 3147,
+      "idx_uint32_count": 6390,
+      "vertex_count": 1049,
+      "triangle_count": 2130,
+      "signed_volume_mm3": 4079.67,
+      "idx_byte_offset": 5749704
+    },
+    {
+      "column_index": 102,
+      "aal_index": "9061",
+      "name": "Cerebelum_8_L",
+      "hemisphere": "Left",
+      "voxel_count": 1887,
+      "centroid_mni": [
+        -25.029,
+        -55.771,
+        -49.055
+      ],
+      "centroid_three": [
+        -25.029,
+        -49.055,
+        55.771
+      ],
+      "pos_byte_offset": 1892772,
+      "pos_float_count": 4431,
+      "idx_uint32_count": 8862,
+      "vertex_count": 1477,
+      "triangle_count": 2954,
+      "signed_volume_mm3": 14914.33,
+      "idx_byte_offset": 5775264
+    },
+    {
+      "column_index": 103,
+      "aal_index": "9062",
+      "name": "Cerebelum_8_R",
+      "hemisphere": "Right",
+      "voxel_count": 2308,
+      "centroid_mni": [
+        25.773,
+        -57.631,
+        -50.798
+      ],
+      "centroid_three": [
+        25.773,
+        -50.798,
+        57.631
+      ],
+      "pos_byte_offset": 1910496,
+      "pos_float_count": 4743,
+      "idx_uint32_count": 9486,
+      "vertex_count": 1581,
+      "triangle_count": 3162,
+      "signed_volume_mm3": 18289.0,
+      "idx_byte_offset": 5810712
+    },
+    {
+      "column_index": 104,
+      "aal_index": "9071",
+      "name": "Cerebelum_9_L",
+      "hemisphere": "Left",
+      "voxel_count": 869,
+      "centroid_mni": [
+        -10.253,
+        -50.189,
+        -47.236
+      ],
+      "centroid_three": [
+        -10.253,
+        -47.236,
+        50.189
+      ],
+      "pos_byte_offset": 1929468,
+      "pos_float_count": 2142,
+      "idx_uint32_count": 4272,
+      "vertex_count": 714,
+      "triangle_count": 1424,
+      "signed_volume_mm3": 6836.67,
+      "idx_byte_offset": 5848656
+    },
+    {
+      "column_index": 105,
+      "aal_index": "9072",
+      "name": "Cerebelum_9_R",
+      "hemisphere": "Right",
+      "voxel_count": 809,
+      "centroid_mni": [
+        10.19,
+        -50.752,
+        -47.624
+      ],
+      "centroid_three": [
+        10.19,
+        -47.624,
+        50.752
+      ],
+      "pos_byte_offset": 1938036,
+      "pos_float_count": 2100,
+      "idx_uint32_count": 4188,
+      "vertex_count": 700,
+      "triangle_count": 1396,
+      "signed_volume_mm3": 6364.0,
+      "idx_byte_offset": 5865744
+    },
+    {
+      "column_index": 106,
+      "aal_index": "9081",
+      "name": "Cerebelum_10_L",
+      "hemisphere": "Left",
+      "voxel_count": 144,
+      "centroid_mni": [
+        -21.792,
+        -35.0,
+        -43.069
+      ],
+      "centroid_three": [
+        -21.792,
+        -43.069,
+        35.0
+      ],
+      "pos_byte_offset": 1946436,
+      "pos_float_count": 714,
+      "idx_uint32_count": 1416,
+      "vertex_count": 238,
+      "triangle_count": 472,
+      "signed_volume_mm3": 1090.0,
+      "idx_byte_offset": 5882496
+    },
+    {
+      "column_index": 107,
+      "aal_index": "9082",
+      "name": "Cerebelum_10_R",
+      "hemisphere": "Right",
+      "voxel_count": 159,
+      "centroid_mni": [
+        26.805,
+        -35.019,
+        -42.642
+      ],
+      "centroid_three": [
+        26.805,
+        -42.642,
+        35.019
+      ],
+      "pos_byte_offset": 1949292,
+      "pos_float_count": 816,
+      "idx_uint32_count": 1620,
+      "vertex_count": 272,
+      "triangle_count": 540,
+      "signed_volume_mm3": 1198.0,
+      "idx_byte_offset": 5888160
+    },
+    {
+      "column_index": 108,
+      "aal_index": "9100",
+      "name": "Vermis_1_2",
+      "hemisphere": "Midline",
+      "voxel_count": 53,
+      "centroid_mni": [
+        1.509,
+        -40.113,
+        -21.358
+      ],
+      "centroid_three": [
+        1.509,
+        -21.358,
+        40.113
+      ],
+      "pos_byte_offset": 1952556,
+      "pos_float_count": 411,
+      "idx_uint32_count": 822,
+      "vertex_count": 137,
+      "triangle_count": 274,
+      "signed_volume_mm3": 371.33,
+      "idx_byte_offset": 5894640
+    },
+    {
+      "column_index": 109,
+      "aal_index": "9110",
+      "name": "Vermis_3",
+      "hemisphere": "Midline",
+      "voxel_count": 228,
+      "centroid_mni": [
+        2.053,
+        -41.289,
+        -12.719
+      ],
+      "centroid_three": [
+        2.053,
+        -12.719,
+        41.289
+      ],
+      "pos_byte_offset": 1954200,
+      "pos_float_count": 876,
+      "idx_uint32_count": 1740,
+      "vertex_count": 292,
+      "triangle_count": 580,
+      "signed_volume_mm3": 1760.67,
+      "idx_byte_offset": 5897928
+    },
+    {
+      "column_index": 110,
+      "aal_index": "9120",
+      "name": "Vermis_4_5",
+      "hemisphere": "Midline",
+      "voxel_count": 665,
+      "centroid_mni": [
+        1.835,
+        -53.594,
+        -7.402
+      ],
+      "centroid_three": [
+        1.835,
+        -7.402,
+        53.594
+      ],
+      "pos_byte_offset": 1957704,
+      "pos_float_count": 1992,
+      "idx_uint32_count": 3972,
+      "vertex_count": 664,
+      "triangle_count": 1324,
+      "signed_volume_mm3": 5207.67,
+      "idx_byte_offset": 5904888
+    },
+    {
+      "column_index": 111,
+      "aal_index": "9130",
+      "name": "Vermis_6",
+      "hemisphere": "Midline",
+      "voxel_count": 371,
+      "centroid_mni": [
+        1.768,
+        -68.35,
+        -16.394
+      ],
+      "centroid_three": [
+        1.768,
+        -16.394,
+        68.35
+      ],
+      "pos_byte_offset": 1965672,
+      "pos_float_count": 1278,
+      "idx_uint32_count": 2544,
+      "vertex_count": 426,
+      "triangle_count": 848,
+      "signed_volume_mm3": 2872.0,
+      "idx_byte_offset": 5920776
+    },
+    {
+      "column_index": 112,
+      "aal_index": "9140",
+      "name": "Vermis_7",
+      "hemisphere": "Midline",
+      "voxel_count": 194,
+      "centroid_mni": [
+        1.866,
+        -73.196,
+        -26.351
+      ],
+      "centroid_three": [
+        1.866,
+        -26.351,
+        73.196
+      ],
+      "pos_byte_offset": 1970784,
+      "pos_float_count": 918,
+      "idx_uint32_count": 1824,
+      "vertex_count": 306,
+      "triangle_count": 608,
+      "signed_volume_mm3": 1478.0,
+      "idx_byte_offset": 5930952
+    },
+    {
+      "column_index": 113,
+      "aal_index": "9150",
+      "name": "Vermis_8",
+      "hemisphere": "Midline",
+      "voxel_count": 243,
+      "centroid_mni": [
+        1.811,
+        -65.654,
+        -35.35
+      ],
+      "centroid_three": [
+        1.811,
+        -35.35,
+        65.654
+      ],
+      "pos_byte_offset": 1974456,
+      "pos_float_count": 960,
+      "idx_uint32_count": 1908,
+      "vertex_count": 320,
+      "triangle_count": 636,
+      "signed_volume_mm3": 1865.67,
+      "idx_byte_offset": 5938248
+    },
+    {
+      "column_index": 114,
+      "aal_index": "9160",
+      "name": "Vermis_9",
+      "hemisphere": "Midline",
+      "voxel_count": 174,
+      "centroid_mni": [
+        1.609,
+        -56.172,
+        -36.299
+      ],
+      "centroid_three": [
+        1.609,
+        -36.299,
+        56.172
+      ],
+      "pos_byte_offset": 1978296,
+      "pos_float_count": 816,
+      "idx_uint32_count": 1620,
+      "vertex_count": 272,
+      "triangle_count": 540,
+      "signed_volume_mm3": 1325.33,
+      "idx_byte_offset": 5945880
+    },
+    {
+      "column_index": 115,
+      "aal_index": "9170",
+      "name": "Vermis_10",
+      "hemisphere": "Midline",
+      "voxel_count": 112,
+      "centroid_mni": [
+        1.143,
+        -47.125,
+        -32.875
+      ],
+      "centroid_three": [
+        1.143,
+        -32.875,
+        47.125
+      ],
+      "pos_byte_offset": 1981560,
+      "pos_float_count": 636,
+      "idx_uint32_count": 1260,
+      "vertex_count": 212,
+      "triangle_count": 420,
+      "signed_volume_mm3": 835.33,
+      "idx_byte_offset": 5952360
+    }
+  ]
+}
