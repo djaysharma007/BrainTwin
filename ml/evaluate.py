@@ -459,14 +459,115 @@ def evaluate_cvae(artifacts_dir: Path = ARTIFACTS_DIR, baselines: dict[str, obje
 
 
 def evaluate_all(artifacts_dir: Path = ARTIFACTS_DIR) -> dict[str, object]:
-    """Run baseline evaluation (if needed) and CVAE evaluation, writing artifacts/metrics.json."""
+    """Run baseline evaluation (if needed), CVAE evaluation, and Part A comparison."""
+    import torch
+
+    from ml.cvae import ConnectivityCVAE, make_condition_matrix
+    from ml.diagnose import diagnose_model
+
     baselines_path = artifacts_dir / "baseline_metrics.json"
     if baselines_path.exists():
         baselines = json.loads(baselines_path.read_text(encoding="utf-8"))
     else:
         baselines = evaluate_baselines(artifacts_dir=artifacts_dir)
     cvae = evaluate_cvae(artifacts_dir=artifacts_dir, baselines=baselines)
-    combined = {"baselines": baselines, "cvae": cvae}
+
+    # Part A: matched-dimension PCA baseline + v1 vs v2 comparison & collapse diagnostics
+    chosen_dim = int(cvae["config"]["latent_dim"])
+    subjects_df = pd.read_csv(artifacts_dir / "subjects.csv", dtype={"subject_id": str}).set_index("subject_id")
+    post = np.load(artifacts_dir / "connectivity_post_combat.npz", allow_pickle=False)
+
+    train_X = post["train_X"]
+    val_X = post["val_X"]
+    test_X = post["test_X"]
+    half1_X = post["half1_X"]
+    half2_X = post["half2_X"]
+    val_ids = post["val_ids"].astype(str)
+    test_ids = post["test_ids"].astype(str)
+    val_meta = subjects_df.loc[val_ids].reset_index()
+    test_meta = subjects_df.loc[test_ids].reset_index()
+
+    pca_matched: dict[str, object] | None = None
+    if chosen_dim != LATENT_DIM:
+        pca_m = PCA(n_components=chosen_dim, random_state=SEED)
+        pca_m.fit(train_X)
+        pm_test_hat = pca_m.inverse_transform(pca_m.transform(test_X))
+        pm_rec = reconstruction_metrics(test_X, pm_test_hat, test_meta)
+        pm_fp = fingerprinting_metrics(pca_m.transform(half1_X), pca_m.transform(half2_X))
+        pca_matched = {
+            "n_components": chosen_dim,
+            "explained_variance_ratio_sum": float(np.sum(pca_m.explained_variance_ratio_)),
+            "reconstruction_test": pm_rec,
+            "fingerprinting_half1_to_half2": pm_fp,
+        }
+        cvae["checks"]["beats_pca_matched"] = bool(
+            (cvae["reconstruction"]["test"]["mse"] < pm_rec["mse"])
+            and (cvae["reconstruction"]["test"]["mean_subject_pearson_r"] > pm_rec["mean_subject_pearson_r"])
+        )
+
+    # Validation fingerprinting baselines (raw and PCA-32) for transparent sweep context
+    val_fp_context: dict[str, object] | None = None
+    val_halves_path = artifacts_dir / "val_half_scans.npz"
+    if val_halves_path.exists():
+        vh = np.load(val_halves_path, allow_pickle=False)
+        with (artifacts_dir / "pca_model.pkl").open("rb") as f:
+            pca_32 = pickle.load(f)["model"]
+        val_fp_context = {
+            "n_valid_subjects": int(len(vh["val_half_ids"])),
+            "raw_matrices": fingerprinting_metrics(vh["val_half1_X_post"], vh["val_half2_X_post"]),
+            "pca_32": fingerprinting_metrics(
+                pca_32.transform(vh["val_half1_X_post"]), pca_32.transform(vh["val_half2_X_post"])
+            ),
+        }
+
+    # Diagnosis for chosen v2 model
+    ckpt = torch.load(artifacts_dir / "cvae_model.pt", map_location="cpu", weights_only=True)
+    cfg = ckpt["config"]
+    cs = ckpt["conditioning"]
+    model = ConnectivityCVAE(
+        input_dim=int(cfg["input_dim"]),
+        cond_dim=int(cfg["cond_dim"]),
+        hidden_dims=(int(cfg["hidden_dims"][0]), int(cfg["hidden_dims"][1])),
+        latent_dim=int(cfg["latent_dim"]),
+        dropout=float(cfg["dropout"]),
+    )
+    model.load_state_dict(ckpt["state_dict"])
+    model.eval()
+    val_cond = make_condition_matrix(val_meta["age"].to_numpy(float), val_meta["sex_code"].to_numpy(float), cs["age_mean"], cs["age_std"])
+    test_cond = make_condition_matrix(test_meta["age"].to_numpy(float), test_meta["sex_code"].to_numpy(float), cs["age_mean"], cs["age_std"])
+    diag_v2 = {
+        "validation": diagnose_model(model, val_X, val_cond),
+        "test": diagnose_model(model, test_X, test_cond),
+    }
+
+    diag_v1_path = artifacts_dir / "diagnosis_v1.json"
+    metrics_v1_path = artifacts_dir / "metrics_v1.json"
+    diag_v1 = json.loads(diag_v1_path.read_text(encoding="utf-8")) if diag_v1_path.exists() else None
+    v1_summary: dict[str, object] | None = None
+    if metrics_v1_path.exists():
+        mv1 = json.loads(metrics_v1_path.read_text(encoding="utf-8"))
+        v1_summary = {
+            "config": mv1["cvae"]["config"],
+            "reconstruction_test": mv1["cvae"]["reconstruction"]["test"],
+            "fingerprinting_half1_to_half2": mv1["cvae"]["fingerprinting_half1_to_half2"],
+            "control_comparison_alpha_1_0": mv1["cvae"]["control_comparison"]["alpha_1_0"],
+        }
+
+    part_a = {
+        "old_test_results_seen_before_part_a": True,
+        "disclosure": (
+            "The initial v1 test results (latent_dim=32, beta_max=1e-4) were seen before Part A tuning. "
+            "Part A model selection used validation data only (best validation half-scan top-1 identification accuracy, "
+            "then lowest validation MSE), and the chosen model was evaluated once on the untouched split's test set."
+        ),
+        "v1_summary": v1_summary,
+        "diagnosis_v1": diag_v1,
+        "diagnosis_v2": diag_v2,
+        "validation_fingerprinting_baselines": val_fp_context,
+        "pca_matched": pca_matched,
+    }
+
+    combined = {"baselines": baselines, "cvae": cvae, "part_a": part_a}
     (artifacts_dir / "metrics.json").write_text(json.dumps(combined, indent=2), encoding="utf-8")
     return combined
 

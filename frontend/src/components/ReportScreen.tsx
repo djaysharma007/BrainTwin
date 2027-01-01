@@ -214,14 +214,22 @@ export function ReportScreen({ report, loading, error, onRetry }: ReportScreenPr
   const ctrl1 = cvae.control_comparison.alpha_1_0;
   const ctrl05 = cvae.control_comparison.alpha_0_5;
   const split = baselines.split_summary;
+  const partA = report.part_a;
+  const pcaMatched = partA?.pca_matched ?? null;
+  const latentDim = cvae.config.latent_dim;
 
   return (
     <div className="flex flex-col gap-8 max-w-5xl">
       <div className="flex flex-col gap-2">
         <h1 className="text-xl font-semibold text-ink">Model report</h1>
         <p className="text-ink max-w-3xl">
-          Evaluation metrics computed on the held-out ABIDE I test split ({split.split_counts.test} subjects) in Fisher z space after ComBat harmonisation. The CVAE beats predicting the training average ({cvaeTest.mse.toFixed(5)} vs {taTest.mse.toFixed(5)} MSE), but does not beat the 32-dimension PCA baseline ({pcaTest.mse.toFixed(5)} MSE).
+          Evaluation metrics computed on the held-out ABIDE I test split ({split.split_counts.test} subjects) in Fisher z space after ComBat harmonisation. The selected CVAE-{latentDim} (β max = {cvae.config.beta_max.toExponential(0)}) beats predicting the training average ({cvaeTest.mse.toFixed(5)} vs {taTest.mse.toFixed(5)} MSE), but does not beat the 32-dimension PCA baseline ({pcaTest.mse.toFixed(5)} MSE){pcaMatched ? ` or the matched PCA-${pcaMatched.n_components} baseline (${pcaMatched.reconstruction_test.mse.toFixed(5)} MSE)` : ""}.
         </p>
+        {partA?.old_test_results_seen_before_part_a && (
+          <div role="note" className="border border-stone border-l-4 border-l-signal rounded-[4px] bg-paper px-4 py-2 text-ink max-w-3xl">
+            {partA.disclosure}
+          </div>
+        )}
       </div>
 
       {/* Summary checklist matching PRD evaluation table */}
@@ -341,7 +349,8 @@ export function ReportScreen({ report, loading, error, onRetry }: ReportScreenPr
               {[
                 { label: "Training average", m: taTest },
                 { label: "PCA (32 dimensions)", m: pcaTest },
-                { label: "CVAE (32 latent dimensions)", m: cvaeTest },
+                ...(pcaMatched ? [{ label: `PCA (${pcaMatched.n_components} dimensions, matched)`, m: pcaMatched.reconstruction_test }] : []),
+                { label: `CVAE (${latentDim} latent dimensions)`, m: cvaeTest },
               ].map((row) => (
                 <tr key={row.label} className="border-b border-stone last:border-b-0">
                   <td className="px-3 py-2 text-ink">{row.label}</td>
@@ -423,7 +432,10 @@ export function ReportScreen({ report, loading, error, onRetry }: ReportScreenPr
               {[
                 { label: "Raw matrices (6,670)", m: fpRaw },
                 { label: "PCA (32 dimensions)", m: fpPca },
-                { label: "CVAE latent mean (32)", m: fpCvae },
+                ...(pcaMatched
+                  ? [{ label: `PCA (${pcaMatched.n_components} dimensions, matched)`, m: pcaMatched.fingerprinting_half1_to_half2 }]
+                  : []),
+                { label: `CVAE-${latentDim} latent mean`, m: fpCvae },
               ].map((row) => (
                 <tr key={row.label} className="border-b border-stone last:border-b-0">
                   <td className="px-3 py-2 text-ink">{row.label}</td>
@@ -450,35 +462,144 @@ export function ReportScreen({ report, loading, error, onRetry }: ReportScreenPr
         </p>
         <TrainingCurveSvg curves={cvae.training_curves} bestEpoch={cvae.config.best_epoch} />
 
-        <div className="overflow-x-auto border border-stone rounded-[4px] max-w-3xl">
+        <div className="overflow-x-auto border border-stone rounded-[4px] max-w-4xl">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-stone">
+                <th className="px-3 py-2 font-semibold text-ink text-right">Latent dim</th>
                 <th className="px-3 py-2 font-semibold text-ink text-right">β max</th>
                 <th className="px-3 py-2 font-semibold text-ink text-right">Best epoch</th>
-                <th className="px-3 py-2 font-semibold text-ink text-right">Validation MSE</th>
-                <th className="px-3 py-2 font-semibold text-ink text-right">Validation KL</th>
+                <th className="px-3 py-2 font-semibold text-ink text-right">Val top-1</th>
+                <th className="px-3 py-2 font-semibold text-ink text-right">Val MSE</th>
+                <th className="px-3 py-2 font-semibold text-ink text-right">Val KL</th>
+                <th className="px-3 py-2 font-semibold text-ink text-right">Active dims</th>
+                <th className="px-3 py-2 font-semibold text-ink text-right">Std ratio</th>
                 <th className="px-3 py-2 font-semibold text-ink text-right">Selected</th>
               </tr>
             </thead>
             <tbody>
-              {cvae.validation_sweep.map((s) => (
-                <tr key={s.beta_max} className="border-b border-stone last:border-b-0">
-                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">{s.beta_max.toExponential(1)}</td>
-                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">
-                    {s.best_epoch}/{s.epochs_ran}
-                  </td>
-                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">{s.best_val_mse.toFixed(5)}</td>
-                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">{s.best_val_kl.toFixed(3)}</td>
-                  <td className="px-3 py-1.5 text-right text-ink">
-                    {s.beta_max === cvae.config.beta_max ? "Yes" : "No"}
-                  </td>
-                </tr>
-              ))}
+              {cvae.validation_sweep.map((s) => {
+                const d = s.latent_dim ?? latentDim;
+                const isSelected = d === latentDim && s.beta_max === cvae.config.beta_max;
+                return (
+                  <tr
+                    key={`${d}-${s.beta_max}`}
+                    className={`border-b border-stone last:border-b-0 ${isSelected ? "font-semibold" : ""}`}
+                  >
+                    <td className="px-3 py-1.5 text-right tabular-nums text-ink">{d}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums text-ink">{s.beta_max.toExponential(0)}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                      {s.best_epoch}/{s.epochs_ran}
+                    </td>
+                    <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                      {s.val_fp_top1_hits !== undefined && s.val_fp_n_subjects !== undefined
+                        ? `${s.val_fp_top1_hits}/${s.val_fp_n_subjects} (${pct(s.val_fp_top1_accuracy ?? 0)})`
+                        : "—"}
+                    </td>
+                    <td className="px-3 py-1.5 text-right tabular-nums text-ink">{s.best_val_mse.toFixed(5)}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums text-ink">{s.best_val_kl.toFixed(2)}</td>
+                    <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                      {s.val_active_dims_kl_gt_0_01 !== undefined ? `${s.val_active_dims_kl_gt_0_01}/${d}` : "—"}
+                    </td>
+                    <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                      {s.val_output_std_ratio !== undefined ? s.val_output_std_ratio.toFixed(3) : "—"}
+                    </td>
+                    <td className="px-3 py-1.5 text-right text-ink">{isSelected ? "Yes" : "No"}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
+        {partA?.validation_fingerprinting_baselines && (
+          <p className="text-xs text-graphite tabular-nums">
+            Validation half-scan baselines (n = {partA.validation_fingerprinting_baselines.n_valid_subjects}): raw matrices{" "}
+            {partA.validation_fingerprinting_baselines.raw_matrices.top1_hits}/{partA.validation_fingerprinting_baselines.n_valid_subjects} (
+            {pct(partA.validation_fingerprinting_baselines.raw_matrices.top1_accuracy)}), PCA-32{" "}
+            {partA.validation_fingerprinting_baselines.pca_32.top1_hits}/{partA.validation_fingerprinting_baselines.n_valid_subjects} (
+            {pct(partA.validation_fingerprinting_baselines.pca_32.top1_accuracy)}).
+          </p>
+        )}
       </section>
+
+      {/* Part A: Old vs new test results and collapse diagnostics */}
+      {partA?.v1_summary && partA.diagnosis_v1 && partA.diagnosis_v2 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-base font-semibold text-ink">Part A: latent collapse diagnosis and old vs new test results</h2>
+          <p className="text-ink max-w-3xl">{partA.disclosure}</p>
+          <p className="text-graphite max-w-3xl">{partA.diagnosis_v1.summary}</p>
+          <div className="overflow-x-auto border border-stone rounded-[4px] max-w-4xl">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-stone">
+                  <th className="px-3 py-2 font-semibold text-ink">Model (test set)</th>
+                  <th className="px-3 py-2 font-semibold text-ink text-right">MSE</th>
+                  <th className="px-3 py-2 font-semibold text-ink text-right">Mean r</th>
+                  <th className="px-3 py-2 font-semibold text-ink text-right">Half-scan top-1</th>
+                  <th className="px-3 py-2 font-semibold text-ink text-right">Total KL</th>
+                  <th className="px-3 py-2 font-semibold text-ink text-right">Active (&gt;0.01 / &gt;0.1)</th>
+                  <th className="px-3 py-2 font-semibold text-ink text-right">Output std ratio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-stone">
+                  <td className="px-3 py-1.5 text-ink">
+                    Previous v1: CVAE-{partA.v1_summary.config.latent_dim} (β={partA.v1_summary.config.beta_max.toExponential(0)})
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                    {partA.v1_summary.reconstruction_test.mse.toFixed(5)}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                    {partA.v1_summary.reconstruction_test.mean_subject_pearson_r.toFixed(4)}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                    {partA.v1_summary.fingerprinting_half1_to_half2.top1_hits}/
+                    {partA.v1_summary.fingerprinting_half1_to_half2.n_subjects} (
+                    {pct(partA.v1_summary.fingerprinting_half1_to_half2.top1_accuracy)})
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                    {partA.diagnosis_v1.test.total_kl.toFixed(2)}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                    {partA.diagnosis_v1.test.active_dims_kl_gt_0_01} / {partA.diagnosis_v1.test.active_dims_kl_gt_0_1}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums text-ink">
+                    {partA.diagnosis_v1.test.output_std_ratio.toFixed(3)}
+                  </td>
+                </tr>
+                <tr>
+                  <td className="px-3 py-1.5 font-semibold text-ink">
+                    Part A v2: CVAE-{latentDim} (β={cvae.config.beta_max.toExponential(0)})
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums font-semibold text-ink">
+                    {cvaeTest.mse.toFixed(5)}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums font-semibold text-ink">
+                    {cvaeTest.mean_subject_pearson_r.toFixed(4)}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums font-semibold text-ink">
+                    {fpCvae.top1_hits}/{fpCvae.n_subjects} ({pct(fpCvae.top1_accuracy)})
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums font-semibold text-ink">
+                    {partA.diagnosis_v2.test.total_kl.toFixed(2)}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums font-semibold text-ink">
+                    {partA.diagnosis_v2.test.active_dims_kl_gt_0_01} / {partA.diagnosis_v2.test.active_dims_kl_gt_0_1}
+                  </td>
+                  <td className="px-3 py-1.5 text-right tabular-nums font-semibold text-ink">
+                    {partA.diagnosis_v2.test.output_std_ratio.toFixed(3)}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-graphite tabular-nums">
+            Half-scan audit on v1: ID alignment matched = {String(partA.diagnosis_v1.half_scan_audit_test.id_order_matches_test)}, correlation between full scan and mean of halves ={" "}
+            {partA.diagnosis_v1.half_scan_audit_test.mean_corr_full_vs_avg_halves.toFixed(4)}, median posterior variance (v1 → v2) ={" "}
+            {partA.diagnosis_v1.test.posterior_var_median.toFixed(3)} → {partA.diagnosis_v2.test.posterior_var_median.toFixed(3)}.
+          </p>
+        </section>
+      )}
 
       {/* Simulation direction and typical control */}
       <section className="flex flex-col gap-3">

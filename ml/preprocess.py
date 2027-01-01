@@ -248,72 +248,81 @@ def run_pipeline(data_dir: Path = DATA_DIR, artifacts_dir: Path = ARTIFACTS_DIR)
     val_X_pre = np.vstack([id_to_vec[sid] for sid in val_df["subject_id"]])
     test_X_pre = np.vstack([id_to_vec[sid] for sid in test_df["subject_id"]])
 
-    # Compute half-scan matrices for test subjects
-    print("Step 3: Computing first-half and second-half matrices for test subjects...")
-    half_scan_exclusions: list[dict[str, object]] = []
-    half_valid_ids: list[str] = []
-    half1_list: list[np.ndarray] = []
-    half2_list: list[np.ndarray] = []
-    half_valid_set: set[str] = set()
+    # Compute half-scan matrices for validation and test subjects
+    print("Step 3: Computing first-half and second-half matrices for validation and test subjects...")
 
-    for _, srow in test_df.iterrows():
-        sid = str(srow["subject_id"])
-        site = str(srow["site"])
-        ts = kept_ts[sid]
-        mid = ts.shape[0] // 2
-        if mid < 2 or (ts.shape[0] - mid) < 2:
-            half_scan_exclusions.append(
-                {
-                    "subject_id": sid,
-                    "site": site,
-                    "half": "both",
-                    "reason": "too_few_timepoints",
-                    "details": f"n_timepoints={ts.shape[0]}",
-                }
-            )
-            continue
+    def _compute_halves(split_df: pd.DataFrame) -> tuple[list[dict[str, object]], list[str], np.ndarray, np.ndarray, pd.DataFrame]:
+        excl: list[dict[str, object]] = []
+        valid_ids: list[str] = []
+        h1_list: list[np.ndarray] = []
+        h2_list: list[np.ndarray] = []
 
-        vec1, r1, flat1 = compute_fisher_z_vector(ts[:mid], triu_i, triu_j)
-        vec2, r2, flat2 = compute_fisher_z_vector(ts[mid:], triu_i, triu_j)
-        if r1 is not None or r2 is not None:
-            if r1 is not None:
-                details1 = ", ".join(f"{idx}:{region_names[idx]}" for idx in flat1) if flat1 else f"half1_T={mid}"
-                half_scan_exclusions.append(
-                    {"subject_id": sid, "site": site, "half": "first", "reason": r1, "details": details1}
+        for _, srow in split_df.iterrows():
+            sid = str(srow["subject_id"])
+            site = str(srow["site"])
+            ts = kept_ts[sid]
+            mid = ts.shape[0] // 2
+            if mid < 2 or (ts.shape[0] - mid) < 2:
+                excl.append(
+                    {
+                        "subject_id": sid,
+                        "site": site,
+                        "half": "both",
+                        "reason": "too_few_timepoints",
+                        "details": f"n_timepoints={ts.shape[0]}",
+                    }
                 )
-            if r2 is not None:
-                details2 = (
-                    ", ".join(f"{idx}:{region_names[idx]}" for idx in flat2)
-                    if flat2
-                    else f"half2_T={ts.shape[0] - mid}"
-                )
-                half_scan_exclusions.append(
-                    {"subject_id": sid, "site": site, "half": "second", "reason": r2, "details": details2}
-                )
-            continue
+                continue
 
-        assert vec1 is not None and vec2 is not None
-        half_valid_ids.append(sid)
-        half_valid_set.add(sid)
-        half1_list.append(vec1)
-        half2_list.append(vec2)
+            vec1, r1, flat1 = compute_fisher_z_vector(ts[:mid], triu_i, triu_j)
+            vec2, r2, flat2 = compute_fisher_z_vector(ts[mid:], triu_i, triu_j)
+            if r1 is not None or r2 is not None:
+                if r1 is not None:
+                    details1 = ", ".join(f"{idx}:{region_names[idx]}" for idx in flat1) if flat1 else f"half1_T={mid}"
+                    excl.append(
+                        {"subject_id": sid, "site": site, "half": "first", "reason": r1, "details": details1}
+                    )
+                if r2 is not None:
+                    details2 = (
+                        ", ".join(f"{idx}:{region_names[idx]}" for idx in flat2)
+                        if flat2
+                        else f"half2_T={ts.shape[0] - mid}"
+                    )
+                    excl.append(
+                        {"subject_id": sid, "site": site, "half": "second", "reason": r2, "details": details2}
+                    )
+                continue
 
+            assert vec1 is not None and vec2 is not None
+            valid_ids.append(sid)
+            h1_list.append(vec1)
+            h2_list.append(vec2)
+
+        valid_set = set(valid_ids)
+        h1_pre = np.vstack(h1_list) if h1_list else np.empty((0, N_FEATURES), dtype=np.float64)
+        h2_pre = np.vstack(h2_list) if h2_list else np.empty((0, N_FEATURES), dtype=np.float64)
+        valid_df = split_df[split_df["subject_id"].isin(valid_set)].sort_values("subject_id").reset_index(drop=True)
+        assert valid_df["subject_id"].tolist() == valid_ids
+        return excl, valid_ids, h1_pre, h2_pre, valid_df
+
+    half_scan_exclusions, half_valid_ids, half1_X_pre, half2_X_pre, half_df = _compute_halves(test_df)
     half_test_ids = np.array(half_valid_ids, dtype=str)
-    half1_X_pre = np.vstack(half1_list) if half1_list else np.empty((0, N_FEATURES), dtype=np.float64)
-    half2_X_pre = np.vstack(half2_list) if half2_list else np.empty((0, N_FEATURES), dtype=np.float64)
-    half_df = test_df[test_df["subject_id"].isin(half_valid_set)].sort_values("subject_id").reset_index(drop=True)
-    assert half_df["subject_id"].tolist() == half_valid_ids
+    half_valid_set = set(half_valid_ids)
+
+    val_half_scan_exclusions, val_half_valid_ids, val_half1_X_pre, val_half2_X_pre, val_half_df = _compute_halves(val_df)
+    val_half_ids = np.array(val_half_valid_ids, dtype=str)
 
     subjects_df["half_scan_valid"] = subjects_df["subject_id"].apply(
-        lambda sid: (sid in half_valid_set) if split_map[sid] == "test" else ""
+        lambda sid: (sid in half_valid_set) if split_map[sid] == "test" else ((sid in set(val_half_valid_ids)) if split_map[sid] == "validation" else "")
     )
 
-    # Step 4: Fit ComBat on training set only, then apply to val, test, and test half-scans
+    # Step 4: Fit ComBat on training set only, then apply to val, test, and validation/test half-scans
     print("Step 4: Fitting ComBat (neuroHarmonize) on training set only...")
     train_covars = _build_covars(train_df)
     val_covars = _build_covars(val_df)
     test_covars = _build_covars(test_df)
     half_covars = _build_covars(half_df)
+    val_half_covars = _build_covars(val_half_df)
 
     # Check every feature has non-zero variance in train before ComBat
     train_feature_std = np.std(train_X_pre, axis=0)
@@ -330,6 +339,12 @@ def run_pipeline(data_dir: Path = DATA_DIR, artifacts_dir: Path = ARTIFACTS_DIR)
     else:
         half1_X_post = np.empty((0, N_FEATURES), dtype=np.float64)
         half2_X_post = np.empty((0, N_FEATURES), dtype=np.float64)
+    if len(val_half_df) > 0:
+        val_half1_X_post = harmonizationApply(val_half1_X_pre, val_half_covars, combat_model)
+        val_half2_X_post = harmonizationApply(val_half2_X_pre, val_half_covars, combat_model)
+    else:
+        val_half1_X_post = np.empty((0, N_FEATURES), dtype=np.float64)
+        val_half2_X_post = np.empty((0, N_FEATURES), dtype=np.float64)
 
     for name, arr in (
         ("train_X_pre", train_X_pre),
@@ -337,11 +352,15 @@ def run_pipeline(data_dir: Path = DATA_DIR, artifacts_dir: Path = ARTIFACTS_DIR)
         ("test_X_pre", test_X_pre),
         ("half1_X_pre", half1_X_pre),
         ("half2_X_pre", half2_X_pre),
+        ("val_half1_X_pre", val_half1_X_pre),
+        ("val_half2_X_pre", val_half2_X_pre),
         ("train_X_post", train_X_post),
         ("val_X_post", val_X_post),
         ("test_X_post", test_X_post),
         ("half1_X_post", half1_X_post),
         ("half2_X_post", half2_X_post),
+        ("val_half1_X_post", val_half1_X_post),
+        ("val_half2_X_post", val_half2_X_post),
     ):
         if not np.isfinite(arr).all():
             raise ValueError(f"Non-finite values detected in {name}!")
@@ -356,6 +375,19 @@ def run_pipeline(data_dir: Path = DATA_DIR, artifacts_dir: Path = ARTIFACTS_DIR)
         artifacts_dir / "half_scan_exclusions.csv",
         ["subject_id", "site", "half", "reason", "details"],
         half_scan_exclusions,
+    )
+    _write_csv(
+        artifacts_dir / "val_half_scan_exclusions.csv",
+        ["subject_id", "site", "half", "reason", "details"],
+        val_half_scan_exclusions,
+    )
+    np.savez_compressed(
+        artifacts_dir / "val_half_scans.npz",
+        val_half_ids=val_half_ids,
+        val_half1_X_pre=val_half1_X_pre.astype(np.float64),
+        val_half2_X_pre=val_half2_X_pre.astype(np.float64),
+        val_half1_X_post=val_half1_X_post.astype(np.float64),
+        val_half2_X_post=val_half2_X_post.astype(np.float64),
     )
     subjects_df.to_csv(artifacts_dir / "subjects.csv", index=False)
 

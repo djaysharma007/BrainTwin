@@ -106,6 +106,26 @@ export interface ControlGroupStats {
   std_l2_delta_fisher_z: number;
 }
 
+export interface DiagnosisSplit {
+  n_subjects: number;
+  latent_dim: number;
+  total_kl: number;
+  kl_per_dim: number[];
+  kl_per_dim_sorted_desc: number[];
+  active_dims_kl_gt_0_01: number;
+  active_dims_kl_gt_0_1: number;
+  active_dims_var_mu_gt_0_01: number;
+  posterior_var_min: number;
+  posterior_var_median: number;
+  posterior_var_max: number;
+  mean_feature_std_true: number;
+  mean_feature_std_recon: number;
+  output_std_ratio: number;
+  mean_l2_from_mean_true: number;
+  mean_l2_from_mean_recon: number;
+  output_l2_ratio: number;
+}
+
 export interface ReportResponse {
   baselines: {
     seed: number;
@@ -180,14 +200,25 @@ export interface ReportResponse {
       best_epoch: number;
       epochs_ran: number;
       seed: number;
+      selection_rule?: string;
     };
     validation_sweep: Array<{
+      config_key?: string;
+      latent_dim?: number;
       beta_max: number;
       best_epoch: number;
       epochs_ran: number;
       best_val_total: number;
       best_val_mse: number;
       best_val_kl: number;
+      val_fp_n_subjects?: number;
+      val_fp_top1_accuracy?: number;
+      val_fp_top1_hits?: number;
+      val_fp_top5_accuracy?: number;
+      val_fp_mean_rank?: number;
+      val_active_dims_kl_gt_0_01?: number;
+      val_active_dims_kl_gt_0_1?: number;
+      val_output_std_ratio?: number;
     }>;
     training_curves: Array<{
       epoch: number;
@@ -203,6 +234,7 @@ export interface ReportResponse {
     checks: {
       beats_train_average: boolean;
       beats_pca_32: boolean;
+      beats_pca_matched?: boolean;
     };
     fingerprinting_half1_to_half2: FingerprintMetrics;
     simulation_at_zero: {
@@ -233,5 +265,44 @@ export interface ReportResponse {
       alpha_0_5: { autistic: ControlGroupStats; typical: ControlGroupStats };
       alpha_1_0: { autistic: ControlGroupStats; typical: ControlGroupStats };
     };
+  };
+  part_a?: {
+    old_test_results_seen_before_part_a: boolean;
+    disclosure: string;
+    v1_summary: {
+      config: { latent_dim: number; beta_max: number; best_epoch: number; epochs_ran: number };
+      reconstruction_test: ReconMetrics;
+      fingerprinting_half1_to_half2: FingerprintMetrics;
+      control_comparison_alpha_1_0: { autistic: ControlGroupStats; typical: ControlGroupStats };
+    } | null;
+    diagnosis_v1: {
+      validation: DiagnosisSplit;
+      test: DiagnosisSplit;
+      half_scan_audit_test: {
+        id_order_matches_test: boolean;
+        mean_corr_full_vs_avg_halves: number;
+        cvae_latent_icc_median: number;
+        by_similarity_mode: Record<
+          string,
+          Record<"raw" | "pca_32" | "cvae_mu", { n_subjects: number; top1_hits: number; top1_accuracy: number; mean_rank: number }>
+        >;
+      };
+      summary: string;
+    } | null;
+    diagnosis_v2: {
+      validation: DiagnosisSplit;
+      test: DiagnosisSplit;
+    } | null;
+    validation_fingerprinting_baselines: {
+      n_valid_subjects: number;
+      raw_matrices: FingerprintMetrics;
+      pca_32: FingerprintMetrics;
+    } | null;
+    pca_matched: {
+      n_components: number;
+      explained_variance_ratio_sum: number;
+      reconstruction_test: ReconMetrics;
+      fingerprinting_half1_to_half2: FingerprintMetrics;
+    } | null;
   };
 }

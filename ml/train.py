@@ -1,4 +1,4 @@
-"""Train the BrainTwin-ASD CVAE with validation-only tuning, then run full Phase 3 evaluation."""
+"""Train the BrainTwin-ASD CVAE with Part A resumable validation-only sweep, then evaluate once on test."""
 
 import copy
 import json
@@ -14,13 +14,13 @@ from torch.utils.data import DataLoader, TensorDataset
 from ml.cvae import (
     DROPOUT,
     HIDDEN_DIMS,
-    LATENT_DIM,
     N_FEATURES,
     ConnectivityCVAE,
     encode_means,
     make_condition_matrix,
 )
-from ml.evaluate import evaluate_all
+from ml.diagnose import diagnose_model
+from ml.evaluate import evaluate_all, fingerprinting_metrics
 from ml.split import SEED
 
 ARTIFACTS_DIR = Path("artifacts")
@@ -30,7 +30,8 @@ LEARNING_RATE = 1e-3
 MAX_EPOCHS = 200
 WARMUP_EPOCHS = 30
 EARLY_STOP_PATIENCE = 25
-BETA_CANDIDATES = (5e-5, 1e-4, 1.5e-4, 5e-4)
+BETA_CANDIDATES = (1e-6, 1e-5, 5e-5, 1e-4)
+LATENT_DIM_CANDIDATES = (32, 64, 128, 256)
 
 
 def set_seed(seed: int) -> None:
@@ -59,6 +60,7 @@ def train_one_config(
     val_X: np.ndarray,
     val_cond: np.ndarray,
     beta_max: float,
+    latent_dim: int,
     seed: int = SEED,
 ) -> tuple[ConnectivityCVAE, dict[str, object]]:
     """Train one CVAE configuration with linear beta warmup and early stopping on validation."""
@@ -67,7 +69,7 @@ def train_one_config(
         input_dim=N_FEATURES,
         cond_dim=train_cond.shape[1],
         hidden_dims=HIDDEN_DIMS,
-        latent_dim=LATENT_DIM,
+        latent_dim=latent_dim,
         dropout=DROPOUT,
     )
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
@@ -103,7 +105,9 @@ def train_one_config(
             x_hat, mu, logvar = model(bx, bc)
             loss, mse, kl = compute_loss(x_hat, bx, mu, logvar, beta)
             if not torch.isfinite(loss):
-                raise RuntimeError(f"Non-finite training loss at epoch {epoch} (beta_max={beta_max}).")
+                raise RuntimeError(
+                    f"Non-finite training loss at epoch {epoch} (latent_dim={latent_dim}, beta_max={beta_max})."
+                )
             loss.backward()
             optimizer.step()
 
@@ -138,7 +142,7 @@ def train_one_config(
             }
         )
 
-        # Start early-stopping tracking once beta warmup completes so warmup does not cut training short.
+        # Start early stopping only after beta warmup finishes.
         if epoch >= WARMUP_EPOCHS:
             if val_total < best_val_total:
                 best_val_total = val_total
@@ -153,10 +157,11 @@ def train_one_config(
                     break
 
     if best_state is None:
-        raise RuntimeError(f"Training ended before warmup completed for beta_max={beta_max}.")
+        raise RuntimeError(f"Training ended before warmup completed (latent_dim={latent_dim}, beta_max={beta_max}).")
 
     model.load_state_dict(best_state)
     info = {
+        "latent_dim": int(latent_dim),
         "beta_max": float(beta_max),
         "best_epoch": int(best_epoch),
         "epochs_ran": int(len(history)),
@@ -168,18 +173,33 @@ def train_one_config(
     return model, info
 
 
+def _config_key(latent_dim: int, beta_max: float) -> str:
+    return f"d{latent_dim}_b{beta_max:.0e}"
+
+
 def main(artifacts_dir: Path = ARTIFACTS_DIR) -> None:
     subjects_df = pd.read_csv(artifacts_dir / "subjects.csv", dtype={"subject_id": str})
     post = np.load(artifacts_dir / "connectivity_post_combat.npz", allow_pickle=False)
+    val_halves_path = artifacts_dir / "val_half_scans.npz"
+    if not val_halves_path.exists():
+        raise FileNotFoundError(
+            "artifacts/val_half_scans.npz missing. Run `python -m ml.diagnose` (or `ml.preprocess`) first."
+        )
+    val_halves = np.load(val_halves_path, allow_pickle=False)
 
     meta_by_id = subjects_df.set_index("subject_id")
     train_ids = post["train_ids"].astype(str)
     val_ids = post["val_ids"].astype(str)
+    val_half_ids = val_halves["val_half_ids"].astype(str)
+
     train_meta = meta_by_id.loc[train_ids].reset_index()
     val_meta = meta_by_id.loc[val_ids].reset_index()
+    val_half_meta = meta_by_id.loc[val_half_ids].reset_index()
 
     train_X = post["train_X"]
     val_X = post["val_X"]
+    val_h1 = val_halves["val_half1_X_post"]
+    val_h2 = val_halves["val_half2_X_post"]
 
     # Fit age conditioning standardization strictly on training data.
     age_mean = float(np.mean(train_meta["age"].to_numpy(dtype=np.float64)))
@@ -199,54 +219,147 @@ def main(artifacts_dir: Path = ARTIFACTS_DIR) -> None:
         age_mean=age_mean,
         age_std=age_std,
     )
+    val_half_cond = make_condition_matrix(
+        val_half_meta["age"].to_numpy(dtype=np.float64),
+        val_half_meta["sex_code"].to_numpy(dtype=np.float64),
+        age_mean=age_mean,
+        age_std=age_std,
+    )
 
-    print(f"Tuning beta_max on validation set only: {BETA_CANDIDATES}")
-    sweep_results: list[dict[str, object]] = []
-    best_model: ConnectivityCVAE | None = None
-    best_info: dict[str, object] | None = None
+    sweep_dir = artifacts_dir / "part_a_sweep"
+    sweep_dir.mkdir(parents=True, exist_ok=True)
+    progress_path = sweep_dir / "results.json"
 
-    for beta_max in BETA_CANDIDATES:
-        model, info = train_one_config(train_X, train_cond, val_X, val_cond, beta_max=beta_max, seed=SEED)
-        sweep_results.append(
-            {
-                "beta_max": info["beta_max"],
-                "best_epoch": info["best_epoch"],
-                "epochs_ran": info["epochs_ran"],
-                "best_val_total": info["best_val_total"],
-                "best_val_mse": info["best_val_mse"],
-                "best_val_kl": info["best_val_kl"],
+    completed: dict[str, dict[str, object]] = {}
+    if progress_path.exists():
+        completed = json.loads(progress_path.read_text(encoding="utf-8"))
+
+    total_cfgs = len(LATENT_DIM_CANDIDATES) * len(BETA_CANDIDATES)
+    print(
+        f"Part A sweep (validation only, {total_cfgs} configs): "
+        f"latent_dims={LATENT_DIM_CANDIDATES}, beta_max={BETA_CANDIDATES} "
+        f"(already completed: {len(completed)})",
+        flush=True,
+    )
+
+    idx = 0
+    for latent_dim in LATENT_DIM_CANDIDATES:
+        for beta_max in BETA_CANDIDATES:
+            idx += 1
+            ckey = _config_key(latent_dim, beta_max)
+            ckpt_file = sweep_dir / f"{ckey}.pt"
+            hist_file = sweep_dir / f"{ckey}_history.json"
+
+            if ckey in completed and ckpt_file.exists() and hist_file.exists():
+                r = completed[ckey]
+                print(
+                    f"[{idx:2d}/{total_cfgs}] SKIP {ckey} (cached): "
+                    f"val_fp={r['val_fp_top1_hits']:3d}/{r['val_fp_n_subjects']} ({r['val_fp_top1_accuracy']:.3f}) "
+                    f"mse={r['best_val_mse']:.5f} kl={r['best_val_kl']:6.2f}",
+                    flush=True,
+                )
+                continue
+
+            print(f"[{idx:2d}/{total_cfgs}] START {ckey} (latent_dim={latent_dim}, beta_max={beta_max:.0e})...", flush=True)
+            model, info = train_one_config(
+                train_X,
+                train_cond,
+                val_X,
+                val_cond,
+                beta_max=beta_max,
+                latent_dim=latent_dim,
+                seed=SEED,
+            )
+            zh1 = encode_means(model, val_h1, val_half_cond)
+            zh2 = encode_means(model, val_h2, val_half_cond)
+            val_fp = fingerprinting_metrics(zh1, zh2)
+            val_diag = diagnose_model(model, val_X, val_cond)
+
+            row: dict[str, object] = {
+                "config_key": ckey,
+                "latent_dim": int(latent_dim),
+                "beta_max": float(beta_max),
+                "best_epoch": int(info["best_epoch"]),
+                "epochs_ran": int(info["epochs_ran"]),
+                "best_val_total": float(info["best_val_total"]),
+                "best_val_mse": float(info["best_val_mse"]),
+                "best_val_kl": float(info["best_val_kl"]),
+                "val_fp_n_subjects": int(val_fp["n_subjects"]),
+                "val_fp_top1_accuracy": float(val_fp["top1_accuracy"]),
+                "val_fp_top1_hits": int(val_fp["top1_hits"]),
+                "val_fp_top5_accuracy": float(val_fp["top5_accuracy"]),
+                "val_fp_mean_rank": float(val_fp["mean_rank"]),
+                "val_active_dims_kl_gt_0_01": int(val_diag["active_dims_kl_gt_0_01"]),
+                "val_active_dims_kl_gt_0_1": int(val_diag["active_dims_kl_gt_0_1"]),
+                "val_output_std_ratio": float(val_diag["output_std_ratio"]),
             }
-        )
-        print(
-            f"  beta_max={beta_max:.1e}: best_epoch={info['best_epoch']:3d}/{info['epochs_ran']:3d}, "
-            f"val_mse={info['best_val_mse']:.5f}, val_kl={info['best_val_kl']:.3f}, "
-            f"val_total={info['best_val_total']:.5f}"
-        )
-        # Select strictly by lowest validation reconstruction MSE.
-        if best_info is None or info["best_val_mse"] < best_info["best_val_mse"]:
-            best_model = model
-            best_info = info
 
-    assert best_model is not None and best_info is not None
-    print(f"Selected beta_max={best_info['beta_max']:.1e} (best validation MSE={best_info['best_val_mse']:.5f}).")
+            # Persist checkpoint, history, and updated sweep results immediately (atomic JSON write).
+            torch.save(model.state_dict(), ckpt_file)
+            hist_file.write_text(json.dumps(info["history"]), encoding="utf-8")
+            completed[ckey] = row
+            tmp_progress = sweep_dir / "results.json.tmp"
+            tmp_progress.write_text(json.dumps(completed, indent=2), encoding="utf-8")
+            tmp_progress.replace(progress_path)
 
-    # Save checkpoint and age standardization parameters
+            print(
+                f"[{idx:2d}/{total_cfgs}] DONE  {ckey}: ep={info['best_epoch']:3d}/{info['epochs_ran']:3d} "
+                f"val_fp={val_fp['top1_hits']:3d}/{val_fp['n_subjects']} ({val_fp['top1_accuracy']:.3f}) "
+                f"top5={val_fp['top5_accuracy']:.3f} mse={info['best_val_mse']:.5f} kl={info['best_val_kl']:6.2f} "
+                f"active={val_diag['active_dims_kl_gt_0_01']}/{latent_dim} std_r={val_diag['output_std_ratio']:.3f}",
+                flush=True,
+            )
+
+    # Order sweep results deterministically and select winner strictly on validation.
+    sweep_results: list[dict[str, object]] = []
+    best_row: dict[str, object] | None = None
+    best_key: tuple[float, float] | None = None
+    for latent_dim in LATENT_DIM_CANDIDATES:
+        for beta_max in BETA_CANDIDATES:
+            ckey = _config_key(latent_dim, beta_max)
+            row = completed[ckey]
+            sweep_results.append(row)
+            key = (float(row["val_fp_top1_accuracy"]), -float(row["best_val_mse"]))
+            if best_key is None or key > best_key:
+                best_key = key
+                best_row = row
+
+    assert best_row is not None and best_key is not None
+    best_ckey = str(best_row["config_key"])
+    print(
+        f"Selected {best_ckey} (d={best_row['latent_dim']}, beta_max={best_row['beta_max']:.0e}, "
+        f"val_fp_top1={best_key[0]:.4f}, val_mse={-best_key[1]:.5f}).",
+        flush=True,
+    )
+
+    best_model = ConnectivityCVAE(
+        input_dim=N_FEATURES,
+        cond_dim=train_cond.shape[1],
+        hidden_dims=HIDDEN_DIMS,
+        latent_dim=int(best_row["latent_dim"]),
+        dropout=DROPOUT,
+    )
+    best_model.load_state_dict(torch.load(sweep_dir / f"{best_ckey}.pt", map_location="cpu", weights_only=True))
+    best_model.eval()
+    best_history = json.loads((sweep_dir / f"{best_ckey}_history.json").read_text(encoding="utf-8"))
+
     checkpoint = {
         "state_dict": best_model.state_dict(),
         "config": {
             "input_dim": N_FEATURES,
             "cond_dim": int(train_cond.shape[1]),
             "hidden_dims": list(HIDDEN_DIMS),
-            "latent_dim": LATENT_DIM,
+            "latent_dim": int(best_row["latent_dim"]),
             "dropout": DROPOUT,
-            "beta_max": float(best_info["beta_max"]),
+            "beta_max": float(best_row["beta_max"]),
             "batch_size": BATCH_SIZE,
             "learning_rate": LEARNING_RATE,
             "warmup_epochs": WARMUP_EPOCHS,
             "early_stop_patience": EARLY_STOP_PATIENCE,
-            "best_epoch": int(best_info["best_epoch"]),
-            "epochs_ran": int(best_info["epochs_ran"]),
+            "best_epoch": int(best_row["best_epoch"]),
+            "epochs_ran": int(best_row["epochs_ran"]),
             "seed": SEED,
+            "selection_rule": "best validation half-scan top-1 accuracy, then lowest validation MSE",
         },
         "conditioning": {
             "age_mean": age_mean,
@@ -256,7 +369,6 @@ def main(artifacts_dir: Path = ARTIFACTS_DIR) -> None:
     }
     torch.save(checkpoint, artifacts_dir / "cvae_model.pt")
 
-    # Pre-encode typical training subjects for deterministic CPU simulation
     typical_mask = (train_meta["diagnosis"] == "typical").to_numpy()
     train_latents_typical = encode_means(best_model, train_X[typical_mask], train_cond[typical_mask])
     np.savez_compressed(
@@ -271,47 +383,58 @@ def main(artifacts_dir: Path = ARTIFACTS_DIR) -> None:
         "selected_config": checkpoint["config"],
         "conditioning": checkpoint["conditioning"],
         "validation_sweep": sweep_results,
-        "curves": best_info["history"],
+        "curves": best_history,
     }
     (artifacts_dir / "training_history.json").write_text(json.dumps(training_history, indent=2), encoding="utf-8")
 
-    print("Running full Phase 3 evaluation on untouched test set...")
+    print("Evaluating chosen model ONCE on the test set...", flush=True)
     metrics = evaluate_all(artifacts_dir=artifacts_dir)
 
     cvae_rec = metrics["cvae"]["reconstruction"]["test"]
     ta_rec = metrics["baselines"]["reconstruction"]["train_average"]["test"]
     pca_rec = metrics["baselines"]["reconstruction"]["pca_32"]["test"]
-    print("Phase 3 complete.")
+    fp = metrics["cvae"]["fingerprinting_half1_to_half2"]
+    print("Part A training and test evaluation complete.", flush=True)
     print(
-        f"  Test MSE: train_avg={ta_rec['mse']:.5f}, PCA-32={pca_rec['mse']:.5f}, CVAE={cvae_rec['mse']:.5f} "
-        f"(beats_avg={metrics['cvae']['checks']['beats_train_average']}, beats_pca={metrics['cvae']['checks']['beats_pca_32']})"
+        f"  Test MSE: train_avg={ta_rec['mse']:.5f}, PCA-32={pca_rec['mse']:.5f}, "
+        f"CVAE-{best_row['latent_dim']}={cvae_rec['mse']:.5f} "
+        f"(beats_avg={metrics['cvae']['checks']['beats_train_average']}, "
+        f"beats_pca32={metrics['cvae']['checks']['beats_pca_32']})",
+        flush=True,
     )
     print(
         f"  Test r:   train_avg={ta_rec['mean_subject_pearson_r']:.4f}, "
-        f"PCA-32={pca_rec['mean_subject_pearson_r']:.4f}, CVAE={cvae_rec['mean_subject_pearson_r']:.4f}"
+        f"PCA-32={pca_rec['mean_subject_pearson_r']:.4f}, "
+        f"CVAE-{best_row['latent_dim']}={cvae_rec['mean_subject_pearson_r']:.4f}",
+        flush=True,
     )
-    fp = metrics["cvae"]["fingerprinting_half1_to_half2"]
     print(
         f"  Fingerprinting top-1: raw={metrics['baselines']['fingerprinting_half1_to_half2']['raw_matrices']['top1_accuracy']:.4f}, "
         f"PCA-32={metrics['baselines']['fingerprinting_half1_to_half2']['pca_32']['top1_accuracy']:.4f}, "
-        f"CVAE={fp['top1_accuracy']:.4f} ({fp['top1_hits']}/{fp['n_subjects']}, chance={fp['chance_top1_accuracy']:.4f})"
+        f"CVAE-{best_row['latent_dim']}={fp['top1_accuracy']:.4f} ({fp['top1_hits']}/{fp['n_subjects']})",
+        flush=True,
     )
     sim0 = metrics["cvae"]["simulation_at_zero"]
     print(
         f"  Simulation alpha=0: max_abs_diff_fisher_z={sim0['max_abs_diff_fisher_z']:.2e}, "
-        f"max_abs_diff_r={sim0['max_abs_diff_r']:.2e}, passed={sim0['passed']}"
+        f"max_abs_diff_r={sim0['max_abs_diff_r']:.2e}, passed={sim0['passed']}",
+        flush=True,
     )
     sdir = metrics["cvae"]["simulation_direction"]
     print(
         f"  Simulation direction monotonic={sdir['monotonically_decreasing']}: "
-        + ", ".join(f"a={p['alpha']}:{p['mean_latent_distance_to_c']:.3f}" for p in sdir["curve"])
+        + ", ".join(f"a={p['alpha']}:{p['mean_latent_distance_to_c']:.3f}" for p in sdir["curve"]),
+        flush=True,
     )
-    ctrl = metrics["cvae"]["control_comparison"]["alpha_1_0"]
-    print(
-        f"  Control (alpha=1.0 mean |delta r|): autistic={ctrl['autistic']['mean_abs_delta_r']:.5f} "
-        f"(n={ctrl['autistic']['n_subjects']}), typical={ctrl['typical']['mean_abs_delta_r']:.5f} "
-        f"(n={ctrl['typical']['n_subjects']})"
-    )
+    if metrics.get("part_a", {}).get("pca_matched"):
+        pm = metrics["part_a"]["pca_matched"]
+        print(
+            f"  Matched PCA-{pm['n_components']}: test MSE={pm['reconstruction_test']['mse']:.5f}, "
+            f"r={pm['reconstruction_test']['mean_subject_pearson_r']:.4f}, "
+            f"fp top-1={pm['fingerprinting_half1_to_half2']['top1_accuracy']:.4f} "
+            f"({pm['fingerprinting_half1_to_half2']['top1_hits']}/{pm['fingerprinting_half1_to_half2']['n_subjects']})",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":

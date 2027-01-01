@@ -14,10 +14,10 @@ BrainTwin-ASD is a research web app that models one person’s functional brain 
 
 - Turn ABIDE I recordings into one connectivity matrix per subject.
 - Train a conditional variational autoencoder (CVAE) that rebuilds those matrices.
-- Let a user pick a test subject, set a simulation strength and compare original with simulated.
+- Let a user pick a test subject, set a simulation strength and compare original with simulated in matrix and 3D brain views.
 - Report model quality against simple baselines, including results that look bad.
 
-**Not in version 1:** login, database, file upload, patient data, chatbot, diagnosis classifier, 3D brain rendering, mobile app.
+**Not in version 1:** login, database, file upload, patient data, chatbot, diagnosis classifier, mobile app.
 
 **Stretch goals:** external testing on ABIDE II, then a comparison with a second brain atlas.
 
@@ -35,7 +35,7 @@ The AAL atlas gives 116 named regions and 6,670 connections per person. Names ma
 2. Split by subject into 70% train, 15% validation and 15% test, stratified by site and diagnosis. Save the IDs to a file and never reshuffle.
 3. Compute Pearson correlation between every pair of regions, then apply the Fisher z transform.
 4. Keep the upper triangle as a vector of 6,670 values.
-5. Fit ComBat site correction on the training set only, preserving age, sex and diagnosis. Apply the fitted model to validation and test.
+5. Fit ComBat site correction on the training set only, preserving age, sex and diagnosis. Apply the fitted model to validation and test, plus first-half and second-half matrices for both validation and test subjects (excluding flat half-scan subjects from fingerprinting only, logging each exclusion).
 
 Raw data is never committed to the repository.
 
@@ -43,7 +43,9 @@ Raw data is never committed to the repository.
 
 The twin is a person’s position in the CVAE’s latent space, conditioned on age and sex. Site is handled by ComBat, so it is not a model input.
 
-**Starting architecture** (tune on validation only): encoder 6,670 → 512 → 128 → 32 latent values; mirrored decoder; dropout 0.3; loss = mean squared error + β × KL divergence, with β warmed up from 0; early stopping; fixed random seed.
+**Starting architecture** (tune on validation only): encoder 6,670 → 512 → 128 → `latent_dim` latent values; mirrored decoder; dropout 0.3; loss = mean squared error + β × KL divergence, with β warmed up from 0; early stopping; fixed random seed.
+
+**Personalisation tuning (Part A):** Before tuning, diagnose latent collapse (KL per dimension, active dimensions, between-subject output variance, and half-scan comparison audit). Keeping the split file unchanged, sweep `beta_max` in `{1e-6, 1e-5, 5e-5, 1e-4}` and `latent_dim` in `{32, 64, 128, 256}` using validation data only: choose the configuration with the highest validation half-scan identification accuracy, breaking ties by lowest validation reconstruction MSE. Evaluate the chosen model on the test set once, reporting old and new results and stating clearly that the earlier test results were seen before this change.
 
 **Simulation**
 
@@ -57,7 +59,7 @@ The twin is a person’s position in the CVAE’s latent space, conditioned on a
 | Check | Method | Pass condition |
 | --- | --- | --- |
 | Reconstruction | Error and correlation between real and rebuilt | Beats predicting the training average |
-| Against PCA | Same 32 dimensions | Reported either way |
+| Against PCA | Same 32 dimensions (and matched `latent_dim` if > 32) | Reported either way |
 | Is the twin personal? | Build from the first half of a scan; find the same person among second halves | Well above chance, compared with PCA and raw matrices |
 | Simulation at zero | α = 0 | Output equals input |
 | Simulation direction | α from 0 to 1 | Latent distance to `c` falls steadily |
@@ -72,8 +74,8 @@ The app opens straight on the subject list. There is no landing page, hero secti
 | Screen | What it shows | What the user does |
 | --- | --- | --- |
 | Subjects | Table of test subjects: ID, site, age, sex, dataset group | Sort, filter, open one |
-| Network | 116 × 116 matrix with region names; strongest connections of a selected region | Hover a cell for both regions and the value; click a region |
-| Simulate | Original, simulated and difference matrices; table of the 20 largest changes | Set α with a slider or number box; export CSV |
+| Network | 116 × 116 matrix with region names; interactive 3D Brain view (`three`, `@react-three/fiber`, `@react-three/drei`); strongest connections of a selected region | Toggle Matrix / Brain view; hover for region names and value; click or search list to select a region; rotate, zoom, reset, left/right/top camera views |
+| Simulate | Original, simulated and difference matrices; interactive 3D Brain view coloured by mean absolute connection change with labelled legend; table of the 20 largest changes | Toggle Matrix / Brain view; set α with a slider or number box; inspect 10 strongest connections (original, simulated, change) and lines in 3D; export CSV |
 | Model report | Metrics, baselines, training curves, split sizes by site and sex | Read |
 | Limits | What the model cannot tell you, data source and terms | Read |
 
@@ -81,7 +83,8 @@ The app opens straight on the subject list. There is no landing page, hero secti
 
 - The Simulate screen always shows: “Model-generated hypothesis. Not a diagnosis or a treatment prediction.”
 - The diagnosis group is labelled as coming from the dataset. The app never predicts it.
-- Use neutral words: “autistic” and “typical group”, never “abnormal”, “healthy”, “fix” or “cure”.
+- Use neutral words: “autistic” and “typical group”, never “abnormal”, “healthy”, “damaged”, “fix” or “cure”.
+- 3D Brain view uses the 116 marching-cubes meshes generated offline from the same SPM12 AAL atlas used in preprocessing (verified column alignment and left/right orientation), flat colours from the design tokens, no glow, no auto-rotation, and a searchable keyboard-accessible region list so inner regions can be selected.
 - Show loading, empty, error and long-name states.
 
 ## Architecture, API and repository
@@ -102,7 +105,7 @@ The web app never trains anything: it loads saved files and runs the model on a 
 + artifacts/ → FastAPI backend
 + React frontend ↔ FastAPI backend: JSON over HTTP
 
-**Stack:** Python, nilearn, PyTorch, neuroHarmonize (ComBat), FastAPI, React with TypeScript and Vite, Tailwind with the tokens below. No database.
+**Stack:** Python, nilearn, PyTorch, neuroHarmonize (ComBat), scikit-image (marching cubes offline), FastAPI, React with TypeScript and Vite, Tailwind with the tokens below, Three.js (`three`, `@react-three/fiber`, `@react-three/drei`). No database.
 
 | Endpoint | Returns |
 | --- | --- |
@@ -183,6 +186,8 @@ Give the agent one phase at a time and move on only when its check passes.
 | 4 | Simulation and API | Tests pass, including α = 0 and invalid input |
 | 5 | Frontend | Five screens work on real API data; keyboard use and contrast checked |
 | 6 | README, limits page, demo | A teammate can run it from the README alone |
+| 7 | Part A: latent collapse diagnosis, validation half-scans, `{beta_max} × {latent_dim}` sweep | Chosen model evaluated once on test; old and new results reported honestly |
+| 8 | Part B: 116 AAL SPM12 marching-cubes meshes and interactive 3D Brain view | Meshes match matrix columns and L/R orientation; Network and Simulate Brain views work with flat design tokens, keyboard search, and camera views |
 
 **AGENTS.md starter**
 

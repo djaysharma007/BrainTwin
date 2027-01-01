@@ -47,15 +47,25 @@ export function LimitsScreen({ report, reportError, onRetry }: LimitsScreenProps
         </p>
         {report && fpRaw && fpPca && fpCvae ? (
           <p className="text-ink tabular-nums">
-            On this ABIDE I split, the CVAE improves over predicting the training average (MSE{" "}
+            On this ABIDE I split, the selected CVAE-{report.cvae.config.latent_dim} improves over predicting the training average (MSE{" "}
             {report.cvae.reconstruction.test.mse.toFixed(5)} vs{" "}
             {report.baselines.reconstruction.train_average.test.mse.toFixed(5)}) but{" "}
             {report.cvae.checks.beats_pca_32 ? "beats" : "does not beat"} a 32-dimension linear PCA baseline (MSE{" "}
-            {report.baselines.reconstruction.pca_32.test.mse.toFixed(5)}). In the half-scan fingerprinting check, the
-            CVAE latent mean matched {fpCvae.top1_hits} of {fpCvae.n_subjects} test subjects, compared with{" "}
-            {fpPca.top1_hits} for PCA-32 and {fpRaw.top1_hits} for raw matrices (chance:{" "}
-            {(fpCvae.chance_top1_accuracy * 100).toFixed(1)}%). Autistic and typical group change sizes at α = 1.0 are
-            close ({report.cvae.control_comparison.alpha_1_0.autistic.mean_abs_delta_r.toFixed(5)} vs{" "}
+            {report.baselines.reconstruction.pca_32.test.mse.toFixed(5)})
+            {report.part_a?.pca_matched
+              ? ` or a matched PCA-${report.part_a.pca_matched.n_components} baseline (MSE ${report.part_a.pca_matched.reconstruction_test.mse.toFixed(5)})`
+              : ""}
+            . In the half-scan fingerprinting check, the CVAE latent mean matched {fpCvae.top1_hits} of{" "}
+            {fpCvae.n_subjects} test subjects, compared with {fpPca.top1_hits} for PCA-32
+            {report.part_a?.pca_matched
+              ? `, ${report.part_a.pca_matched.fingerprinting_half1_to_half2.top1_hits} for PCA-${report.part_a.pca_matched.n_components}`
+              : ""}
+            {" "}and {fpRaw.top1_hits} for raw matrices (chance: {(fpCvae.chance_top1_accuracy * 100).toFixed(1)}%).
+            {report.part_a?.old_test_results_seen_before_part_a && report.part_a.v1_summary
+              ? ` Earlier v1 test results (${report.part_a.v1_summary.fingerprinting_half1_to_half2.top1_hits}/${report.part_a.v1_summary.fingerprinting_half1_to_half2.n_subjects}) were seen before Part A tuning.`
+              : ""}{" "}
+            Autistic and typical group change sizes at α = 1.0 are close (
+            {report.cvae.control_comparison.alpha_1_0.autistic.mean_abs_delta_r.toFixed(5)} vs{" "}
             {report.cvae.control_comparison.alpha_1_0.typical.mean_abs_delta_r.toFixed(5)} mean |Δr|), so shifts should
             not be read as group-specific effects.
           </p>
