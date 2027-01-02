@@ -1,0 +1,3909 @@
+{
+  "sources": {
+    "cortex": "nilearn fetch_surf_fsaverage(mesh='fsaverage6') pial + sulc (FreeSurfer)",
+    "aal_volume": "nilearn fetch_atlas_aal(version='SPM12') AAL.nii",
+    "brainstem": "FSL Harvard-Oxford subcortical maxprob-thr25-2mm (git.fmrib.ox.ac.uk/fsl/data_atlases)"
+  },
+  "coordinate_system": "Three.js Y-up right-handed: x=MNI152_x (Right+), y=MNI152_z (Superior+), z=-MNI152_y (Anterior-)",
+  "mni305_to_mni152_affine": [
+    [
+      0.9975,
+      -0.0073,
+      0.0176,
+      -0.0429
+    ],
+    [
+      0.0146,
+      1.0009,
+      -0.0024,
+      1.5496
+    ],
+    [
+      -0.013,
+      -0.0093,
+      0.9971,
+      1.184
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "max_cortical_assign_dist_mm": 5.5,
+  "taubin_smoothing": {
+    "iterations": 20,
+    "lambda": 0.5,
+    "mu": -0.53
+  },
+  "binary_file": "brain_assets.bin",
+  "binary_bytes": 4719228,
+  "n_regions": 116,
+  "bounds_min_three": [
+    -68.744,
+    -70.734,
+    -71.282
+  ],
+  "bounds_max_three": [
+    69.863,
+    80.409,
+    103.429
+  ],
+  "center_three": [
+    0.56,
+    4.837,
+    16.074
+  ],
+  "cortex": {
+    "left": {
+      "hemisphere": "Left",
+      "vertex_count": 40962,
+      "triangle_count": 81920,
+      "signed_volume_mm3": 502818.3,
+      "painted_vertices": 39276,
+      "no_data_vertices": 1686,
+      "pos_byte_offset": 0,
+      "pos_float_count": 122886,
+      "idx_byte_offset": 491544,
+      "idx_uint32_count": 245760,
+      "sulc_byte_offset": 1474584,
+      "sulc_float_count": 40962,
+      "label_byte_offset": 1638432,
+      "label_int16_count": 40962
+    },
+    "right": {
+      "hemisphere": "Right",
+      "vertex_count": 40962,
+      "triangle_count": 81920,
+      "signed_volume_mm3": 502305.5,
+      "painted_vertices": 39364,
+      "no_data_vertices": 1598,
+      "pos_byte_offset": 1720356,
+      "pos_float_count": 122886,
+      "idx_byte_offset": 2211900,
+      "idx_uint32_count": 245760,
+      "sulc_byte_offset": 3194940,
+      "sulc_float_count": 40962,
+      "label_byte_offset": 3358788,
+      "label_int16_count": 40962
+    }
+  },
+  "volume_meshes": [
+    {
+      "key": "aal_4101",
+      "has_data": true,
+      "column_index": 36,
+      "aal_index": "4101",
+      "name": "Hippocampus_L",
+      "plain_name": "Left hippocampus",
+      "hemisphere": "Left",
+      "group": "deep",
+      "vertex_count": 1144,
+      "triangle_count": 2292,
+      "centroid_mni": [
+        -25.255,
+        -21.964,
+        -11.384
+      ],
+      "centroid_three": [
+        -25.255,
+        -11.384,
+        21.964
+      ],
+      "volume_before_mm3": 7277.0,
+      "volume_after_mm3": 7351.4,
+      "pos_byte_offset": 3440712,
+      "pos_float_count": 3432,
+      "idx_byte_offset": 3454440,
+      "idx_uint32_count": 6876
+    },
+    {
+      "key": "aal_4102",
+      "has_data": true,
+      "column_index": 37,
+      "aal_index": "4102",
+      "name": "Hippocampus_R",
+      "plain_name": "Right hippocampus",
+      "hemisphere": "Right",
+      "group": "deep",
+      "vertex_count": 1172,
+      "triangle_count": 2356,
+      "centroid_mni": [
+        28.945,
+        -20.992,
+        -11.577
+      ],
+      "centroid_three": [
+        28.945,
+        -11.577,
+        20.992
+      ],
+      "volume_before_mm3": 7371.0,
+      "volume_after_mm3": 7425.1,
+      "pos_byte_offset": 3481944,
+      "pos_float_count": 3516,
+      "idx_byte_offset": 3496008,
+      "idx_uint32_count": 7068
+    },
+    {
+      "key": "aal_4201",
+      "has_data": true,
+      "column_index": 40,
+      "aal_index": "4201",
+      "name": "Amygdala_L",
+      "plain_name": "Left amygdala",
+      "hemisphere": "Left",
+      "group": "deep",
+      "vertex_count": 316,
+      "triangle_count": 628,
+      "centroid_mni": [
+        -23.509,
+        -1.945,
+        -18.455
+      ],
+      "centroid_three": [
+        -23.509,
+        -18.455,
+        1.945
+      ],
+      "volume_before_mm3": 1683.7,
+      "volume_after_mm3": 1714.3,
+      "pos_byte_offset": 3524280,
+      "pos_float_count": 948,
+      "idx_byte_offset": 3528072,
+      "idx_uint32_count": 1884
+    },
+    {
+      "key": "aal_4202",
+      "has_data": true,
+      "column_index": 41,
+      "aal_index": "4202",
+      "name": "Amygdala_R",
+      "plain_name": "Right amygdala",
+      "hemisphere": "Right",
+      "group": "deep",
+      "vertex_count": 358,
+      "triangle_count": 712,
+      "centroid_mni": [
+        27.056,
+        -0.573,
+        -18.806
+      ],
+      "centroid_three": [
+        27.056,
+        -18.806,
+        0.573
+      ],
+      "volume_before_mm3": 1902.0,
+      "volume_after_mm3": 1942.8,
+      "pos_byte_offset": 3535608,
+      "pos_float_count": 1074,
+      "idx_byte_offset": 3539904,
+      "idx_uint32_count": 2136
+    },
+    {
+      "key": "aal_7001",
+      "has_data": true,
+      "column_index": 70,
+      "aal_index": "7001",
+      "name": "Caudate_L",
+      "plain_name": "Left caudate nucleus",
+      "hemisphere": "Left",
+      "group": "deep",
+      "vertex_count": 1054,
+      "triangle_count": 2104,
+      "centroid_mni": [
+        -11.767,
+        9.723,
+        8.071
+      ],
+      "centroid_three": [
+        -11.767,
+        8.071,
+        -9.723
+      ],
+      "volume_before_mm3": 7521.3,
+      "volume_after_mm3": 7605.3,
+      "pos_byte_offset": 3548448,
+      "pos_float_count": 3162,
+      "idx_byte_offset": 3561096,
+      "idx_uint32_count": 6312
+    },
+    {
+      "key": "aal_7002",
+      "has_data": true,
+      "column_index": 71,
+      "aal_index": "7002",
+      "name": "Caudate_R",
+      "plain_name": "Right caudate nucleus",
+      "hemisphere": "Right",
+      "group": "deep",
+      "vertex_count": 1058,
+      "triangle_count": 2112,
+      "centroid_mni": [
+        14.495,
+        10.777,
+        8.149
+      ],
+      "centroid_three": [
+        14.495,
+        8.149,
+        -10.777
+      ],
+      "volume_before_mm3": 7778.0,
+      "volume_after_mm3": 7866.8,
+      "pos_byte_offset": 3586344,
+      "pos_float_count": 3174,
+      "idx_byte_offset": 3599040,
+      "idx_uint32_count": 6336
+    },
+    {
+      "key": "aal_7011",
+      "has_data": true,
+      "column_index": 72,
+      "aal_index": "7011",
+      "name": "Putamen_L",
+      "plain_name": "Left putamen",
+      "hemisphere": "Left",
+      "group": "deep",
+      "vertex_count": 1017,
+      "triangle_count": 2034,
+      "centroid_mni": [
+        -24.208,
+        2.601,
+        1.07
+      ],
+      "centroid_three": [
+        -24.208,
+        1.07,
+        -2.601
+      ],
+      "volume_before_mm3": 7930.3,
+      "volume_after_mm3": 7998.5,
+      "pos_byte_offset": 3624384,
+      "pos_float_count": 3051,
+      "idx_byte_offset": 3636588,
+      "idx_uint32_count": 6102
+    },
+    {
+      "key": "aal_7012",
+      "has_data": true,
+      "column_index": 73,
+      "aal_index": "7012",
+      "name": "Putamen_R",
+      "plain_name": "Right putamen",
+      "hemisphere": "Right",
+      "group": "deep",
+      "vertex_count": 1008,
+      "triangle_count": 2012,
+      "centroid_mni": [
+        27.485,
+        3.679,
+        1.194
+      ],
+      "centroid_three": [
+        27.485,
+        1.194,
+        -3.679
+      ],
+      "volume_before_mm3": 8379.0,
+      "volume_after_mm3": 8470.1,
+      "pos_byte_offset": 3660996,
+      "pos_float_count": 3024,
+      "idx_byte_offset": 3673092,
+      "idx_uint32_count": 6036
+    },
+    {
+      "key": "aal_7021",
+      "has_data": true,
+      "column_index": 74,
+      "aal_index": "7021",
+      "name": "Pallidum_L",
+      "plain_name": "Left globus pallidus",
+      "hemisphere": "Left",
+      "group": "deep",
+      "vertex_count": 387,
+      "triangle_count": 774,
+      "centroid_mni": [
+        -18.061,
+        -1.358,
+        -1.044
+      ],
+      "centroid_three": [
+        -18.061,
+        -1.044,
+        1.358
+      ],
+      "volume_before_mm3": 2269.3,
+      "volume_after_mm3": 2318.0,
+      "pos_byte_offset": 3697236,
+      "pos_float_count": 1161,
+      "idx_byte_offset": 3701880,
+      "idx_uint32_count": 2322
+    },
+    {
+      "key": "aal_7022",
+      "has_data": true,
+      "column_index": 75,
+      "aal_index": "7022",
+      "name": "Pallidum_R",
+      "plain_name": "Right globus pallidus",
+      "hemisphere": "Right",
+      "group": "deep",
+      "vertex_count": 368,
+      "triangle_count": 732,
+      "centroid_mni": [
+        20.921,
+        -1.057,
+        -1.086
+      ],
+      "centroid_three": [
+        20.921,
+        -1.086,
+        1.057
+      ],
+      "volume_before_mm3": 2159.0,
+      "volume_after_mm3": 2206.7,
+      "pos_byte_offset": 3711168,
+      "pos_float_count": 1104,
+      "idx_byte_offset": 3715584,
+      "idx_uint32_count": 2196
+    },
+    {
+      "key": "aal_7101",
+      "has_data": true,
+      "column_index": 76,
+      "aal_index": "7101",
+      "name": "Thalamus_L",
+      "plain_name": "Left thalamus",
+      "hemisphere": "Left",
+      "group": "deep",
+      "vertex_count": 788,
+      "triangle_count": 1572,
+      "centroid_mni": [
+        -11.198,
+        -18.844,
+        6.607
+      ],
+      "centroid_three": [
+        -11.198,
+        6.607,
+        18.844
+      ],
+      "volume_before_mm3": 8691.0,
+      "volume_after_mm3": 8806.3,
+      "pos_byte_offset": 3724368,
+      "pos_float_count": 2364,
+      "idx_byte_offset": 3733824,
+      "idx_uint32_count": 4716
+    },
+    {
+      "key": "aal_7102",
+      "has_data": true,
+      "column_index": 77,
+      "aal_index": "7102",
+      "name": "Thalamus_R",
+      "plain_name": "Right thalamus",
+      "hemisphere": "Right",
+      "group": "deep",
+      "vertex_count": 772,
+      "triangle_count": 1540,
+      "centroid_mni": [
+        12.704,
+        -18.768,
+        6.728
+      ],
+      "centroid_three": [
+        12.704,
+        6.728,
+        18.768
+      ],
+      "volume_before_mm3": 8346.7,
+      "volume_after_mm3": 8464.8,
+      "pos_byte_offset": 3752688,
+      "pos_float_count": 2316,
+      "idx_byte_offset": 3761952,
+      "idx_uint32_count": 4620
+    },
+    {
+      "key": "aal_9001",
+      "has_data": true,
+      "column_index": 90,
+      "aal_index": "9001",
+      "name": "Cerebelum_Crus1_L",
+      "plain_name": "Left cerebellum crus 1",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 2058,
+      "triangle_count": 4120,
+      "centroid_mni": [
+        -35.385,
+        -67.943,
+        -30.263
+      ],
+      "centroid_three": [
+        -35.385,
+        -30.263,
+        67.943
+      ],
+      "volume_before_mm3": 20610.0,
+      "volume_after_mm3": 20750.3,
+      "pos_byte_offset": 3780432,
+      "pos_float_count": 6174,
+      "idx_byte_offset": 3805128,
+      "idx_uint32_count": 12360
+    },
+    {
+      "key": "aal_9002",
+      "has_data": true,
+      "column_index": 91,
+      "aal_index": "9002",
+      "name": "Cerebelum_Crus1_R",
+      "plain_name": "Right cerebellum crus 1",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 2084,
+      "triangle_count": 4188,
+      "centroid_mni": [
+        38.215,
+        -68.372,
+        -30.85
+      ],
+      "centroid_three": [
+        38.215,
+        -30.85,
+        68.372
+      ],
+      "volume_before_mm3": 20979.0,
+      "volume_after_mm3": 21076.5,
+      "pos_byte_offset": 3854568,
+      "pos_float_count": 6252,
+      "idx_byte_offset": 3879576,
+      "idx_uint32_count": 12564
+    },
+    {
+      "key": "aal_9011",
+      "has_data": true,
+      "column_index": 92,
+      "aal_index": "9011",
+      "name": "Cerebelum_Crus2_L",
+      "plain_name": "Left cerebellum crus 2",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 1692,
+      "triangle_count": 3380,
+      "centroid_mni": [
+        -27.769,
+        -74.58,
+        -39.444
+      ],
+      "centroid_three": [
+        -27.769,
+        -39.444,
+        74.58
+      ],
+      "volume_before_mm3": 14942.7,
+      "volume_after_mm3": 15096.0,
+      "pos_byte_offset": 3929832,
+      "pos_float_count": 5076,
+      "idx_byte_offset": 3950136,
+      "idx_uint32_count": 10140
+    },
+    {
+      "key": "aal_9012",
+      "has_data": true,
+      "column_index": 93,
+      "aal_index": "9012",
+      "name": "Cerebelum_Crus2_R",
+      "plain_name": "Right cerebellum crus 2",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 1862,
+      "triangle_count": 3720,
+      "centroid_mni": [
+        32.674,
+        -70.397,
+        -41.202
+      ],
+      "centroid_three": [
+        32.674,
+        -41.202,
+        70.397
+      ],
+      "volume_before_mm3": 16696.7,
+      "volume_after_mm3": 16825.5,
+      "pos_byte_offset": 3990696,
+      "pos_float_count": 5586,
+      "idx_byte_offset": 4013040,
+      "idx_uint32_count": 11160
+    },
+    {
+      "key": "aal_9021",
+      "has_data": true,
+      "column_index": 94,
+      "aal_index": "9021",
+      "name": "Cerebelum_3_L",
+      "plain_name": "Left cerebellum lobule 3",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 283,
+      "triangle_count": 566,
+      "centroid_mni": [
+        -8.118,
+        -38.368,
+        -19.779
+      ],
+      "centroid_three": [
+        -8.118,
+        -19.779,
+        38.368
+      ],
+      "volume_before_mm3": 1015.3,
+      "volume_after_mm3": 1018.8,
+      "pos_byte_offset": 4057680,
+      "pos_float_count": 849,
+      "idx_byte_offset": 4061076,
+      "idx_uint32_count": 1698
+    },
+    {
+      "key": "aal_9022",
+      "has_data": true,
+      "column_index": 95,
+      "aal_index": "9022",
+      "name": "Cerebelum_3_R",
+      "plain_name": "Right cerebellum lobule 3",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 375,
+      "triangle_count": 750,
+      "centroid_mni": [
+        13.063,
+        -35.71,
+        -20.599
+      ],
+      "centroid_three": [
+        13.063,
+        -20.599,
+        35.71
+      ],
+      "volume_before_mm3": 1568.3,
+      "volume_after_mm3": 1575.5,
+      "pos_byte_offset": 4067868,
+      "pos_float_count": 1125,
+      "idx_byte_offset": 4072368,
+      "idx_uint32_count": 2250
+    },
+    {
+      "key": "aal_9031",
+      "has_data": true,
+      "column_index": 96,
+      "aal_index": "9031",
+      "name": "Cerebelum_4_5_L",
+      "plain_name": "Left cerebellum lobules 4\u20135",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 1197,
+      "triangle_count": 2394,
+      "centroid_mni": [
+        -14.343,
+        -44.663,
+        -18.261
+      ],
+      "centroid_three": [
+        -14.343,
+        -18.261,
+        44.663
+      ],
+      "volume_before_mm3": 8840.7,
+      "volume_after_mm3": 8920.4,
+      "pos_byte_offset": 4081368,
+      "pos_float_count": 3591,
+      "idx_byte_offset": 4095732,
+      "idx_uint32_count": 7182
+    },
+    {
+      "key": "aal_9032",
+      "has_data": true,
+      "column_index": 97,
+      "aal_index": "9032",
+      "name": "Cerebelum_4_5_R",
+      "plain_name": "Right cerebellum lobules 4\u20135",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 989,
+      "triangle_count": 1978,
+      "centroid_mni": [
+        17.889,
+        -44.165,
+        -19.354
+      ],
+      "centroid_three": [
+        17.889,
+        -19.354,
+        44.165
+      ],
+      "volume_before_mm3": 6739.0,
+      "volume_after_mm3": 6803.6,
+      "pos_byte_offset": 4124460,
+      "pos_float_count": 2967,
+      "idx_byte_offset": 4136328,
+      "idx_uint32_count": 5934
+    },
+    {
+      "key": "aal_9041",
+      "has_data": true,
+      "column_index": 98,
+      "aal_index": "9041",
+      "name": "Cerebelum_6_L",
+      "plain_name": "Left cerebellum lobule 6",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 1517,
+      "triangle_count": 3034,
+      "centroid_mni": [
+        -22.525,
+        -60.259,
+        -23.481
+      ],
+      "centroid_three": [
+        -22.525,
+        -23.481,
+        60.259
+      ],
+      "volume_before_mm3": 13372.0,
+      "volume_after_mm3": 13482.6,
+      "pos_byte_offset": 4160064,
+      "pos_float_count": 4551,
+      "idx_byte_offset": 4178268,
+      "idx_uint32_count": 9102
+    },
+    {
+      "key": "aal_9042",
+      "has_data": true,
+      "column_index": 99,
+      "aal_index": "9042",
+      "name": "Cerebelum_6_R",
+      "plain_name": "Right cerebellum lobule 6",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 1595,
+      "triangle_count": 3198,
+      "centroid_mni": [
+        25.43,
+        -59.538,
+        -24.94
+      ],
+      "centroid_three": [
+        25.43,
+        -24.94,
+        59.538
+      ],
+      "volume_before_mm3": 14174.3,
+      "volume_after_mm3": 14265.7,
+      "pos_byte_offset": 4214676,
+      "pos_float_count": 4785,
+      "idx_byte_offset": 4233816,
+      "idx_uint32_count": 9594
+    },
+    {
+      "key": "aal_9051",
+      "has_data": true,
+      "column_index": 100,
+      "aal_index": "9051",
+      "name": "Cerebelum_7b_L",
+      "plain_name": "Left cerebellum lobule 7b",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 1197,
+      "triangle_count": 2466,
+      "centroid_mni": [
+        -31.59,
+        -61.05,
+        -46.752
+      ],
+      "centroid_three": [
+        -31.59,
+        -46.752,
+        61.05
+      ],
+      "volume_before_mm3": 4453.3,
+      "volume_after_mm3": 4411.0,
+      "pos_byte_offset": 4272192,
+      "pos_float_count": 3591,
+      "idx_byte_offset": 4286556,
+      "idx_uint32_count": 7398
+    },
+    {
+      "key": "aal_9052",
+      "has_data": true,
+      "column_index": 101,
+      "aal_index": "9052",
+      "name": "Cerebelum_7b_R",
+      "plain_name": "Right cerebellum lobule 7b",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 1049,
+      "triangle_count": 2130,
+      "centroid_mni": [
+        33.929,
+        -64.408,
+        -49.76
+      ],
+      "centroid_three": [
+        33.929,
+        -49.76,
+        64.408
+      ],
+      "volume_before_mm3": 4079.7,
+      "volume_after_mm3": 4063.0,
+      "pos_byte_offset": 4316148,
+      "pos_float_count": 3147,
+      "idx_byte_offset": 4328736,
+      "idx_uint32_count": 6390
+    },
+    {
+      "key": "aal_9061",
+      "has_data": true,
+      "column_index": 102,
+      "aal_index": "9061",
+      "name": "Cerebelum_8_L",
+      "plain_name": "Left cerebellum lobule 8",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 1477,
+      "triangle_count": 2954,
+      "centroid_mni": [
+        -25.029,
+        -55.771,
+        -49.055
+      ],
+      "centroid_three": [
+        -25.029,
+        -49.055,
+        55.771
+      ],
+      "volume_before_mm3": 14914.3,
+      "volume_after_mm3": 15047.5,
+      "pos_byte_offset": 4354296,
+      "pos_float_count": 4431,
+      "idx_byte_offset": 4372020,
+      "idx_uint32_count": 8862
+    },
+    {
+      "key": "aal_9062",
+      "has_data": true,
+      "column_index": 103,
+      "aal_index": "9062",
+      "name": "Cerebelum_8_R",
+      "plain_name": "Right cerebellum lobule 8",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 1581,
+      "triangle_count": 3162,
+      "centroid_mni": [
+        25.773,
+        -57.631,
+        -50.798
+      ],
+      "centroid_three": [
+        25.773,
+        -50.798,
+        57.631
+      ],
+      "volume_before_mm3": 18289.0,
+      "volume_after_mm3": 18417.4,
+      "pos_byte_offset": 4407468,
+      "pos_float_count": 4743,
+      "idx_byte_offset": 4426440,
+      "idx_uint32_count": 9486
+    },
+    {
+      "key": "aal_9071",
+      "has_data": true,
+      "column_index": 104,
+      "aal_index": "9071",
+      "name": "Cerebelum_9_L",
+      "plain_name": "Left cerebellum lobule 9",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 714,
+      "triangle_count": 1424,
+      "centroid_mni": [
+        -10.253,
+        -50.189,
+        -47.236
+      ],
+      "centroid_three": [
+        -10.253,
+        -47.236,
+        50.189
+      ],
+      "volume_before_mm3": 6836.7,
+      "volume_after_mm3": 6946.6,
+      "pos_byte_offset": 4464384,
+      "pos_float_count": 2142,
+      "idx_byte_offset": 4472952,
+      "idx_uint32_count": 4272
+    },
+    {
+      "key": "aal_9072",
+      "has_data": true,
+      "column_index": 105,
+      "aal_index": "9072",
+      "name": "Cerebelum_9_R",
+      "plain_name": "Right cerebellum lobule 9",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 700,
+      "triangle_count": 1396,
+      "centroid_mni": [
+        10.19,
+        -50.752,
+        -47.624
+      ],
+      "centroid_three": [
+        10.19,
+        -47.624,
+        50.752
+      ],
+      "volume_before_mm3": 6364.0,
+      "volume_after_mm3": 6469.5,
+      "pos_byte_offset": 4490040,
+      "pos_float_count": 2100,
+      "idx_byte_offset": 4498440,
+      "idx_uint32_count": 4188
+    },
+    {
+      "key": "aal_9081",
+      "has_data": true,
+      "column_index": 106,
+      "aal_index": "9081",
+      "name": "Cerebelum_10_L",
+      "plain_name": "Left cerebellum lobule 10",
+      "hemisphere": "Left",
+      "group": "cerebellum",
+      "vertex_count": 238,
+      "triangle_count": 472,
+      "centroid_mni": [
+        -21.792,
+        -35.0,
+        -43.069
+      ],
+      "centroid_three": [
+        -21.792,
+        -43.069,
+        35.0
+      ],
+      "volume_before_mm3": 1090.0,
+      "volume_after_mm3": 1120.8,
+      "pos_byte_offset": 4515192,
+      "pos_float_count": 714,
+      "idx_byte_offset": 4518048,
+      "idx_uint32_count": 1416
+    },
+    {
+      "key": "aal_9082",
+      "has_data": true,
+      "column_index": 107,
+      "aal_index": "9082",
+      "name": "Cerebelum_10_R",
+      "plain_name": "Right cerebellum lobule 10",
+      "hemisphere": "Right",
+      "group": "cerebellum",
+      "vertex_count": 272,
+      "triangle_count": 540,
+      "centroid_mni": [
+        26.805,
+        -35.019,
+        -42.642
+      ],
+      "centroid_three": [
+        26.805,
+        -42.642,
+        35.019
+      ],
+      "volume_before_mm3": 1198.0,
+      "volume_after_mm3": 1216.5,
+      "pos_byte_offset": 4523712,
+      "pos_float_count": 816,
+      "idx_byte_offset": 4526976,
+      "idx_uint32_count": 1620
+    },
+    {
+      "key": "aal_9100",
+      "has_data": true,
+      "column_index": 108,
+      "aal_index": "9100",
+      "name": "Vermis_1_2",
+      "plain_name": "Cerebellar vermis 1\u20132",
+      "hemisphere": "Midline",
+      "group": "cerebellum",
+      "vertex_count": 137,
+      "triangle_count": 274,
+      "centroid_mni": [
+        1.509,
+        -40.113,
+        -21.358
+      ],
+      "centroid_three": [
+        1.509,
+        -21.358,
+        40.113
+      ],
+      "volume_before_mm3": 371.3,
+      "volume_after_mm3": 354.7,
+      "pos_byte_offset": 4533456,
+      "pos_float_count": 411,
+      "idx_byte_offset": 4535100,
+      "idx_uint32_count": 822
+    },
+    {
+      "key": "aal_9110",
+      "has_data": true,
+      "column_index": 109,
+      "aal_index": "9110",
+      "name": "Vermis_3",
+      "plain_name": "Cerebellar vermis 3",
+      "hemisphere": "Midline",
+      "group": "cerebellum",
+      "vertex_count": 292,
+      "triangle_count": 580,
+      "centroid_mni": [
+        2.053,
+        -41.289,
+        -12.719
+      ],
+      "centroid_three": [
+        2.053,
+        -12.719,
+        41.289
+      ],
+      "volume_before_mm3": 1760.7,
+      "volume_after_mm3": 1822.2,
+      "pos_byte_offset": 4538388,
+      "pos_float_count": 876,
+      "idx_byte_offset": 4541892,
+      "idx_uint32_count": 1740
+    },
+    {
+      "key": "aal_9120",
+      "has_data": true,
+      "column_index": 110,
+      "aal_index": "9120",
+      "name": "Vermis_4_5",
+      "plain_name": "Cerebellar vermis 4\u20135",
+      "hemisphere": "Midline",
+      "group": "cerebellum",
+      "vertex_count": 664,
+      "triangle_count": 1324,
+      "centroid_mni": [
+        1.835,
+        -53.594,
+        -7.402
+      ],
+      "centroid_three": [
+        1.835,
+        -7.402,
+        53.594
+      ],
+      "volume_before_mm3": 5207.7,
+      "volume_after_mm3": 5283.1,
+      "pos_byte_offset": 4548852,
+      "pos_float_count": 1992,
+      "idx_byte_offset": 4556820,
+      "idx_uint32_count": 3972
+    },
+    {
+      "key": "aal_9130",
+      "has_data": true,
+      "column_index": 111,
+      "aal_index": "9130",
+      "name": "Vermis_6",
+      "plain_name": "Cerebellar vermis 6",
+      "hemisphere": "Midline",
+      "group": "cerebellum",
+      "vertex_count": 426,
+      "triangle_count": 848,
+      "centroid_mni": [
+        1.768,
+        -68.35,
+        -16.394
+      ],
+      "centroid_three": [
+        1.768,
+        -16.394,
+        68.35
+      ],
+      "volume_before_mm3": 2872.0,
+      "volume_after_mm3": 2932.8,
+      "pos_byte_offset": 4572708,
+      "pos_float_count": 1278,
+      "idx_byte_offset": 4577820,
+      "idx_uint32_count": 2544
+    },
+    {
+      "key": "aal_9140",
+      "has_data": true,
+      "column_index": 112,
+      "aal_index": "9140",
+      "name": "Vermis_7",
+      "plain_name": "Cerebellar vermis 7",
+      "hemisphere": "Midline",
+      "group": "cerebellum",
+      "vertex_count": 306,
+      "triangle_count": 608,
+      "centroid_mni": [
+        1.866,
+        -73.196,
+        -26.351
+      ],
+      "centroid_three": [
+        1.866,
+        -26.351,
+        73.196
+      ],
+      "volume_before_mm3": 1478.0,
+      "volume_after_mm3": 1512.7,
+      "pos_byte_offset": 4587996,
+      "pos_float_count": 918,
+      "idx_byte_offset": 4591668,
+      "idx_uint32_count": 1824
+    },
+    {
+      "key": "aal_9150",
+      "has_data": true,
+      "column_index": 113,
+      "aal_index": "9150",
+      "name": "Vermis_8",
+      "plain_name": "Cerebellar vermis 8",
+      "hemisphere": "Midline",
+      "group": "cerebellum",
+      "vertex_count": 320,
+      "triangle_count": 636,
+      "centroid_mni": [
+        1.811,
+        -65.654,
+        -35.35
+      ],
+      "centroid_three": [
+        1.811,
+        -35.35,
+        65.654
+      ],
+      "volume_before_mm3": 1865.7,
+      "volume_after_mm3": 1912.5,
+      "pos_byte_offset": 4598964,
+      "pos_float_count": 960,
+      "idx_byte_offset": 4602804,
+      "idx_uint32_count": 1908
+    },
+    {
+      "key": "aal_9160",
+      "has_data": true,
+      "column_index": 114,
+      "aal_index": "9160",
+      "name": "Vermis_9",
+      "plain_name": "Cerebellar vermis 9",
+      "hemisphere": "Midline",
+      "group": "cerebellum",
+      "vertex_count": 272,
+      "triangle_count": 540,
+      "centroid_mni": [
+        1.609,
+        -56.172,
+        -36.299
+      ],
+      "centroid_three": [
+        1.609,
+        -36.299,
+        56.172
+      ],
+      "volume_before_mm3": 1325.3,
+      "volume_after_mm3": 1342.7,
+      "pos_byte_offset": 4610436,
+      "pos_float_count": 816,
+      "idx_byte_offset": 4613700,
+      "idx_uint32_count": 1620
+    },
+    {
+      "key": "aal_9170",
+      "has_data": true,
+      "column_index": 115,
+      "aal_index": "9170",
+      "name": "Vermis_10",
+      "plain_name": "Cerebellar vermis 10",
+      "hemisphere": "Midline",
+      "group": "cerebellum",
+      "vertex_count": 212,
+      "triangle_count": 420,
+      "centroid_mni": [
+        1.143,
+        -47.125,
+        -32.875
+      ],
+      "centroid_three": [
+        1.143,
+        -32.875,
+        47.125
+      ],
+      "volume_before_mm3": 835.3,
+      "volume_after_mm3": 846.6,
+      "pos_byte_offset": 4620180,
+      "pos_float_count": 636,
+      "idx_byte_offset": 4622724,
+      "idx_uint32_count": 1260
+    }
+  ],
+  "brainstem": {
+    "key": "harvard_oxford_brainstem",
+    "has_data": false,
+    "column_index": null,
+    "aal_index": null,
+    "name": "Brain-Stem",
+    "plain_name": "Brainstem",
+    "hemisphere": "Midline",
+    "group": "brainstem",
+    "harvard_oxford_value": 8,
+    "vertex_count": 2542,
+    "triangle_count": 5080,
+    "centroid_mni": [
+      0.578,
+      -30.995,
+      -34.256
+    ],
+    "centroid_three": [
+      0.578,
+      -34.256,
+      30.995
+    ],
+    "volume_before_mm3": 38908.7,
+    "volume_after_mm3": 39144.6,
+    "pos_byte_offset": 4627764,
+    "pos_float_count": 7626,
+    "idx_byte_offset": 4658268,
+    "idx_uint32_count": 15240
+  },
+  "regions": [
+    {
+      "column_index": 0,
+      "aal_index": "2001",
+      "name": "Precentral_L",
+      "plain_name": "Left precentral gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1718,
+      "centroid_mni": [
+        -37.18,
+        -9.897,
+        51.547
+      ],
+      "centroid_three": [
+        -37.18,
+        51.547,
+        9.897
+      ]
+    },
+    {
+      "column_index": 1,
+      "aal_index": "2002",
+      "name": "Precentral_R",
+      "plain_name": "Right precentral gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1974,
+      "centroid_mni": [
+        37.823,
+        -12.663,
+        52.219
+      ],
+      "centroid_three": [
+        37.823,
+        52.219,
+        12.663
+      ]
+    },
+    {
+      "column_index": 2,
+      "aal_index": "2101",
+      "name": "Frontal_Sup_L",
+      "plain_name": "Left superior frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1164,
+      "centroid_mni": [
+        -19.488,
+        31.742,
+        42.138
+      ],
+      "centroid_three": [
+        -19.488,
+        42.138,
+        -31.742
+      ]
+    },
+    {
+      "column_index": 3,
+      "aal_index": "2102",
+      "name": "Frontal_Sup_R",
+      "plain_name": "Right superior frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1442,
+      "centroid_mni": [
+        22.561,
+        24.8,
+        45.678
+      ],
+      "centroid_three": [
+        22.561,
+        45.678,
+        -24.8
+      ]
+    },
+    {
+      "column_index": 4,
+      "aal_index": "2111",
+      "name": "Frontal_Sup_Orb_L",
+      "plain_name": "Left orbital superior frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 373,
+      "centroid_mni": [
+        -15.88,
+        46.972,
+        -16.741
+      ],
+      "centroid_three": [
+        -15.88,
+        -16.741,
+        -46.972
+      ]
+    },
+    {
+      "column_index": 5,
+      "aal_index": "2112",
+      "name": "Frontal_Sup_Orb_R",
+      "plain_name": "Right orbital superior frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 418,
+      "centroid_mni": [
+        17.914,
+        45.702,
+        -16.91
+      ],
+      "centroid_three": [
+        17.914,
+        -16.91,
+        -45.702
+      ]
+    },
+    {
+      "column_index": 6,
+      "aal_index": "2201",
+      "name": "Frontal_Mid_L",
+      "plain_name": "Left middle frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1865,
+      "centroid_mni": [
+        -32.626,
+        29.543,
+        35.158
+      ],
+      "centroid_three": [
+        -32.626,
+        35.158,
+        -29.543
+      ]
+    },
+    {
+      "column_index": 7,
+      "aal_index": "2202",
+      "name": "Frontal_Mid_R",
+      "plain_name": "Right middle frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 2098,
+      "centroid_mni": [
+        35.888,
+        30.016,
+        33.847
+      ],
+      "centroid_three": [
+        35.888,
+        33.847,
+        -30.016
+      ]
+    },
+    {
+      "column_index": 8,
+      "aal_index": "2211",
+      "name": "Frontal_Mid_Orb_L",
+      "plain_name": "Left orbital middle frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 316,
+      "centroid_mni": [
+        -29.643,
+        47.956,
+        -12.176
+      ],
+      "centroid_three": [
+        -29.643,
+        -12.176,
+        -47.956
+      ]
+    },
+    {
+      "column_index": 9,
+      "aal_index": "2212",
+      "name": "Frontal_Mid_Orb_R",
+      "plain_name": "Right orbital middle frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 351,
+      "centroid_mni": [
+        31.169,
+        51.369,
+        -12.209
+      ],
+      "centroid_three": [
+        31.169,
+        -12.209,
+        -51.369
+      ]
+    },
+    {
+      "column_index": 10,
+      "aal_index": "2301",
+      "name": "Frontal_Inf_Oper_L",
+      "plain_name": "Left opercular inferior frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 465,
+      "centroid_mni": [
+        -48.043,
+        9.49,
+        18.367
+      ],
+      "centroid_three": [
+        -48.043,
+        18.367,
+        -9.49
+      ]
+    },
+    {
+      "column_index": 11,
+      "aal_index": "2302",
+      "name": "Frontal_Inf_Oper_R",
+      "plain_name": "Right opercular inferior frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 576,
+      "centroid_mni": [
+        47.237,
+        11.689,
+        19.585
+      ],
+      "centroid_three": [
+        47.237,
+        19.585,
+        -11.689
+      ]
+    },
+    {
+      "column_index": 12,
+      "aal_index": "2311",
+      "name": "Frontal_Inf_Tri_L",
+      "plain_name": "Left triangular inferior frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1127,
+      "centroid_mni": [
+        -43.94,
+        27.31,
+        13.345
+      ],
+      "centroid_three": [
+        -43.94,
+        13.345,
+        -27.31
+      ]
+    },
+    {
+      "column_index": 13,
+      "aal_index": "2312",
+      "name": "Frontal_Inf_Tri_R",
+      "plain_name": "Right triangular inferior frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 876,
+      "centroid_mni": [
+        46.52,
+        27.134,
+        13.438
+      ],
+      "centroid_three": [
+        46.52,
+        13.438,
+        -27.134
+      ]
+    },
+    {
+      "column_index": 14,
+      "aal_index": "2321",
+      "name": "Frontal_Inf_Orb_L",
+      "plain_name": "Left orbital inferior frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 720,
+      "centroid_mni": [
+        -36.205,
+        29.194,
+        -14.261
+      ],
+      "centroid_three": [
+        -36.205,
+        -14.261,
+        -29.194
+      ]
+    },
+    {
+      "column_index": 15,
+      "aal_index": "2322",
+      "name": "Frontal_Inf_Orb_R",
+      "plain_name": "Right orbital inferior frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 598,
+      "centroid_mni": [
+        36.621,
+        30.177,
+        -13.801
+      ],
+      "centroid_three": [
+        36.621,
+        -13.801,
+        -30.177
+      ]
+    },
+    {
+      "column_index": 16,
+      "aal_index": "2331",
+      "name": "Rolandic_Oper_L",
+      "plain_name": "Left rolandic operculum",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 799,
+      "centroid_mni": [
+        -45.549,
+        -13.611,
+        13.818
+      ],
+      "centroid_three": [
+        -45.549,
+        13.818,
+        13.611
+      ]
+    },
+    {
+      "column_index": 17,
+      "aal_index": "2332",
+      "name": "Rolandic_Oper_R",
+      "plain_name": "Right rolandic operculum",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 934,
+      "centroid_mni": [
+        48.967,
+        -11.674,
+        14.015
+      ],
+      "centroid_three": [
+        48.967,
+        14.015,
+        11.674
+      ]
+    },
+    {
+      "column_index": 18,
+      "aal_index": "2401",
+      "name": "Supp_Motor_Area_L",
+      "plain_name": "Left supplementary motor area",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 868,
+      "centroid_mni": [
+        -5.586,
+        2.102,
+        59.031
+      ],
+      "centroid_three": [
+        -5.586,
+        59.031,
+        -2.102
+      ]
+    },
+    {
+      "column_index": 19,
+      "aal_index": "2402",
+      "name": "Supp_Motor_Area_R",
+      "plain_name": "Right supplementary motor area",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1041,
+      "centroid_mni": [
+        8.022,
+        -1.086,
+        59.987
+      ],
+      "centroid_three": [
+        8.022,
+        59.987,
+        1.086
+      ]
+    },
+    {
+      "column_index": 20,
+      "aal_index": "2501",
+      "name": "Olfactory_L",
+      "plain_name": "Left olfactory cortex",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 443,
+      "centroid_mni": [
+        -9.644,
+        10.236,
+        -10.796
+      ],
+      "centroid_three": [
+        -9.644,
+        -10.796,
+        -10.236
+      ]
+    },
+    {
+      "column_index": 21,
+      "aal_index": "2502",
+      "name": "Olfactory_R",
+      "plain_name": "Right olfactory cortex",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 414,
+      "centroid_mni": [
+        10.867,
+        10.81,
+        -12.198
+      ],
+      "centroid_three": [
+        10.867,
+        -12.198,
+        -10.81
+      ]
+    },
+    {
+      "column_index": 22,
+      "aal_index": "2601",
+      "name": "Frontal_Sup_Medial_L",
+      "plain_name": "Left medial superior frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 849,
+      "centroid_mni": [
+        -6.11,
+        46.693,
+        30.298
+      ],
+      "centroid_three": [
+        -6.11,
+        30.298,
+        -46.693
+      ]
+    },
+    {
+      "column_index": 23,
+      "aal_index": "2602",
+      "name": "Frontal_Sup_Medial_R",
+      "plain_name": "Right medial superior frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 816,
+      "centroid_mni": [
+        7.527,
+        49.302,
+        30.161
+      ],
+      "centroid_three": [
+        7.527,
+        30.161,
+        -49.302
+      ]
+    },
+    {
+      "column_index": 24,
+      "aal_index": "2611",
+      "name": "Frontal_Med_Orb_L",
+      "plain_name": "Left medial orbital frontal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 282,
+      "centroid_mni": [
+        -6.416,
+        47.142,
+        -9.442
+      ],
+      "centroid_three": [
+        -6.416,
+        -9.442,
+        -47.142
+      ]
+    },
+    {
+      "column_index": 25,
+      "aal_index": "2612",
+      "name": "Frontal_Med_Orb_R",
+      "plain_name": "Right medial orbital frontal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 384,
+      "centroid_mni": [
+        5.815,
+        47.102,
+        -8.8
+      ],
+      "centroid_three": [
+        5.815,
+        -8.8,
+        -47.102
+      ]
+    },
+    {
+      "column_index": 26,
+      "aal_index": "2701",
+      "name": "Rectus_L",
+      "plain_name": "Left gyrus rectus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 388,
+      "centroid_mni": [
+        -6.111,
+        33.596,
+        -21.747
+      ],
+      "centroid_three": [
+        -6.111,
+        -21.747,
+        -33.596
+      ]
+    },
+    {
+      "column_index": 27,
+      "aal_index": "2702",
+      "name": "Rectus_R",
+      "plain_name": "Right gyrus rectus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 510,
+      "centroid_mni": [
+        6.74,
+        33.583,
+        -21.583
+      ],
+      "centroid_three": [
+        6.74,
+        -21.583,
+        -33.583
+      ]
+    },
+    {
+      "column_index": 28,
+      "aal_index": "3001",
+      "name": "Insula_L",
+      "plain_name": "Left insula",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1399,
+      "centroid_mni": [
+        -35.719,
+        5.985,
+        3.093
+      ],
+      "centroid_three": [
+        -35.719,
+        3.093,
+        -5.985
+      ]
+    },
+    {
+      "column_index": 29,
+      "aal_index": "3002",
+      "name": "Insula_R",
+      "plain_name": "Right insula",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1611,
+      "centroid_mni": [
+        37.507,
+        3.563,
+        1.756
+      ],
+      "centroid_three": [
+        37.507,
+        1.756,
+        -3.563
+      ]
+    },
+    {
+      "column_index": 30,
+      "aal_index": "4001",
+      "name": "Cingulum_Ant_L",
+      "plain_name": "Left anterior cingulate gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 893,
+      "centroid_mni": [
+        -4.219,
+        30.145,
+        13.92
+      ],
+      "centroid_three": [
+        -4.219,
+        13.92,
+        -30.145
+      ]
+    },
+    {
+      "column_index": 31,
+      "aal_index": "4002",
+      "name": "Cingulum_Ant_R",
+      "plain_name": "Right anterior cingulate gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 875,
+      "centroid_mni": [
+        5.378,
+        31.916,
+        16.361
+      ],
+      "centroid_three": [
+        5.378,
+        16.361,
+        -31.916
+      ]
+    },
+    {
+      "column_index": 32,
+      "aal_index": "4011",
+      "name": "Cingulum_Mid_L",
+      "plain_name": "Left middle cingulate gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1788,
+      "centroid_mni": [
+        -6.859,
+        -17.143,
+        40.148
+      ],
+      "centroid_three": [
+        -6.859,
+        40.148,
+        17.143
+      ]
+    },
+    {
+      "column_index": 33,
+      "aal_index": "4012",
+      "name": "Cingulum_Mid_R",
+      "plain_name": "Right middle cingulate gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1888,
+      "centroid_mni": [
+        7.652,
+        -12.187,
+        37.974
+      ],
+      "centroid_three": [
+        7.652,
+        37.974,
+        12.187
+      ]
+    },
+    {
+      "column_index": 34,
+      "aal_index": "4021",
+      "name": "Cingulum_Post_L",
+      "plain_name": "Left posterior cingulate gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 463,
+      "centroid_mni": [
+        -3.152,
+        -40.463,
+        21.251
+      ],
+      "centroid_three": [
+        -3.152,
+        21.251,
+        40.463
+      ]
+    },
+    {
+      "column_index": 35,
+      "aal_index": "4022",
+      "name": "Cingulum_Post_R",
+      "plain_name": "Right posterior cingulate gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 332,
+      "centroid_mni": [
+        5.043,
+        -39.523,
+        18.201
+      ],
+      "centroid_three": [
+        5.043,
+        18.201,
+        39.523
+      ]
+    },
+    {
+      "column_index": 36,
+      "aal_index": "4101",
+      "name": "Hippocampus_L",
+      "plain_name": "Left hippocampus",
+      "hemisphere": "Left",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1144,
+      "centroid_mni": [
+        -25.255,
+        -21.964,
+        -11.384
+      ],
+      "centroid_three": [
+        -25.255,
+        -11.384,
+        21.964
+      ]
+    },
+    {
+      "column_index": 37,
+      "aal_index": "4102",
+      "name": "Hippocampus_R",
+      "plain_name": "Right hippocampus",
+      "hemisphere": "Right",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1172,
+      "centroid_mni": [
+        28.945,
+        -20.992,
+        -11.577
+      ],
+      "centroid_three": [
+        28.945,
+        -11.577,
+        20.992
+      ]
+    },
+    {
+      "column_index": 38,
+      "aal_index": "4111",
+      "name": "ParaHippocampal_L",
+      "plain_name": "Left parahippocampal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 815,
+      "centroid_mni": [
+        -23.005,
+        -21.69,
+        -16.042
+      ],
+      "centroid_three": [
+        -23.005,
+        -16.042,
+        21.69
+      ]
+    },
+    {
+      "column_index": 39,
+      "aal_index": "4112",
+      "name": "ParaHippocampal_R",
+      "plain_name": "Right parahippocampal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1199,
+      "centroid_mni": [
+        26.912,
+        -19.033,
+        -17.844
+      ],
+      "centroid_three": [
+        26.912,
+        -17.844,
+        19.033
+      ]
+    },
+    {
+      "column_index": 40,
+      "aal_index": "4201",
+      "name": "Amygdala_L",
+      "plain_name": "Left amygdala",
+      "hemisphere": "Left",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 316,
+      "centroid_mni": [
+        -23.509,
+        -1.945,
+        -18.455
+      ],
+      "centroid_three": [
+        -23.509,
+        -18.455,
+        1.945
+      ]
+    },
+    {
+      "column_index": 41,
+      "aal_index": "4202",
+      "name": "Amygdala_R",
+      "plain_name": "Right amygdala",
+      "hemisphere": "Right",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 358,
+      "centroid_mni": [
+        27.056,
+        -0.573,
+        -18.806
+      ],
+      "centroid_three": [
+        27.056,
+        -18.806,
+        0.573
+      ]
+    },
+    {
+      "column_index": 42,
+      "aal_index": "5001",
+      "name": "Calcarine_L",
+      "plain_name": "Left calcarine cortex",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1230,
+      "centroid_mni": [
+        -11.38,
+        -74.074,
+        6.348
+      ],
+      "centroid_three": [
+        -11.38,
+        6.348,
+        74.074
+      ]
+    },
+    {
+      "column_index": 43,
+      "aal_index": "5002",
+      "name": "Calcarine_R",
+      "plain_name": "Right calcarine cortex",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1041,
+      "centroid_mni": [
+        14.404,
+        -73.255,
+        7.762
+      ],
+      "centroid_three": [
+        14.404,
+        7.762,
+        73.255
+      ]
+    },
+    {
+      "column_index": 44,
+      "aal_index": "5011",
+      "name": "Cuneus_L",
+      "plain_name": "Left cuneus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 589,
+      "centroid_mni": [
+        -9.0,
+        -77.881,
+        25.732
+      ],
+      "centroid_three": [
+        -9.0,
+        25.732,
+        77.881
+      ]
+    },
+    {
+      "column_index": 45,
+      "aal_index": "5012",
+      "name": "Cuneus_R",
+      "plain_name": "Right cuneus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 754,
+      "centroid_mni": [
+        12.275,
+        -80.925,
+        26.396
+      ],
+      "centroid_three": [
+        12.275,
+        26.396,
+        80.925
+      ]
+    },
+    {
+      "column_index": 46,
+      "aal_index": "5021",
+      "name": "Lingual_L",
+      "plain_name": "Left lingual gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1126,
+      "centroid_mni": [
+        -15.839,
+        -62.207,
+        -5.306
+      ],
+      "centroid_three": [
+        -15.839,
+        -5.306,
+        62.207
+      ]
+    },
+    {
+      "column_index": 47,
+      "aal_index": "5022",
+      "name": "Lingual_R",
+      "plain_name": "Right lingual gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1207,
+      "centroid_mni": [
+        15.234,
+        -62.011,
+        -4.623
+      ],
+      "centroid_three": [
+        15.234,
+        -4.623,
+        62.011
+      ]
+    },
+    {
+      "column_index": 48,
+      "aal_index": "5101",
+      "name": "Occipital_Sup_L",
+      "plain_name": "Left superior occipital gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 458,
+      "centroid_mni": [
+        -16.643,
+        -85.399,
+        25.999
+      ],
+      "centroid_three": [
+        -16.643,
+        25.999,
+        85.399
+      ]
+    },
+    {
+      "column_index": 49,
+      "aal_index": "5102",
+      "name": "Occipital_Sup_R",
+      "plain_name": "Right superior occipital gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 508,
+      "centroid_mni": [
+        24.244,
+        -79.067,
+        30.35
+      ],
+      "centroid_three": [
+        24.244,
+        30.35,
+        79.067
+      ]
+    },
+    {
+      "column_index": 50,
+      "aal_index": "5201",
+      "name": "Occipital_Mid_L",
+      "plain_name": "Left middle occipital gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1598,
+      "centroid_mni": [
+        -32.949,
+        -81.626,
+        14.857
+      ],
+      "centroid_three": [
+        -32.949,
+        14.857,
+        81.626
+      ]
+    },
+    {
+      "column_index": 51,
+      "aal_index": "5202",
+      "name": "Occipital_Mid_R",
+      "plain_name": "Right middle occipital gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1003,
+      "centroid_mni": [
+        35.758,
+        -79.108,
+        18.094
+      ],
+      "centroid_three": [
+        35.758,
+        18.094,
+        79.108
+      ]
+    },
+    {
+      "column_index": 52,
+      "aal_index": "5301",
+      "name": "Occipital_Inf_L",
+      "plain_name": "Left inferior occipital gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 307,
+      "centroid_mni": [
+        -37.953,
+        -78.862,
+        -8.837
+      ],
+      "centroid_three": [
+        -37.953,
+        -8.837,
+        78.862
+      ]
+    },
+    {
+      "column_index": 53,
+      "aal_index": "5302",
+      "name": "Occipital_Inf_R",
+      "plain_name": "Right inferior occipital gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 356,
+      "centroid_mni": [
+        38.711,
+        -83.03,
+        -10.428
+      ],
+      "centroid_three": [
+        38.711,
+        -10.428,
+        83.03
+      ]
+    },
+    {
+      "column_index": 54,
+      "aal_index": "5401",
+      "name": "Fusiform_L",
+      "plain_name": "Left fusiform gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1398,
+      "centroid_mni": [
+        -31.622,
+        -39.223,
+        -20.073
+      ],
+      "centroid_three": [
+        -31.622,
+        -20.073,
+        39.223
+      ]
+    },
+    {
+      "column_index": 55,
+      "aal_index": "5402",
+      "name": "Fusiform_R",
+      "plain_name": "Right fusiform gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1306,
+      "centroid_mni": [
+        33.345,
+        -39.7,
+        -20.395
+      ],
+      "centroid_three": [
+        33.345,
+        -20.395,
+        39.7
+      ]
+    },
+    {
+      "column_index": 56,
+      "aal_index": "6001",
+      "name": "Postcentral_L",
+      "plain_name": "Left postcentral gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 2407,
+      "centroid_mni": [
+        -43.455,
+        -22.067,
+        45.196
+      ],
+      "centroid_three": [
+        -43.455,
+        45.196,
+        22.067
+      ]
+    },
+    {
+      "column_index": 57,
+      "aal_index": "6002",
+      "name": "Postcentral_R",
+      "plain_name": "Right postcentral gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 2495,
+      "centroid_mni": [
+        41.333,
+        -25.407,
+        48.297
+      ],
+      "centroid_three": [
+        41.333,
+        48.297,
+        25.407
+      ]
+    },
+    {
+      "column_index": 58,
+      "aal_index": "6101",
+      "name": "Parietal_Sup_L",
+      "plain_name": "Left superior parietal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1152,
+      "centroid_mni": [
+        -23.267,
+        -59.252,
+        55.602
+      ],
+      "centroid_three": [
+        -23.267,
+        55.602,
+        59.252
+      ]
+    },
+    {
+      "column_index": 59,
+      "aal_index": "6102",
+      "name": "Parietal_Sup_R",
+      "plain_name": "Right superior parietal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 717,
+      "centroid_mni": [
+        23.316,
+        -58.623,
+        58.965
+      ],
+      "centroid_three": [
+        23.316,
+        58.965,
+        58.623
+      ]
+    },
+    {
+      "column_index": 60,
+      "aal_index": "6201",
+      "name": "Parietal_Inf_L",
+      "plain_name": "Left inferior parietal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1826,
+      "centroid_mni": [
+        -42.943,
+        -44.876,
+        43.208
+      ],
+      "centroid_three": [
+        -42.943,
+        43.208,
+        44.876
+      ]
+    },
+    {
+      "column_index": 61,
+      "aal_index": "6202",
+      "name": "Parietal_Inf_R",
+      "plain_name": "Right inferior parietal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 920,
+      "centroid_mni": [
+        41.822,
+        -48.016,
+        45.04
+      ],
+      "centroid_three": [
+        41.822,
+        45.04,
+        48.016
+      ]
+    },
+    {
+      "column_index": 62,
+      "aal_index": "6211",
+      "name": "SupraMarginal_L",
+      "plain_name": "Left supramarginal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 715,
+      "centroid_mni": [
+        -56.649,
+        -36.422,
+        29.173
+      ],
+      "centroid_three": [
+        -56.649,
+        29.173,
+        36.422
+      ]
+    },
+    {
+      "column_index": 63,
+      "aal_index": "6212",
+      "name": "SupraMarginal_R",
+      "plain_name": "Right supramarginal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1235,
+      "centroid_mni": [
+        54.118,
+        -34.312,
+        34.118
+      ],
+      "centroid_three": [
+        54.118,
+        34.118,
+        34.312
+      ]
+    },
+    {
+      "column_index": 64,
+      "aal_index": "6221",
+      "name": "Angular_L",
+      "plain_name": "Left angular gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 721,
+      "centroid_mni": [
+        -44.251,
+        -62.332,
+        34.417
+      ],
+      "centroid_three": [
+        -44.251,
+        34.417,
+        62.332
+      ]
+    },
+    {
+      "column_index": 65,
+      "aal_index": "6222",
+      "name": "Angular_R",
+      "plain_name": "Right angular gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 835,
+      "centroid_mni": [
+        43.834,
+        -60.017,
+        37.431
+      ],
+      "centroid_three": [
+        43.834,
+        37.431,
+        60.017
+      ]
+    },
+    {
+      "column_index": 66,
+      "aal_index": "6301",
+      "name": "Precuneus_L",
+      "plain_name": "Left precuneus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1912,
+      "centroid_mni": [
+        -7.58,
+        -55.306,
+        45.382
+      ],
+      "centroid_three": [
+        -7.58,
+        45.382,
+        55.306
+      ]
+    },
+    {
+      "column_index": 67,
+      "aal_index": "6302",
+      "name": "Precuneus_R",
+      "plain_name": "Right precuneus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1913,
+      "centroid_mni": [
+        9.463,
+        -55.624,
+        39.903
+      ],
+      "centroid_three": [
+        9.463,
+        39.903,
+        55.624
+      ]
+    },
+    {
+      "column_index": 68,
+      "aal_index": "6401",
+      "name": "Paracentral_Lobule_L",
+      "plain_name": "Left paracentral lobule",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 784,
+      "centroid_mni": [
+        -7.777,
+        -26.533,
+        67.459
+      ],
+      "centroid_three": [
+        -7.777,
+        67.459,
+        26.533
+      ]
+    },
+    {
+      "column_index": 69,
+      "aal_index": "6402",
+      "name": "Paracentral_Lobule_R",
+      "plain_name": "Right paracentral lobule",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 573,
+      "centroid_mni": [
+        8.621,
+        -34.247,
+        64.051
+      ],
+      "centroid_three": [
+        8.621,
+        64.051,
+        34.247
+      ]
+    },
+    {
+      "column_index": 70,
+      "aal_index": "7001",
+      "name": "Caudate_L",
+      "plain_name": "Left caudate nucleus",
+      "hemisphere": "Left",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1054,
+      "centroid_mni": [
+        -11.767,
+        9.723,
+        8.071
+      ],
+      "centroid_three": [
+        -11.767,
+        8.071,
+        -9.723
+      ]
+    },
+    {
+      "column_index": 71,
+      "aal_index": "7002",
+      "name": "Caudate_R",
+      "plain_name": "Right caudate nucleus",
+      "hemisphere": "Right",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1058,
+      "centroid_mni": [
+        14.495,
+        10.777,
+        8.149
+      ],
+      "centroid_three": [
+        14.495,
+        8.149,
+        -10.777
+      ]
+    },
+    {
+      "column_index": 72,
+      "aal_index": "7011",
+      "name": "Putamen_L",
+      "plain_name": "Left putamen",
+      "hemisphere": "Left",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1017,
+      "centroid_mni": [
+        -24.208,
+        2.601,
+        1.07
+      ],
+      "centroid_three": [
+        -24.208,
+        1.07,
+        -2.601
+      ]
+    },
+    {
+      "column_index": 73,
+      "aal_index": "7012",
+      "name": "Putamen_R",
+      "plain_name": "Right putamen",
+      "hemisphere": "Right",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1008,
+      "centroid_mni": [
+        27.485,
+        3.679,
+        1.194
+      ],
+      "centroid_three": [
+        27.485,
+        1.194,
+        -3.679
+      ]
+    },
+    {
+      "column_index": 74,
+      "aal_index": "7021",
+      "name": "Pallidum_L",
+      "plain_name": "Left globus pallidus",
+      "hemisphere": "Left",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 387,
+      "centroid_mni": [
+        -18.061,
+        -1.358,
+        -1.044
+      ],
+      "centroid_three": [
+        -18.061,
+        -1.044,
+        1.358
+      ]
+    },
+    {
+      "column_index": 75,
+      "aal_index": "7022",
+      "name": "Pallidum_R",
+      "plain_name": "Right globus pallidus",
+      "hemisphere": "Right",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 368,
+      "centroid_mni": [
+        20.921,
+        -1.057,
+        -1.086
+      ],
+      "centroid_three": [
+        20.921,
+        -1.086,
+        1.057
+      ]
+    },
+    {
+      "column_index": 76,
+      "aal_index": "7101",
+      "name": "Thalamus_L",
+      "plain_name": "Left thalamus",
+      "hemisphere": "Left",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 788,
+      "centroid_mni": [
+        -11.198,
+        -18.844,
+        6.607
+      ],
+      "centroid_three": [
+        -11.198,
+        6.607,
+        18.844
+      ]
+    },
+    {
+      "column_index": 77,
+      "aal_index": "7102",
+      "name": "Thalamus_R",
+      "plain_name": "Right thalamus",
+      "hemisphere": "Right",
+      "surface_kind": "deep",
+      "visible_in": [
+        "deep",
+        "split"
+      ],
+      "vertex_count": 772,
+      "centroid_mni": [
+        12.704,
+        -18.768,
+        6.728
+      ],
+      "centroid_three": [
+        12.704,
+        6.728,
+        18.768
+      ]
+    },
+    {
+      "column_index": 78,
+      "aal_index": "8101",
+      "name": "Heschl_L",
+      "plain_name": "Left Heschl's gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 174,
+      "centroid_mni": [
+        -39.585,
+        -20.859,
+        8.547
+      ],
+      "centroid_three": [
+        -39.585,
+        8.547,
+        20.859
+      ]
+    },
+    {
+      "column_index": 79,
+      "aal_index": "8102",
+      "name": "Heschl_R",
+      "plain_name": "Right Heschl's gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 178,
+      "centroid_mni": [
+        44.088,
+        -19.355,
+        10.04
+      ],
+      "centroid_three": [
+        44.088,
+        10.04,
+        19.355
+      ]
+    },
+    {
+      "column_index": 80,
+      "aal_index": "8111",
+      "name": "Temporal_Sup_L",
+      "plain_name": "Left superior temporal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1409,
+      "centroid_mni": [
+        -52.367,
+        -22.558,
+        6.147
+      ],
+      "centroid_three": [
+        -52.367,
+        6.147,
+        22.558
+      ]
+    },
+    {
+      "column_index": 81,
+      "aal_index": "8112",
+      "name": "Temporal_Sup_R",
+      "plain_name": "Right superior temporal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1673,
+      "centroid_mni": [
+        55.968,
+        -24.976,
+        5.859
+      ],
+      "centroid_three": [
+        55.968,
+        5.859,
+        24.976
+      ]
+    },
+    {
+      "column_index": 82,
+      "aal_index": "8121",
+      "name": "Temporal_Pole_Sup_L",
+      "plain_name": "Left superior temporal pole",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 584,
+      "centroid_mni": [
+        -39.507,
+        8.917,
+        -19.547
+      ],
+      "centroid_three": [
+        -39.507,
+        -19.547,
+        -8.917
+      ]
+    },
+    {
+      "column_index": 83,
+      "aal_index": "8122",
+      "name": "Temporal_Pole_Sup_R",
+      "plain_name": "Right superior temporal pole",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 623,
+      "centroid_mni": [
+        41.801,
+        10.368,
+        -18.86
+      ],
+      "centroid_three": [
+        41.801,
+        -18.86,
+        -10.368
+      ]
+    },
+    {
+      "column_index": 84,
+      "aal_index": "8201",
+      "name": "Temporal_Mid_L",
+      "plain_name": "Left middle temporal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 2442,
+      "centroid_mni": [
+        -54.337,
+        -38.536,
+        -0.295
+      ],
+      "centroid_three": [
+        -54.337,
+        -0.295,
+        38.536
+      ]
+    },
+    {
+      "column_index": 85,
+      "aal_index": "8202",
+      "name": "Temporal_Mid_R",
+      "plain_name": "Right middle temporal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 2047,
+      "centroid_mni": [
+        53.81,
+        -41.242,
+        0.133
+      ],
+      "centroid_three": [
+        53.81,
+        0.133,
+        41.242
+      ]
+    },
+    {
+      "column_index": 86,
+      "aal_index": "8211",
+      "name": "Temporal_Pole_Mid_L",
+      "plain_name": "Left middle temporal pole",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 176,
+      "centroid_mni": [
+        -34.962,
+        12.275,
+        -37.405
+      ],
+      "centroid_three": [
+        -34.962,
+        -37.405,
+        -12.275
+      ]
+    },
+    {
+      "column_index": 87,
+      "aal_index": "8212",
+      "name": "Temporal_Pole_Mid_R",
+      "plain_name": "Right middle temporal pole",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 301,
+      "centroid_mni": [
+        40.875,
+        12.643,
+        -34.245
+      ],
+      "centroid_three": [
+        40.875,
+        -34.245,
+        -12.643
+      ]
+    },
+    {
+      "column_index": 88,
+      "aal_index": "8301",
+      "name": "Temporal_Inf_L",
+      "plain_name": "Left inferior temporal gyrus",
+      "hemisphere": "Left",
+      "surface_kind": "cortex_left",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1533,
+      "centroid_mni": [
+        -47.877,
+        -28.035,
+        -24.429
+      ],
+      "centroid_three": [
+        -47.877,
+        -24.429,
+        28.035
+      ]
+    },
+    {
+      "column_index": 89,
+      "aal_index": "8302",
+      "name": "Temporal_Inf_R",
+      "plain_name": "Right inferior temporal gyrus",
+      "hemisphere": "Right",
+      "surface_kind": "cortex_right",
+      "visible_in": [
+        "surface",
+        "split"
+      ],
+      "vertex_count": 1342,
+      "centroid_mni": [
+        51.25,
+        -30.716,
+        -23.9
+      ],
+      "centroid_three": [
+        51.25,
+        -23.9,
+        30.716
+      ]
+    },
+    {
+      "column_index": 90,
+      "aal_index": "9001",
+      "name": "Cerebelum_Crus1_L",
+      "plain_name": "Left cerebellum crus 1",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 2058,
+      "centroid_mni": [
+        -35.385,
+        -67.943,
+        -30.263
+      ],
+      "centroid_three": [
+        -35.385,
+        -30.263,
+        67.943
+      ]
+    },
+    {
+      "column_index": 91,
+      "aal_index": "9002",
+      "name": "Cerebelum_Crus1_R",
+      "plain_name": "Right cerebellum crus 1",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 2084,
+      "centroid_mni": [
+        38.215,
+        -68.372,
+        -30.85
+      ],
+      "centroid_three": [
+        38.215,
+        -30.85,
+        68.372
+      ]
+    },
+    {
+      "column_index": 92,
+      "aal_index": "9011",
+      "name": "Cerebelum_Crus2_L",
+      "plain_name": "Left cerebellum crus 2",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1692,
+      "centroid_mni": [
+        -27.769,
+        -74.58,
+        -39.444
+      ],
+      "centroid_three": [
+        -27.769,
+        -39.444,
+        74.58
+      ]
+    },
+    {
+      "column_index": 93,
+      "aal_index": "9012",
+      "name": "Cerebelum_Crus2_R",
+      "plain_name": "Right cerebellum crus 2",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1862,
+      "centroid_mni": [
+        32.674,
+        -70.397,
+        -41.202
+      ],
+      "centroid_three": [
+        32.674,
+        -41.202,
+        70.397
+      ]
+    },
+    {
+      "column_index": 94,
+      "aal_index": "9021",
+      "name": "Cerebelum_3_L",
+      "plain_name": "Left cerebellum lobule 3",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 283,
+      "centroid_mni": [
+        -8.118,
+        -38.368,
+        -19.779
+      ],
+      "centroid_three": [
+        -8.118,
+        -19.779,
+        38.368
+      ]
+    },
+    {
+      "column_index": 95,
+      "aal_index": "9022",
+      "name": "Cerebelum_3_R",
+      "plain_name": "Right cerebellum lobule 3",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 375,
+      "centroid_mni": [
+        13.063,
+        -35.71,
+        -20.599
+      ],
+      "centroid_three": [
+        13.063,
+        -20.599,
+        35.71
+      ]
+    },
+    {
+      "column_index": 96,
+      "aal_index": "9031",
+      "name": "Cerebelum_4_5_L",
+      "plain_name": "Left cerebellum lobules 4\u20135",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1197,
+      "centroid_mni": [
+        -14.343,
+        -44.663,
+        -18.261
+      ],
+      "centroid_three": [
+        -14.343,
+        -18.261,
+        44.663
+      ]
+    },
+    {
+      "column_index": 97,
+      "aal_index": "9032",
+      "name": "Cerebelum_4_5_R",
+      "plain_name": "Right cerebellum lobules 4\u20135",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 989,
+      "centroid_mni": [
+        17.889,
+        -44.165,
+        -19.354
+      ],
+      "centroid_three": [
+        17.889,
+        -19.354,
+        44.165
+      ]
+    },
+    {
+      "column_index": 98,
+      "aal_index": "9041",
+      "name": "Cerebelum_6_L",
+      "plain_name": "Left cerebellum lobule 6",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1517,
+      "centroid_mni": [
+        -22.525,
+        -60.259,
+        -23.481
+      ],
+      "centroid_three": [
+        -22.525,
+        -23.481,
+        60.259
+      ]
+    },
+    {
+      "column_index": 99,
+      "aal_index": "9042",
+      "name": "Cerebelum_6_R",
+      "plain_name": "Right cerebellum lobule 6",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1595,
+      "centroid_mni": [
+        25.43,
+        -59.538,
+        -24.94
+      ],
+      "centroid_three": [
+        25.43,
+        -24.94,
+        59.538
+      ]
+    },
+    {
+      "column_index": 100,
+      "aal_index": "9051",
+      "name": "Cerebelum_7b_L",
+      "plain_name": "Left cerebellum lobule 7b",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1197,
+      "centroid_mni": [
+        -31.59,
+        -61.05,
+        -46.752
+      ],
+      "centroid_three": [
+        -31.59,
+        -46.752,
+        61.05
+      ]
+    },
+    {
+      "column_index": 101,
+      "aal_index": "9052",
+      "name": "Cerebelum_7b_R",
+      "plain_name": "Right cerebellum lobule 7b",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1049,
+      "centroid_mni": [
+        33.929,
+        -64.408,
+        -49.76
+      ],
+      "centroid_three": [
+        33.929,
+        -49.76,
+        64.408
+      ]
+    },
+    {
+      "column_index": 102,
+      "aal_index": "9061",
+      "name": "Cerebelum_8_L",
+      "plain_name": "Left cerebellum lobule 8",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1477,
+      "centroid_mni": [
+        -25.029,
+        -55.771,
+        -49.055
+      ],
+      "centroid_three": [
+        -25.029,
+        -49.055,
+        55.771
+      ]
+    },
+    {
+      "column_index": 103,
+      "aal_index": "9062",
+      "name": "Cerebelum_8_R",
+      "plain_name": "Right cerebellum lobule 8",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 1581,
+      "centroid_mni": [
+        25.773,
+        -57.631,
+        -50.798
+      ],
+      "centroid_three": [
+        25.773,
+        -50.798,
+        57.631
+      ]
+    },
+    {
+      "column_index": 104,
+      "aal_index": "9071",
+      "name": "Cerebelum_9_L",
+      "plain_name": "Left cerebellum lobule 9",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 714,
+      "centroid_mni": [
+        -10.253,
+        -50.189,
+        -47.236
+      ],
+      "centroid_three": [
+        -10.253,
+        -47.236,
+        50.189
+      ]
+    },
+    {
+      "column_index": 105,
+      "aal_index": "9072",
+      "name": "Cerebelum_9_R",
+      "plain_name": "Right cerebellum lobule 9",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 700,
+      "centroid_mni": [
+        10.19,
+        -50.752,
+        -47.624
+      ],
+      "centroid_three": [
+        10.19,
+        -47.624,
+        50.752
+      ]
+    },
+    {
+      "column_index": 106,
+      "aal_index": "9081",
+      "name": "Cerebelum_10_L",
+      "plain_name": "Left cerebellum lobule 10",
+      "hemisphere": "Left",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 238,
+      "centroid_mni": [
+        -21.792,
+        -35.0,
+        -43.069
+      ],
+      "centroid_three": [
+        -21.792,
+        -43.069,
+        35.0
+      ]
+    },
+    {
+      "column_index": 107,
+      "aal_index": "9082",
+      "name": "Cerebelum_10_R",
+      "plain_name": "Right cerebellum lobule 10",
+      "hemisphere": "Right",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 272,
+      "centroid_mni": [
+        26.805,
+        -35.019,
+        -42.642
+      ],
+      "centroid_three": [
+        26.805,
+        -42.642,
+        35.019
+      ]
+    },
+    {
+      "column_index": 108,
+      "aal_index": "9100",
+      "name": "Vermis_1_2",
+      "plain_name": "Cerebellar vermis 1\u20132",
+      "hemisphere": "Midline",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 137,
+      "centroid_mni": [
+        1.509,
+        -40.113,
+        -21.358
+      ],
+      "centroid_three": [
+        1.509,
+        -21.358,
+        40.113
+      ]
+    },
+    {
+      "column_index": 109,
+      "aal_index": "9110",
+      "name": "Vermis_3",
+      "plain_name": "Cerebellar vermis 3",
+      "hemisphere": "Midline",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 292,
+      "centroid_mni": [
+        2.053,
+        -41.289,
+        -12.719
+      ],
+      "centroid_three": [
+        2.053,
+        -12.719,
+        41.289
+      ]
+    },
+    {
+      "column_index": 110,
+      "aal_index": "9120",
+      "name": "Vermis_4_5",
+      "plain_name": "Cerebellar vermis 4\u20135",
+      "hemisphere": "Midline",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 664,
+      "centroid_mni": [
+        1.835,
+        -53.594,
+        -7.402
+      ],
+      "centroid_three": [
+        1.835,
+        -7.402,
+        53.594
+      ]
+    },
+    {
+      "column_index": 111,
+      "aal_index": "9130",
+      "name": "Vermis_6",
+      "plain_name": "Cerebellar vermis 6",
+      "hemisphere": "Midline",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 426,
+      "centroid_mni": [
+        1.768,
+        -68.35,
+        -16.394
+      ],
+      "centroid_three": [
+        1.768,
+        -16.394,
+        68.35
+      ]
+    },
+    {
+      "column_index": 112,
+      "aal_index": "9140",
+      "name": "Vermis_7",
+      "plain_name": "Cerebellar vermis 7",
+      "hemisphere": "Midline",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 306,
+      "centroid_mni": [
+        1.866,
+        -73.196,
+        -26.351
+      ],
+      "centroid_three": [
+        1.866,
+        -26.351,
+        73.196
+      ]
+    },
+    {
+      "column_index": 113,
+      "aal_index": "9150",
+      "name": "Vermis_8",
+      "plain_name": "Cerebellar vermis 8",
+      "hemisphere": "Midline",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 320,
+      "centroid_mni": [
+        1.811,
+        -65.654,
+        -35.35
+      ],
+      "centroid_three": [
+        1.811,
+        -35.35,
+        65.654
+      ]
+    },
+    {
+      "column_index": 114,
+      "aal_index": "9160",
+      "name": "Vermis_9",
+      "plain_name": "Cerebellar vermis 9",
+      "hemisphere": "Midline",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 272,
+      "centroid_mni": [
+        1.609,
+        -56.172,
+        -36.299
+      ],
+      "centroid_three": [
+        1.609,
+        -36.299,
+        56.172
+      ]
+    },
+    {
+      "column_index": 115,
+      "aal_index": "9170",
+      "name": "Vermis_10",
+      "plain_name": "Cerebellar vermis 10",
+      "hemisphere": "Midline",
+      "surface_kind": "cerebellum",
+      "visible_in": [
+        "surface",
+        "deep",
+        "split"
+      ],
+      "vertex_count": 212,
+      "centroid_mni": [
+        1.143,
+        -47.125,
+        -32.875
+      ],
+      "centroid_three": [
+        1.143,
+        -32.875,
+        47.125
+      ]
+    }
+  ],
+  "verification": {
+    "all_116_match_region_names_json": true,
+    "cortical_regions": 78,
+    "deep_subcortical_regions": 12,
+    "cerebellum_and_vermis_regions": 26,
+    "all_116_visible_in_surface_or_deep": true,
+    "alignment_fsaverage6_to_aal": {
+      "left": {
+        "median_distance_mm": 1.023,
+        "p90_distance_mm": 1.532,
+        "within_max_dist_pct": 95.98,
+        "unrestricted_same_hemi_agreement_pct": 99.52
+      },
+      "right": {
+        "median_distance_mm": 1.026,
+        "p90_distance_mm": 1.568,
+        "within_max_dist_pct": 96.15,
+        "unrestricted_same_hemi_agreement_pct": 98.74
+      }
+    },
+    "max_smoothing_volume_drift_pct": 4.483,
+    "left_all_x_negative": true,
+    "right_all_x_positive": true,
+    "midline_all_abs_x_lt_15mm": true,
+    "all_signed_volumes_positive": true
+  }
+}

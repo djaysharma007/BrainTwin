@@ -74,8 +74,8 @@ The app opens straight on the subject list. There is no landing page, hero secti
 | Screen | What it shows | What the user does |
 | --- | --- | --- |
 | Subjects | Table of test subjects: ID, site, age, sex, dataset group | Sort, filter, open one |
-| Network | 116 × 116 matrix with region names; interactive 3D Brain view (`three`, `@react-three/fiber`, `@react-three/drei`); strongest connections of a selected region | Toggle Matrix / Brain view; hover for region names and value; click or search list to select a region; rotate, zoom, reset, left/right/top camera views |
-| Simulate | Original, simulated and difference matrices; interactive 3D Brain view coloured by mean absolute connection change with labelled legend; table of the 20 largest changes | Toggle Matrix / Brain view; set α with a slider or number box; inspect 10 strongest connections (original, simulated, change) and lines in 3D; export CSV |
+| Network | 116 × 116 matrix with plain region names; interactive 3D Brain view (`three`, `@react-three/fiber`, `@react-three/drei`) with fsaverage6 cortex (sulcal shading), smoothed deep/cerebellum/vermis meshes, and Harvard-Oxford brainstem (grey, no data); strongest connections | Toggle Matrix / Brain view; Surface, Deep and Split views; Left, Right, Top, Front, Back, Reset cameras; click or search list; top 5 (or 10) curved tube connections with labelled ends |
+| Simulate | Original, simulated and difference matrices; interactive 3D Brain view with Original / Change toggle coloured by mean absolute connection change with labelled legend (including no-data grey swatch and L/R marks); table of the 20 largest changes | Toggle Matrix / Brain view and Original / Change; Surface, Deep and Split views; set α with a slider or number box; inspect 10 strongest connections (original, simulated, change); export CSV |
 | Model report | Metrics, baselines, training curves, split sizes by site and sex | Read |
 | Limits | What the model cannot tell you, data source and terms | Read |
 
@@ -84,7 +84,7 @@ The app opens straight on the subject list. There is no landing page, hero secti
 - The Simulate screen always shows: “Model-generated hypothesis. Not a diagnosis or a treatment prediction.”
 - The diagnosis group is labelled as coming from the dataset. The app never predicts it.
 - Use neutral words: “autistic” and “typical group”, never “abnormal”, “healthy”, “damaged”, “fix” or “cure”.
-- 3D Brain view uses the 116 marching-cubes meshes generated offline from the same SPM12 AAL atlas used in preprocessing (verified column alignment and left/right orientation), flat colours from the design tokens, no glow, no auto-rotation, and a searchable keyboard-accessible region list so inner regions can be selected.
+- 3D Brain view uses an offline-built anatomical atlas: `fsaverage6` pial cortical surfaces (nilearn/FreeSurfer, transformed MNI305 → MNI152 and painted with SPM12 AAL cortical regions, shaded with sulcal depth), Taubin-smoothed marching-cubes meshes for deep subcortical regions, cerebellum and vermis from the same SPM12 AAL volume, and a smoothed Harvard-Oxford subcortical brainstem mesh (flat grey, non-clickable, labelled “Not in this dataset”). No stacked transparency, no wireframes, solid orange selection with dark outline and plain region-name label, curved tubes for top 5 (toggleable to 10) connections, flat design-token colours, matte lighting, no glow, no auto-rotation, L/R orientation marks, legend with grey no-data swatch, and a searchable keyboard-accessible region list.
 - Show loading, empty, error and long-name states.
 
 ## Architecture, API and repository
@@ -187,7 +187,7 @@ Give the agent one phase at a time and move on only when its check passes.
 | 5 | Frontend | Five screens work on real API data; keyboard use and contrast checked |
 | 6 | README, limits page, demo | A teammate can run it from the README alone |
 | 7 | Part A: latent collapse diagnosis, validation half-scans, `{beta_max} × {latent_dim}` sweep | Chosen model evaluated once on test; old and new results reported honestly |
-| 8 | Part B: 116 AAL SPM12 marching-cubes meshes and interactive 3D Brain view | Meshes match matrix columns and L/R orientation; Network and Simulate Brain views work with flat design tokens, keyboard search, and camera views |
+| 8 | Part B: anatomical 3D Brain view (`fsaverage6` cortex, smoothed AAL deep/cerebellum/vermis, Harvard-Oxford brainstem) | All 116 AAL regions match matrix columns and sides and are selectable in Surface/Deep/Split views; no-data areas stay grey and unclickable; matte flat design verified via tests and visual previews |
 
 **AGENTS.md starter**
 

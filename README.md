@@ -107,11 +107,22 @@ Override the API URL if needed with `VITE_API_BASE` (default `http://127.0.0.1:8
 | Simulation direction (`alpha` 0 → 1) | Mean L2 distance to `c`: `3.680 → 2.760 → 1.840 → 0.920 → 0.000`, monotonic |
 | Control (`alpha = 1.0`, mean `\|delta r\|`) | Autistic `0.06280` (`n = 57`) · Typical group `0.06291` (`n = 68`) |
 
-## 3D Brain meshes (Part B)
+## 3D Brain atlas (Part B redesign)
 
-- Generated offline from `data/abide/aal_SPM12/aal/atlas/AAL.nii` (`91 × 109 × 91`, `axcodes=('L','A','S')`, `det=-8.0`): 116 meshes, 165,342 vertices, 331,108 triangles, 5.68 MB binary (`frontend/public/brain/aal_meshes.bin`).
-- Verified: 116/116 match `artifacts/region_names.json` column order, every `_L` region has MNI `x < 0`, every `_R` region has MNI `x > 0`, every midline region has `|x| < 15 mm`, and all 116 meshes have positive outward signed volume.
-- Both `Network` and `Simulate` screens include a `Matrix view | Brain view` toggle, Left / Right / Top / Reset camera buttons, hover tooltip, click selection, 10 strongest connection lines, and a searchable keyboard-accessible region list to reach inner structures.
+- Generated offline with `ml/build_meshes.py` (`frontend/public/brain/brain_assets.bin`, 4.50 MB + `brain_manifest.json`):
+  - **Cortex (78 AAL regions):** `fsaverage6` pial left/right surfaces (`40,962` vertices each) and sulcal depth shading, transformed MNI305 → MNI152 via the FreeSurfer `mni152.register.dat` affine, painted per hemisphere from SPM12 `AAL.nii` with 3-pass majority-vote border smoothing (`99.52%` L / `98.74%` R cross-hemisphere agreement; median distance `1.02` / `1.03 mm`). Medial wall vertices stay `-1` (flat grey, unclickable, `"Not in this dataset"`).
+  - **Deep regions (12), cerebellum (18) and vermis (8):** marching cubes on SPM12 `AAL.nii` with 20 iterations of Taubin smoothing (`λ=0.5`, `μ=-0.53`, max volume drift `4.48%`).
+  - **Brainstem (no data):** Harvard-Oxford subcortical atlas (`Brain-Stem`, label `8`, MNI centroid `[0.58, -30.99, -34.26]`), Taubin-smoothed, flat grey, unclickable, `"Not in this dataset"`.
+- Both `Network` and `Simulate` screens offer `Matrix view | Brain view`, `Surface | Deep | Split` layers, `Left / Right / Top / Front / Back / Reset` camera buttons with live `L / R` marks, plain region names (`"Left precentral gyrus"` + AAL code underneath), top 5 (or 10) curved tube connections with labelled ends, `Original | Change` colouring toggle on Simulate, a legend with the grey no-data swatch, and a searchable keyboard-accessible region list.
+
+## Data sources and licences
+
+| Source | Use | Licence / terms |
+| --- | --- | --- |
+| [ABIDE I (Preprocessed Connectomes Project)](https://nilearn.github.io/dev/modules/description/ABIDE_pcp.html) · Di Martino et al. (2014), *Molecular Psychiatry* | Subject rs-fMRI ROI time series (`cpac`, `rois_aal`) and phenotypic fields | Non-commercial research use only; raw/subject-level files are never committed |
+| [AAL atlas for SPM12](https://www.gin.cnrs.fr/en/tools/aal/) · Tzourio-Mazoyer et al. (2002) | 116-region parcellation (cortex, deep nuclei, cerebellum, vermis) | GNU General Public License (GPL), academic attribution required |
+| FreeSurfer `fsaverage6` via `nilearn.datasets.fetch_surf_fsaverage` | Left/right pial cortical surfaces and sulcal depth | FreeSurfer Software License Agreement (free academic/research use with attribution) |
+| [Harvard-Oxford Subcortical Structural Atlas](https://git.fmrib.ox.ac.uk/fsl/data_atlases) (FSL) | Brainstem geometry (`Brain-Stem`, no dataset values assigned) | CC BY-SA (Harvard-Oxford atlas carve-out) / FSL academic attribution terms |
 
 ## Limits
 
