@@ -2,7 +2,7 @@ import { Component, useEffect, useMemo, useRef, useState } from "react";
 import type { ErrorInfo, ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import type { ThreeEvent } from "@react-three/fiber";
-import { Html, OrbitControls } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 
@@ -328,6 +328,215 @@ class CanvasErrorBoundary extends Component<{ children: ReactNode }, { error: st
   }
 }
 
+interface ProjectedAnchor {
+  x: number;
+  y: number;
+  visible: boolean;
+}
+
+interface LabelPlacement {
+  id: "selected" | "hovered";
+  text: string;
+  anchorX: number;
+  anchorY: number;
+  boxX: number;
+  boxY: number;
+  boxW: number;
+  boxH: number;
+  needsLeader: boolean;
+}
+
+const LABEL_FONT_PX = 12;
+const LABEL_HEIGHT_PX = 22;
+const LABEL_MARGIN_PX = 8;
+const LABEL_GAP_PX = 6;
+const BADGE_RESERVE_TOP_PX = 32;
+
+function estimateLabelWidth(text: string): number {
+  // IBM Plex Sans 12px average glyph width ~6.7px + 12px horizontal padding + 2px border
+  return Math.max(56, Math.round(text.length * 6.8 + 16));
+}
+
+function clampBox(
+  cx: number,
+  cy: number,
+  w: number,
+  h: number,
+  canvasW: number,
+  canvasH: number
+): { x: number; y: number } {
+  const minX = LABEL_MARGIN_PX;
+  const maxX = Math.max(minX, canvasW - w - LABEL_MARGIN_PX);
+  // Keep clear of top-left / top-right L/R orientation badges
+  const minY = LABEL_MARGIN_PX + BADGE_RESERVE_TOP_PX;
+  const maxY = Math.max(minY, canvasH - h - LABEL_MARGIN_PX);
+  return {
+    x: Math.max(minX, Math.min(maxX, cx - w / 2)),
+    y: Math.max(minY, Math.min(maxY, cy - h / 2)),
+  };
+}
+
+function boxesOverlap(
+  a: { x: number; y: number; w: number; h: number },
+  b: { x: number; y: number; w: number; h: number },
+  gap = LABEL_GAP_PX
+): boolean {
+  return !(
+    a.x + a.w + gap <= b.x ||
+    b.x + b.w + gap <= a.x ||
+    a.y + a.h + gap <= b.y ||
+    b.y + b.h + gap <= a.y
+  );
+}
+
+function nearestPointOnBox(
+  px: number,
+  py: number,
+  box: { x: number; y: number; w: number; h: number }
+): { x: number; y: number } {
+  return {
+    x: Math.max(box.x, Math.min(box.x + box.w, px)),
+    y: Math.max(box.y, Math.min(box.y + box.h, py)),
+  };
+}
+
+function layoutTwoLabels(
+  selected: { text: string; anchor: ProjectedAnchor } | null,
+  hovered: { text: string; anchor: ProjectedAnchor } | null,
+  canvasW: number,
+  canvasH: number
+): LabelPlacement[] {
+  const out: LabelPlacement[] = [];
+  if (canvasW <= 0 || canvasH <= 0) return out;
+
+  const placeOne = (
+    id: "selected" | "hovered",
+    text: string,
+    anchor: ProjectedAnchor,
+    avoid: { x: number; y: number; w: number; h: number } | null
+  ): LabelPlacement | null => {
+    if (!anchor.visible) return null;
+    const w = Math.min(estimateLabelWidth(text), Math.max(80, canvasW - LABEL_MARGIN_PX * 2));
+    const h = LABEL_HEIGHT_PX;
+    const ax = Math.max(2, Math.min(canvasW - 2, anchor.x));
+    const ay = Math.max(2, Math.min(canvasH - 2, anchor.y));
+
+    const candidates: Array<[number, number]> = [
+      [ax, ay - 28], // slightly above region
+      [ax, ay + 30], // below region
+      [ax + w / 2 + 22, ay], // right
+      [ax - w / 2 - 22, ay], // left
+      [ax, ay - 62],
+      [ax, ay + 64],
+      [ax + w / 2 + 28, ay - 36],
+      [ax - w / 2 - 28, ay - 36],
+      [ax + w / 2 + 28, ay + 36],
+      [ax - w / 2 - 28, ay + 36],
+    ];
+
+    let chosen = clampBox(candidates[0][0], candidates[0][1], w, h, canvasW, canvasH);
+    if (avoid) {
+      let found = false;
+      for (const [cx, cy] of candidates) {
+        const cand = clampBox(cx, cy, w, h, canvasW, canvasH);
+        if (!boxesOverlap({ ...cand, w, h }, avoid)) {
+          chosen = cand;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        // Guaranteed fallback: push vertically to opposite side of the canvas from the avoided box.
+        const goBelow = avoid.y < canvasH / 2;
+        const fy = goBelow ? avoid.y + avoid.h + LABEL_GAP_PX + h / 2 : avoid.y - LABEL_GAP_PX - h / 2;
+        chosen = clampBox(ax, fy, w, h, canvasW, canvasH);
+      }
+    }
+
+    const distToBox = Math.hypot(
+      ax - nearestPointOnBox(ax, ay, { ...chosen, w, h }).x,
+      ay - nearestPointOnBox(ax, ay, { ...chosen, w, h }).y
+    );
+
+    return {
+      id,
+      text,
+      anchorX: ax,
+      anchorY: ay,
+      boxX: chosen.x,
+      boxY: chosen.y,
+      boxW: w,
+      boxH: h,
+      needsLeader: distToBox >= 6,
+    };
+  };
+
+  let firstBox: { x: number; y: number; w: number; h: number } | null = null;
+  if (selected) {
+    const p1 = placeOne("selected", selected.text, selected.anchor, null);
+    if (p1) {
+      out.push(p1);
+      firstBox = { x: p1.boxX, y: p1.boxY, w: p1.boxW, h: p1.boxH };
+    }
+  }
+  if (hovered) {
+    const p2 = placeOne("hovered", hovered.text, hovered.anchor, firstBox);
+    if (p2) out.push(p2);
+  }
+  return out;
+}
+
+function LabelProjector({
+  selectedPos,
+  hoveredPos,
+  onProjected,
+}: {
+  selectedPos: [number, number, number] | null;
+  hoveredPos: [number, number, number] | null;
+  onProjected: (next: {
+    selected: ProjectedAnchor | null;
+    hovered: ProjectedAnchor | null;
+    width: number;
+    height: number;
+  }) => void;
+}) {
+  const { camera, size } = useThree();
+  const tmp = useMemo(() => new THREE.Vector3(), []);
+  const lastSig = useRef("");
+
+  useFrame(() => {
+    const project = (pos: [number, number, number] | null): ProjectedAnchor | null => {
+      if (!pos) return null;
+      tmp.set(pos[0], pos[1], pos[2]).project(camera);
+      const visible = tmp.z >= -1 && tmp.z <= 1;
+      return {
+        x: (tmp.x * 0.5 + 0.5) * size.width,
+        y: (-tmp.y * 0.5 + 0.5) * size.height,
+        visible,
+      };
+    };
+
+    const s = project(selectedPos);
+    const h = project(hoveredPos);
+    const sig = [
+      size.width,
+      size.height,
+      s ? `${Math.round(s.x)},${Math.round(s.y)},${s.visible ? 1 : 0}` : "n",
+      h ? `${Math.round(h.x)},${Math.round(h.y)},${h.visible ? 1 : 0}` : "n",
+    ].join("|");
+    if (sig !== lastSig.current) {
+      lastSig.current = sig;
+      onProjected({ selected: s, hovered: h, width: size.width, height: size.height });
+    }
+  });
+
+  return null;
+}
+
+function roundsToZero(value: number): boolean {
+  return Math.abs(value) < 0.005;
+}
+
 function CameraController({
   preset,
   presetVersion,
@@ -453,6 +662,13 @@ export function BrainView({
   const [assets, setAssets] = useState<LoadedBrainAssets | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [hover, setHover] = useState<HoverState | null>(null);
+  const [hoveredConnIdx, setHoveredConnIdx] = useState<number | null>(null);
+  const [projectedLabels, setProjectedLabels] = useState<{
+    selected: ProjectedAnchor | null;
+    hovered: ProjectedAnchor | null;
+    width: number;
+    height: number;
+  }>({ selected: null, hovered: null, width: 0, height: 0 });
   const [displayMode, setDisplayMode] = useState<BrainDisplayMode>("surface");
   const [simColorMode, setSimColorMode] = useState<SimColorMode>("change");
   const [connCount, setConnCount] = useState<5 | 10>(5);
@@ -560,6 +776,31 @@ export function BrainView({
     };
   }, [cortexOutline]);
 
+  // Boundary outline for a hovered connected cortical region (table row, tube, or mesh hover)
+  const hoveredConnOutline = useMemo(() => {
+    if (!assets || hoveredConnIdx === null || hoveredConnIdx === selectedRegion) return null;
+    const region = assets.manifest.regions[hoveredConnIdx];
+    if (region.surface_kind === "cortex_left") {
+      return {
+        side: "left" as const,
+        geometry: buildBoundaryLineGeometry(assets.cortexLeft, hoveredConnIdx),
+      };
+    }
+    if (region.surface_kind === "cortex_right") {
+      return {
+        side: "right" as const,
+        geometry: buildBoundaryLineGeometry(assets.cortexRight, hoveredConnIdx),
+      };
+    }
+    return null;
+  }, [assets, hoveredConnIdx, selectedRegion]);
+
+  useEffect(() => {
+    return () => {
+      hoveredConnOutline?.geometry?.dispose();
+    };
+  }, [hoveredConnOutline]);
+
   // Top 10 for the details table; top `connCount` (5 default, or 10) for curved 3D tubes
   const topTen = useMemo(() => {
     if (!matrix[selectedRegion]) return [];
@@ -577,6 +818,20 @@ export function BrainView({
     items.sort((a, b) => b.absOrig - a.absOrig);
     return items.slice(0, 10);
   }, [matrix, simulatedMatrix, differenceMatrix, regionNames, selectedRegion]);
+
+  const topTenSet = useMemo(() => new Set(topTen.map((c) => c.idx)), [topTen]);
+
+  // Check if every change in Simulate Change mode rounds to 0.00
+  const allChangesZero = useMemo(() => {
+    if (mode !== "simulate" || !differenceMatrix || differenceMatrix.length === 0) return false;
+    for (let r = 0; r < differenceMatrix.length; r++) {
+      const row = differenceMatrix[r];
+      for (let c = 0; c < row.length; c++) {
+        if (c !== r && !roundsToZero(row[c])) return false;
+      }
+    }
+    return true;
+  }, [mode, differenceMatrix]);
 
   const splitShiftFor = (hemi: "Left" | "Right" | "Midline"): number => {
     if (displayMode !== "split") return 0;
@@ -598,22 +853,32 @@ export function BrainView({
   const tubeConnections = useMemo(() => {
     if (!assets) return [];
     const start = regionPos(selectedRegion);
-    return topTen.slice(0, connCount).map((conn, rankIdx) => {
-      const end = regionPos(conn.idx);
-      const geometry = buildCurvedTubeGeometry(start, end, assets.manifest.center_three, rankIdx, 0.85);
-      const outlineGeometry = buildCurvedTubeGeometry(start, end, assets.manifest.center_three, rankIdx, 1.35);
+    const items = topTen.slice(0, connCount);
+    const out = [];
+    for (let rankIdx = 0; rankIdx < items.length; rankIdx++) {
+      const conn = items[rankIdx];
       const val = mode === "simulate" && simColorMode === "change" ? (conn.deltaR ?? 0) : conn.origR;
-      return {
+      // Draw no tube for a change that rounds to 0.00
+      if (mode === "simulate" && simColorMode === "change" && roundsToZero(val)) {
+        continue;
+      }
+      const end = regionPos(conn.idx);
+      const isHi = hoveredConnIdx === conn.idx;
+      const geometry = buildCurvedTubeGeometry(start, end, assets.manifest.center_three, rankIdx, isHi ? 1.45 : 0.85);
+      const outlineGeometry = buildCurvedTubeGeometry(start, end, assets.manifest.center_three, rankIdx, isHi ? 2.05 : 1.35);
+      out.push({
         conn,
         end,
         geometry,
         outlineGeometry,
         color: val >= 0 ? "#EB5E28" : "#403D39",
+        isHighlighted: isHi,
         displayVal: val,
-      };
-    });
+      });
+    }
+    return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [assets, selectedRegion, topTen, connCount, displayMode, mode, simColorMode]);
+  }, [assets, selectedRegion, topTen, connCount, displayMode, mode, simColorMode, hoveredConnIdx]);
 
   useEffect(() => {
     return () => {
@@ -668,13 +933,17 @@ export function BrainView({
     const vIdx = cortex.indices[e.faceIndex * 3];
     const col = cortex.labels[vIdx];
     if (col < 0) {
+      setHoveredConnIdx(null);
       updateHoverCoords(e, { label: "Not in this dataset", sublabel: "Cortical medial wall" });
       return;
     }
+    setHoveredConnIdx(topTenSet.has(col) ? col : null);
     const r = assets.manifest.regions[col];
     const valueLine =
       activeColorMode === "change" && meanAbsDeltaByRegion
-        ? `Mean |Δr|: ${meanAbsDeltaByRegion[col].toFixed(5)}`
+        ? roundsToZero(meanAbsDeltaByRegion[col])
+          ? undefined
+          : `Mean |Δr|: ${meanAbsDeltaByRegion[col].toFixed(5)}`
         : col === selectedRegion
           ? "Selected region"
           : `r with selected: ${matrix[selectedRegion][col] >= 0 ? "+" : ""}${matrix[selectedRegion][col].toFixed(4)}`;
@@ -691,18 +960,23 @@ export function BrainView({
     const vIdx = cortex.indices[e.faceIndex * 3];
     const col = cortex.labels[vIdx];
     if (col < 0) return; // Medial wall has no data and is not clickable.
+    setHoveredConnIdx(null);
     onSelectRegion(col);
   }
 
   function handleVolHover(e: ThreeEvent<PointerEvent>, meta: VolumeMeshMeta) {
     if (!meta.has_data || meta.column_index === null) {
+      setHoveredConnIdx(null);
       updateHoverCoords(e, { label: "Not in this dataset", sublabel: meta.plain_name });
       return;
     }
     const col = meta.column_index;
+    setHoveredConnIdx(topTenSet.has(col) ? col : null);
     const valueLine =
       activeColorMode === "change" && meanAbsDeltaByRegion
-        ? `Mean |Δr|: ${meanAbsDeltaByRegion[col].toFixed(5)}`
+        ? roundsToZero(meanAbsDeltaByRegion[col])
+          ? undefined
+          : `Mean |Δr|: ${meanAbsDeltaByRegion[col].toFixed(5)}`
         : col === selectedRegion
           ? "Selected region"
           : `r with selected: ${matrix[selectedRegion][col] >= 0 ? "+" : ""}${matrix[selectedRegion][col].toFixed(4)}`;
@@ -729,6 +1003,12 @@ export function BrainView({
   const activeRegion = assets.manifest.regions[selectedRegion];
   const activeMeanChange = meanAbsDeltaByRegion ? meanAbsDeltaByRegion[selectedRegion] : null;
   const activePos = regionPos(selectedRegion);
+  const hoveredConnPos =
+    hoveredConnIdx !== null && hoveredConnIdx !== selectedRegion ? regionPos(hoveredConnIdx) : null;
+  const hoveredConnRegion =
+    hoveredConnIdx !== null && hoveredConnIdx !== selectedRegion
+      ? assets.manifest.regions[hoveredConnIdx]
+      : null;
   const leftSplit = splitShiftFor("Left");
   const rightSplit = splitShiftFor("Right");
 
@@ -760,7 +1040,10 @@ export function BrainView({
         <mesh
           geometry={cortex.geometry}
           onPointerMove={(e) => handleCortexHover(e, cortex)}
-          onPointerOut={() => setHover(null)}
+          onPointerOut={() => {
+            setHover(null);
+            setHoveredConnIdx(null);
+          }}
           onClick={(e) => handleCortexClick(e, cortex)}
         >
           <meshLambertMaterial vertexColors emissive="#000000" />
@@ -775,6 +1058,7 @@ export function BrainView({
 
     const dx = splitShiftFor(meta.hemisphere);
     const isSelected = meta.has_data && meta.column_index === selectedRegion;
+    const isHoveredConn = meta.has_data && meta.column_index === hoveredConnIdx && !isSelected;
     const fillColor =
       !meta.has_data || meta.column_index === null
         ? "#CCC5B9"
@@ -788,16 +1072,20 @@ export function BrainView({
           geometry={geometry}
           renderOrder={0}
           onPointerMove={(e) => handleVolHover(e, meta)}
-          onPointerOut={() => setHover(null)}
+          onPointerOut={() => {
+            setHover(null);
+            setHoveredConnIdx(null);
+          }}
           onClick={(e) => {
             if (!meta.has_data || meta.column_index === null) return;
             e.stopPropagation();
+            setHoveredConnIdx(null);
             onSelectRegion(meta.column_index);
           }}
         >
           <meshLambertMaterial color={fillColor} emissive="#000000" />
         </mesh>
-        {isSelected && (
+        {(isSelected || isHoveredConn) && (
           <mesh geometry={outlineGeometry} renderOrder={0}>
             <meshBasicMaterial color={COLOR_INK} side={THREE.BackSide} />
           </mesh>
@@ -808,6 +1096,21 @@ export function BrainView({
 
   const selectedVisible =
     displayMode !== "surface" || activeRegion.surface_kind !== "deep";
+  const hoveredConnVisible =
+    hoveredConnRegion !== null &&
+    (displayMode !== "surface" || hoveredConnRegion.surface_kind !== "deep");
+
+  // Compute collision-free, canvas-clamped 12px fixed-size label placements (at most 2 labels)
+  const labelPlacements = layoutTwoLabels(
+    selectedVisible && projectedLabels.selected
+      ? { text: activeRegion.plain_name, anchor: projectedLabels.selected }
+      : null,
+    hoveredConnVisible && hoveredConnRegion && projectedLabels.hovered
+      ? { text: hoveredConnRegion.plain_name, anchor: projectedLabels.hovered }
+      : null,
+    projectedLabels.width,
+    projectedLabels.height
+  );
 
   return (
     <div className="flex flex-wrap items-start gap-6">
@@ -929,7 +1232,10 @@ export function BrainView({
               dpr={[1, 2]}
               camera={{ fov: 38, near: 1, far: 1800 }}
               gl={{ antialias: true }}
-              onPointerMissed={() => setHover(null)}
+              onPointerMissed={() => {
+                setHover(null);
+                setHoveredConnIdx(null);
+              }}
             >
               <color attach="background" args={["#FFFCF2"]} />
               {/* Matte diffuse lighting — no glow, no specular shine */}
@@ -945,6 +1251,12 @@ export function BrainView({
                 onOrientationChange={setOrientationMarks}
               />
 
+              <LabelProjector
+                selectedPos={selectedVisible ? activePos : null}
+                hoveredPos={hoveredConnVisible ? hoveredConnPos : null}
+                onProjected={setProjectedLabels}
+              />
+
               {renderCortex(assets.cortexLeft, leftSplit)}
               {renderCortex(assets.cortexRight, rightSplit)}
 
@@ -958,38 +1270,104 @@ export function BrainView({
                 </lineSegments>
               )}
 
+              {/* Dark ink boundary outline on hovered connected cortical region */}
+              {displayMode !== "deep" && hoveredConnOutline?.geometry && (
+                <lineSegments
+                  geometry={hoveredConnOutline.geometry}
+                  position={[hoveredConnOutline.side === "left" ? leftSplit : rightSplit, 0, 0]}
+                >
+                  <lineBasicMaterial color={COLOR_INK} />
+                </lineSegments>
+              )}
+
               {assets.volumeMeshes.map(renderVolume)}
               {renderVolume(assets.brainstem)}
 
-              {/* Curved tubes for top 5 (or 10) strongest connections, with thin ink casing for contrast over orange cortex */}
-              {tubeConnections.map(({ conn, end, geometry, outlineGeometry, color, displayVal }) => (
+              {/* Curved tubes for top 5 (or 10) strongest connections (skipping 0.00 changes in Simulate Change mode) */}
+              {tubeConnections.map(({ conn, geometry, outlineGeometry, color }) => (
                 <group key={`tube-${selectedRegion}-${conn.idx}`}>
                   <mesh geometry={outlineGeometry}>
                     <meshBasicMaterial color={COLOR_INK} side={THREE.BackSide} />
                   </mesh>
-                  <mesh geometry={geometry}>
+                  <mesh
+                    geometry={geometry}
+                    onPointerOver={(e) => {
+                      e.stopPropagation();
+                      setHoveredConnIdx(conn.idx);
+                    }}
+                    onPointerMove={(e) => {
+                      e.stopPropagation();
+                      setHoveredConnIdx(conn.idx);
+                    }}
+                    onPointerOut={() => setHoveredConnIdx((prev) => (prev === conn.idx ? null : prev))}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setHoveredConnIdx(null);
+                      selectRegionSmart(conn.idx);
+                    }}
+                  >
                     <meshLambertMaterial color={color} emissive="#000000" />
                   </mesh>
-                  <Html position={[end[0], end[1] + 3, end[2]]} center distanceFactor={280}>
-                    <div className="pointer-events-none whitespace-nowrap rounded-[4px] border border-stone bg-paper px-1.5 py-0.5 text-[10px] text-ink tabular-nums">
-                      {assets.manifest.regions[conn.idx].plain_name} ({displayVal >= 0 ? "+" : ""}
-                      {displayVal.toFixed(2)})
-                    </div>
-                  </Html>
                 </group>
               ))}
-
-              {/* Selected region name label */}
-              {selectedVisible && (
-                <Html position={[activePos[0], activePos[1] + 8, activePos[2]]} center distanceFactor={260}>
-                  <div className="pointer-events-none whitespace-nowrap rounded-[4px] border border-ink bg-paper px-2 py-0.5 text-[11px] font-semibold text-ink">
-                    {activeRegion.plain_name}
-                  </div>
-                </Html>
-              )}
             </Canvas>
 
-            {hover && (
+            {/* Fixed-size 12px SVG leader lines + collision-free HTML labels clamped inside canvas */}
+            {labelPlacements.length > 0 && (
+              <>
+                <svg
+                  className="pointer-events-none absolute inset-0 z-10 w-full h-full"
+                  aria-hidden="true"
+                >
+                  {labelPlacements.map((lbl) => {
+                    const edgePt = nearestPointOnBox(lbl.anchorX, lbl.anchorY, {
+                      x: lbl.boxX,
+                      y: lbl.boxY,
+                      w: lbl.boxW,
+                      h: lbl.boxH,
+                    });
+                    return (
+                      <g key={`leader-${lbl.id}`}>
+                        {lbl.needsLeader && (
+                          <line
+                            x1={lbl.anchorX}
+                            y1={lbl.anchorY}
+                            x2={edgePt.x}
+                            y2={edgePt.y}
+                            stroke="#252422"
+                            strokeWidth="1"
+                          />
+                        )}
+                        <circle cx={lbl.anchorX} cy={lbl.anchorY} r="2.5" fill="#252422" />
+                      </g>
+                    );
+                  })}
+                </svg>
+                {labelPlacements.map((lbl) => (
+                  <div
+                    key={`label-${lbl.id}`}
+                    className={`pointer-events-none absolute z-10 whitespace-nowrap rounded-[4px] border bg-paper text-ink ${
+                      lbl.id === "selected" ? "border-ink font-semibold" : "border-graphite font-normal"
+                    }`}
+                    style={{
+                      left: `${lbl.boxX}px`,
+                      top: `${lbl.boxY}px`,
+                      fontSize: `${LABEL_FONT_PX}px`,
+                      lineHeight: "16px",
+                      padding: "2px 6px",
+                      maxWidth: `${lbl.boxW}px`,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {lbl.text}
+                  </div>
+                ))}
+              </>
+            )}
+
+            {/* Hover tooltip only for non-selected, non-connected regions / "Not in this dataset" */}
+            {hover && hoveredConnIdx === null && hover.label !== activeRegion.plain_name && (
               <div
                 className="pointer-events-none absolute z-20 max-w-[240px] rounded-[4px] border border-ink bg-paper px-2 py-1.5 text-xs text-ink"
                 style={{
@@ -1007,6 +1385,11 @@ export function BrainView({
             )}
           </div>
         </CanvasErrorBoundary>
+
+        {/* Always-visible zero-change notice when every simulated change rounds to 0.00 */}
+        {mode === "simulate" && simColorMode === "change" && allChangesZero && (
+          <div className="text-xs font-semibold text-ink">No change at this setting</div>
+        )}
 
         {/* Always-visible legend with grey "Not in this dataset" swatch */}
         <div className="flex flex-col gap-1.5">
@@ -1119,13 +1502,23 @@ export function BrainView({
               <tbody>
                 {topTen.map((conn) => {
                   const target = assets.manifest.regions[conn.idx];
+                  const isRowHighlighted = hoveredConnIdx === conn.idx;
                   return (
-                    <tr key={conn.idx} className="border-b border-stone last:border-b-0">
+                    <tr
+                      key={conn.idx}
+                      onMouseEnter={() => setHoveredConnIdx(conn.idx)}
+                      onMouseLeave={() => setHoveredConnIdx((prev) => (prev === conn.idx ? null : prev))}
+                      className={`border-b border-stone last:border-b-0 ${isRowHighlighted ? "bg-paper font-semibold" : ""}`}
+                    >
                       <td className="px-2.5 py-1 break-words">
                         <button
                           type="button"
+                          onFocus={() => setHoveredConnIdx(conn.idx)}
+                          onBlur={() => setHoveredConnIdx((prev) => (prev === conn.idx ? null : prev))}
                           onClick={() => selectRegionSmart(conn.idx)}
-                          className="text-left underline decoration-stone hover:decoration-ink text-ink cursor-pointer break-words"
+                          className={`text-left text-ink cursor-pointer break-words ${
+                            isRowHighlighted ? "underline decoration-ink" : "underline decoration-stone hover:decoration-ink"
+                          }`}
                         >
                           {target.plain_name}
                         </button>
